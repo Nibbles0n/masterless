@@ -1,0 +1,79 @@
+{
+ "study": "W3",
+ "script": "s3_gptq_math.py",
+ "weights": "/content/ml/runs/s3/W3/float_s1/s3e_float_muon_vllm_math_s1_w3.pt",
+ "weights_loaded": 426,
+ "model": "Qwen/Qwen3.5-4B",
+ "format": "E2M1, FP8 E4M3 block scales per 16, fp32 g per matrix, one g per fused group",
+ "calib": 128,
+ "calib_seed": 1234,
+ "calib_source": "MATH train problem + reference solution, chat format",
+ "damp": 0.01,
+ "blocksize": 128,
+ "decoder_matrices": 248,
+ "fused_groups": 88,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+ "eval_n": 500,
+ "eval_max_new_tokens": 1536,
+ "exam": "vLLM W4A16 NVFP4 (VLLM4Gen), greedy, MATH-500",
+ "nvfp4_write_s": 5.2,
+ "nvfp4_matrices": 248,
+ "nvfp4_groups_shared": 88,
+ "nvfp4_readback_max_err": 0.0,
+ "vllm_load_s": 49.3,
+ "kernel": {
+  "spec": "QuantSpec",
+  "ctx": "CkptCtx",
+  "fmt": "_DropInputScale",
+  "wkey": "KNvfp4Static",
+  "akey": "NoneType",
+  "out_dtype": "dtype",
+  "input_dtype": "dtype",
+  "marlin_input_dtype": "NoneType",
+  "kernel": "MarlinNvFp4LinearKernel"
+ },
+ "vllm_weight_gb": 3.281,
+ "rtn_f8_check": {
+  "one_g_per_group": true,
+  "modelopt_readback_max_err": 0.0
+ },
+ "rtn_f8": {
+  "acc": 0.808,
+  "se": 0.01761,
+  "n": 500,
+  "mean_len": 543.8,
+  "truncated": 0.116,
+  "eval_s": 37.8,
+  "correct": "11111111101011111101101110111111111101111110111111111111111101110111111011111111011111111111110101110001011111011111110101111100010111111001111110101101010111111111110101011011111111111111101111111111111110111101111110101101011001111111111001111111111111101011111101111111111111111111000111110110011110011101011011111101111101001101011111110111111111110110111111111111101011111111111011111111011111110011111111110111111010011111111101111110111100111101110111110111110011111011110110101111111111011000",
+  "refresh_s": 0.25
+ },
+ "calib_tokens": 44698,
+ "gptq_s": 147.6,
+ "gptq_info": {
+  "values": 3569090560,
+  "moved_by_projection": 1488405430,
+  "scales_clamped": 68,
+  "matrices": 248,
+  "rel_change_mean": 0.12287346432886777,
+  "share_moved_by_projection": 0.41702652397814194
+ },
+ "gptq_f8_check": {
+  "one_g_per_group": true,
+  "modelopt_readback_max_err": 0.0
+ },
+ "gptq_f8": {
+  "acc": 0.84,
+  "se": 0.0164,
+  "n": 500,
+  "mean_len": 483.4,
+  "truncated": 0.066,
+  "eval_s": 33.9,
+  "correct": "11111111101011111101111110111011111111111110111111111111101101111111110011111111111111110111110101101101011101011111111111111100111111111001110111111111110111111111010101011111111111110111101111111111111111111111111110101111111011111111111000111111111111101011111101111111111111111111000111111100010110111101001111111101111001001111111111111111111101110111111111111111101101111001111011111111110111010011111110110111111010011111111101111111111101111111111111111111111011111010110110111111111111111010",
+  "refresh_s": 0.24
+ },
+ "gptq_minus_rtn_f8": {
+  "mean": 0.032,
+  "se": 0.01544
+ },
+ "wall_s": 286.2
+}

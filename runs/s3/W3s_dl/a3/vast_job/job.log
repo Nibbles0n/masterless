@@ -1,0 +1,24 @@
+2026-12-08T22:48:37Z +0s env: start
+2026-12-08T22:48:38Z +1s env: gpu 'NVIDIA RTX PRO 6000 Blackwell Workstation Edition' driver 620.73.04
+2026-12-08T22:49:18Z +41s env: packages installed
+env ok: torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0 transformers 5.19.0 capability (12, 0) NVIDIA RTX PRO 6000 Blackwell Workstation Edition
+2026-12-08T22:51:13Z +156s env: nvcc release 13.0, FlashInfer sampler built in 92 s
+2026-12-08T22:51:30Z +173s env: model downloaded in 17 s
+2026-12-08T22:51:30Z +173s A start
+2026-12-08T23:08:56Z +1219s A exit 0: done: acc 0.75 -> 0.775, 100.74 s/step, 723.1 s total
+2026-12-08T23:08:56Z +1219s C_r0 start
+2026-12-08T23:13:11Z +1474s C_r0 exit 17: CRASH-AFTER 1 (check)
+2026-12-08T23:13:11Z +1474s C_r0_resume start
+2026-12-08T23:16:07Z +1650s C_r0_resume exit 3: OOM {"oom": true, "stage": "step 2 training", "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 276.00 MiB. GPU 0 has a total capacity of 95.03 GiB of which 276.19 MiB is free. Including non-PyTorch memory, this process has 94.75 GiB memory in use. Of the allocated memory 92.08 GiB i
+2026-12-08T23:16:07Z +1650s F_r0 start
+2026-12-08T23:22:26Z +2029s F_r0 exit 3: OOM {"oom": true, "stage": "step 2 training", "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 238.00 MiB. GPU 0 has a total capacity of 95.03 GiB of which 196.38 MiB is free. Including non-PyTorch memory, this process has 94.83 GiB memory in use. Of the allocated memory 92.05 GiB i
+2026-12-08T23:22:26Z +2029s F_r1 start
+2026-12-08T23:27:28Z +2331s F_r1 exit 3: OOM {"oom": true, "stage": "step 2 training", "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 970.00 MiB. GPU 0 has a total capacity of 95.03 GiB of which 960.25 MiB is free. Including non-PyTorch memory, this process has 94.08 GiB memory in use. Of the allocated memory 90.63 GiB i
+2026-12-08T23:27:28Z +2331s F_r2 start
+2026-12-08T23:35:12Z +2795s F_r2 exit 0: done: acc None -> None, 105.38 s/step, 351.3 s total
+2026-12-08T23:35:12Z +2795s R (rounding) start
+2026-12-08T23:45:20Z +3403s R exit 0: }
+2026-12-08T23:45:20Z +3403s B start
+2026-12-08T23:57:29Z +4132s B exit 0: done: acc None -> None, 93.66 s/step, 577.7 s total
+2026-12-08T23:57:29Z +4132s decide exit 1:   "RUN_HOURS": 7.0  } } 
+2026-12-08T23:57:29Z +4132s ALL DONE 68 min

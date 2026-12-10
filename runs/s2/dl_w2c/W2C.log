@@ -1,0 +1,24 @@
+NVIDIA A100-SXM4-40GB, 40960 MiB
+env ok: torch 2.13.0+cu130 vllm 0.32.0 transformers 5.19.0
+GPTQ script exit 0
+  ok   versions and GPU as Wave 2b (gate_versions.json)
+  ok   GPTQ start exam 682 / 1319 (want 682, as Wave 2b)
+  info leftovers: {"outside_half_gap": 377, "share_outside_half_gap": 7.57614049329975e-07, "beyond_6": 17207922, "max_gaps": 6.342498779296875, "mean_abs_gaps": 0.2380545421390764, "requant_codes_changed": 15882745, "share_requant_codes_changed": 0.031917747357892344, "share_requant_codes_changed_clipped": 0.012610927960091738, "share_trimmed_ticker": 0.11612062668998173, "share_trimmed_copy4": 0.10941940984847784, "trim_requant_ticker": 0, "trim_requant_copy4": 0}
+GATE W2c-G start: PASS
+c2c smoke exit 0
+d2c smoke exit 0
+  ok   c2c: step 0 values moved from the GPTQ start 0 of 497614848 (want 0; at most 0.01% and none in a clipped block)
+  FAIL c2c: step 1 share changed 3.500699400352298e-06 (P5 0.00226; want 0.000753 .. 0.006780)
+  FAIL c2c: step 2 share changed 0.00032021753498802353 (P5 0.00169; want 0.000563 .. 0.005070)
+  FAIL c2c: step 3 share changed 0.00042811825422058144 (P5 0.00164; want 0.000547 .. 0.004920)
+  ok   c2c: 3 steps logged (want 3)
+  info c2c: carry violations at start 0, per step [0, 0, 0], start_requant_codes_changed 4.019172675490584e-09
+  ok   d2c: step 0 values moved from the GPTQ start 0 of 497614848 (want 0; at most 0.01% and none in a clipped block)
+  FAIL d2c: step 1 share changed 0.00028419971905661466 (P5 0.0016; want 0.000533 .. 0.004800)
+  ok   d2c: step 2 share changed 0.0002958553198155373 (P5 0.00064; want 0.000213 .. 0.001920)
+  ok   d2c: step 3 share changed 0.0002969806881646747 (P5 0.00048; want 0.000160 .. 0.001440)
+  ok   d2c: 3 steps logged (want 3)
+  info d2c: carry violations at start None, per step [None, None, None], start_requant_codes_changed 0.0
+GATE W2c-G smoke: FAIL
+W2c-G failed (smoke test): stop
+tail: option used in invalid context -- 2

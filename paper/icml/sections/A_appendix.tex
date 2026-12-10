@@ -1,0 +1,36 @@
+% APPENDIX. No page limit. Reviewers read it only when the main text sends them there, so every appendix section is
+% pointed to from the main text. Most of this can be moved from the old draft (../main.tex) with light edits.
+\section{Proof of Proposition~\ref{prop:polar}}\label{app:proof}
+\plan{From ../main.tex line 888.}
+
+\section{Experimental details}\label{app:details}
+\plan{Hyper-parameters per experiment (one table), data, evaluation windows, hardware and number formats, seeds, GSM8K
+prompt and reward, GPTQ calibration.}
+
+\section{Baselines in detail}\label{app:baselines}
+\plan{ECO with Muon and with AdamW (both rounding modes, W1b tuning grid), bf16-SR, Kahan, LoRA, fp32-master 4-bit.}
+
+\section{Carry width, learning rate and the boundary effect}\label{app:carry}
+\plan{The registered noise model and why it failed (P3, ../main.tex lines 305-333 and 502-574), the flip-rate table,
+and the W1a grid in full.}
+
+\section{Ablations}\label{app:ablations}
+\plan{P4: carry in absolute units, random rounding of the weight, Error Diffusion's cap (../main.tex line 575).}
+
+\section{Measured training memory}\label{app:memory}
+\plan{P6 table and figure (../main.tex line 703).}
+
+\section{Additional RL results}\label{app:rl}
+\plan{30-step design, LoRA rounded to 4 bits, generator/trainer probability gap, per-seed tables.}
+
+\section{Small-scale studies}\label{app:toy}
+\plan{Shakespeare milestones and side studies, including 2-bit (../main.tex line 911).}
+
+\section{Pre-registration and changes to the plan}\label{app:changes}
+\plan{Full criteria table and the dated change log (../main.tex line 940).}
+
+\section{Compute and reproducibility}\label{app:compute}
+\plan{GPU hours per experiment, total; code release (anonymised link for review).}
+
+\section{Use of AI tools}\label{app:ai}
+\plan{Keep the disclosure from the old draft; check ICML 2027's policy wording.}

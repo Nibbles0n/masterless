@@ -1,0 +1,49 @@
+{
+ "checks": {
+  "p1_three_runs": true,
+  "p1_lost_relaunched": true,
+  "p1_step1_not_relaunched": true,
+  "p1_s3_done": true,
+  "p1_hashes_seen": true,
+  "p1_no_stop": true,
+  "p1_scripts": true,
+  "p1_ships_builder": true,
+  "p1_remote_out": true,
+  "p1_hours": true,
+  "p1_disk": true,
+  "p1_low_ram_never": true,
+  "p1_summary": true,
+  "p2_stop_file": true,
+  "p2_mismatch_recorded": true,
+  "p2_all_stopped": true,
+  "p2_no_relaunch_after_stop": true,
+  "p3_changed_code_refused": true,
+  "p3_failed_check_refused": true,
+  "all_pass": true
+ },
+ "part1": {
+  "results": {
+   "ticker_s1": "done",
+   "ticker_s2": "failed_rc10",
+   "ticker_s3": "done"
+  },
+  "attempts": {
+   "ticker_s1": 2,
+   "ticker_s2": 1,
+   "ticker_s3": 1
+  },
+  "max_usd": [
+   5.73,
+   6.86,
+   7.23,
+   6.1
+  ]
+ },
+ "part4": {
+  "on_demand_launched_at_once_under_20": 2,
+  "per_job_cap_usd": [
+   9.93,
+   10.13
+  ]
+ }
+}

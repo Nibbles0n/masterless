@@ -1,0 +1,32 @@
+a143fff........&variant=GPU&accelerator=A100: Service Unavailable
+f155ba1........&variant=GPU&accelerator=A100: Service Unavailable
+6e52b2e........&variant=GPU&accelerator=A100: Service Unavailable
+ef965a0........&variant=GPU&accelerator=A100: Service Unavailable
+2860ad7........&variant=GPU&accelerator=A100: Service Unavailable
+[colab] Session READY.
+18:06:30 allocated w2d: [w2d] gpu-a100-s-usc1b0-2hrttuet18njx | Hardware: A100 | Shape: Standard | Variant: GPU
+[colab] Uploaded '/tmp/claude-1000/-home-ubuntu-masterless/7d438534-36c3-490b-a28e-a9498069fa5c/scratchpad/w2dcode.tar.gz' to '/content/w2code.tar.gz'
+UNPACKED ['data', 'runs', 's2_rl.py', 's2g_gptq_qwen.py', 's2g_rl.py', 's2h_rl.py']
+
+
+STARTED 501
+18:06:35 STARTED w2d
+18:06:36 NVIDIA A100-SXM4-40GB, 40960 MiB
+18:11:37 env ok: torch 2.13.0+cu130 vllm 0.32.0 transformers 5.19.0
+18:26:42 GATE W2d-G start: PASS
+18:41:46 GATE W2d-G smoke: PASS
+19:37:13 19:36:17 done c2d_s1 (exit 0): done: acc 0.51706 -> 0.70356, 16.71 s/step, 3456.9 s total
+20:32:31 20:31:26 done d2d_s1 (exit 0): done: acc 0.51706 -> 0.70811, 15.64 s/step, 3244.9 s total
+21:32:49 21:31:40 done e2d_s1 (exit 0): done: acc 0.46323 -> 0.67096, 17.18 s/step, 3551.0 s total
+22:28:05 22:27:00 done c2d_s2 (exit 0): done: acc 0.51706 -> 0.71569, 15.62 s/step, 3252.0 s total
+23:28:24 23:24:35 done d2d_s2 (exit 0): done: acc 0.51706 -> 0.72934, 16.35 s/step, 3389.6 s total
+00:23:40 00:23:40 done e2d_s2 (exit 0): done: acc 0.46323 -> 0.61941, 16.77 s/step, 3480.4 s total
+01:23:59 01:19:53 done c2d_s3 (exit 0): done: acc 0.51706 -> 0.73844, 15.95 s/step, 3306.7 s total
+02:19:17 02:15:54 done d2d_s3 (exit 0): done: acc 0.51706 -> 0.66945, 15.89 s/step, 3296.6 s total
+03:29:59 ALL DONE
+03:29:59 job ended with exit code 0
+03:30:00 downloaded /content/W2D.log (3200 bytes)
+03:30:01 downloaded /content/W2D.tar.gz (499669 bytes)
+03:30:01 stopping runtime w2d (try 1)
+03:30:05 stopped; Current balance: 95.08 compute units Usage rate: 0.00/hr 
+launcher exit 0

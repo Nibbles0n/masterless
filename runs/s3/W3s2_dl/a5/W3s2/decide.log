@@ -1,0 +1,20 @@
+{
+ "go": true,
+ "lines": {
+  "W3s2-E": "PASS",
+  "W3s2-U": "PASS",
+  "W3s2-A": "PASS",
+  "W3s2-C": "PASS",
+  "W3s2-F": "PASS",
+  "W3s2-M": "PASS",
+  "W3s2-T": "PASS"
+ },
+ "settings": {
+  "EXPECT_GPU": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "BUCKET": 256,
+  "TICKER_OPTS": "--micro-tokens 8192 --vllm-mem 0.35",
+  "COPY4_OPTS": "--offload --micro-tokens 8192 --vllm-mem 0.35",
+  "FLOAT_OPTS": "--micro-tokens 4096 --vllm-mem 0.20",
+  "RUN_HOURS": 5.25
+ }
+}

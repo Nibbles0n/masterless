@@ -1,0 +1,1 @@
+{"want": {"torch": "2.13.0+cu130", "vllm": "0.32.0", "transformers": "5.19.0", "flash-linear-attention": "0.6.0", "fla-core": "0.6.0"}, "got": {"torch": "2.13.0+cu130", "vllm": "0.32.0", "transformers": "5.19.0", "flash-linear-attention": "0.6.0", "fla-core": "0.6.0"}, "gpu": "NVIDIA A100-SXM4-40GB", "fla_module": "0.6.0", "versions_ok": true}

@@ -1,0 +1,46 @@
+NVIDIA A100-SXM4-40GB, 40960 MiB
+torch 2.14.1+cu130
+data ready
+23:03:40 done eco_adamw_q4_rtn_0.0003: final val CE 3.3310 +- 0.0225 at step 305, 175.9 s
+23:06:37 done eco_adamw_q4_rtn_0.001: final val CE 3.3417 +- 0.0225 at step 305, 163.8 s
+PICK {'0.0003': 3.331, '0.001': 3.3417} -> 0.0003
+23:28:35 done q4_t8_m8_f8_s1: final val CE 3.2894 +- 0.0221 at step 3050, 1671.5 s
+23:33:04 done eco_adamw_q4_rtn_s1: final val CE 3.3100 +- 0.0223 at step 3050, 1574.7 s
+23:56:16 done q4_t8_m8_f8_s2: final val CE 3.2909 +- 0.0220 at step 3050, 1647.7 s
+23:59:35 done eco_adamw_q4_rtn_s2: final val CE 3.3100 +- 0.0223 at step 3050, 1577.5 s
+00:23:54 done q4_t8_m8_f8_s3: final val CE 3.2907 +- 0.0220 at step 3050, 1645.4 s
+00:25:05 done eco_adamw_q4_rtn_s3: final val CE 3.3094 +- 0.0223 at step 3050, 1518.1 s
+00:52:07 done q4_float_copy_f8_s1: final val CE 3.2886 +- 0.0221 at step 3050, 1678.1 s; rounded to 4 bits: 3.3102
+00:52:35 done p1_q4_t8_m8_s1: final val CE 3.2883 +- 0.0220 at step 3050, 1636.7 s
+00:56:03 done q4_float_copy_0.0001: final val CE 3.3405 +- 0.0225 at step 305, 220.8 s; rounded to 4 bits: 3.3405
+00:56:07 done q4_float_copy_0.001: final val CE 3.3165 +- 0.0224 at step 305, 199.0 s; rounded to 4 bits: 3.3165
+00:59:09 done q4_t4_m8_hysx1_0.0001: final val CE 3.3461 +- 0.0225 at step 305, 173.8 s
+00:59:13 done frozen: final val CE 3.3569 +- 0.0225 at step 305, 174.3 s; rounded to 4 bits: 3.3569
+01:02:14 done q4_t4_m8_hysx1_0.001: final val CE 3.3236 +- 0.0224 at step 305, 168.7 s
+01:02:17 done q4_t4_m8_hysx0.5_0.0001: final val CE 3.3414 +- 0.0226 at step 305, 175.9 s
+01:05:06 done q4_t4_m8_hysx0.5_0.001: final val CE 3.3217 +- 0.0225 at step 305, 160.1 s
+01:05:16 done q4_t4_m8_hysx2_0.0001: final val CE 3.3522 +- 0.0225 at step 305, 167.6 s
+01:07:51 done q4_t4_m8_hysx2_0.001: final val CE 3.3261 +- 0.0225 at step 305, 152.8 s
+01:08:10 done q4_t4_m8_hysx3_0.0001: final val CE 3.3540 +- 0.0225 at step 305, 161.1 s
+01:10:29 done q4_t4_m8_hysx3_0.001: final val CE 3.3293 +- 0.0225 at step 305, 144.3 s
+01:11:04 done q4_t4_m8_hysx1_soft25_0.0001: final val CE 3.3380 +- 0.0226 at step 305, 160.7 s
+01:13:05 done q4_t4_m8_hysx1_soft25_0.001: final val CE 3.3288 +- 0.0225 at step 305, 142.6 s
+01:13:58 done q4_t4_m8_hysx1_soft50_0.0001: final val CE 3.3458 +- 0.0227 at step 305, 160.7 s
+01:15:42 done q4_t4_m8_hysx1_soft50_0.001: final val CE 3.3350 +- 0.0225 at step 305, 144.0 s
+01:16:50 done q4_t6_m8_hysx0_0.0001: final val CE 3.3389 +- 0.0226 at step 305, 159.4 s
+01:18:18 done q4_t6_m8_hysx0_0.001: final val CE 3.3201 +- 0.0225 at step 305, 142.7 s
+01:19:43 done q4_t6_m8_hysx1_0.0001: final val CE 3.3438 +- 0.0226 at step 305, 159.1 s
+01:20:54 done q4_t6_m8_hysx1_0.001: final val CE 3.3199 +- 0.0224 at step 305, 142.9 s
+01:22:35 done q4_t6_m8_hysx0.5_0.0001: final val CE 3.3409 +- 0.0226 at step 305, 159.1 s
+01:23:28 done q4_t6_m8_hysx0.5_0.001: final val CE 3.3189 +- 0.0225 at step 305, 141.2 s
+01:25:29 done q4_t6_m8_hysx1_soft50_0.0001: final val CE 3.3382 +- 0.0226 at step 305, 160.9 s
+01:25:59 done q4_t6_m8_hysx1_soft50_0.001: final val CE 3.3186 +- 0.0225 at step 305, 137.4 s
+01:25:59 done pick_lane1: W1D_ARMS {'4': 'q4_t4_m8_hysx0.5', '6': 'q4_t6_m8_hysx1_soft50'}
+01:26:09 done pick_lane2: lane 2 sees {"4": "q4_t4_m8_hysx0.5", "6": "q4_t6_m8_hysx1_soft50"}
+01:54:02 done t4_f8_s1: final val CE 3.3071 +- 0.0222 at step 3050, 1670.2 s
+01:54:08 done t6_f8_s1: final val CE 3.2940 +- 0.0221 at step 3050, 1666.4 s
+02:22:02 done t4_f8_s2: final val CE 3.3088 +- 0.0221 at step 3050, 1668.4 s
+02:22:03 done t6_f8_s2: final val CE 3.2974 +- 0.0220 at step 3050, 1663.1 s
+02:49:58 done t6_f8_s3: final val CE 3.2962 +- 0.0220 at step 3050, 1663.9 s
+02:50:04 done t4_f8_s3: final val CE 3.3087 +- 0.0221 at step 3050, 1668.4 s
+ALL DONE

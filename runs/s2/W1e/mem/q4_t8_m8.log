@@ -1,0 +1,9 @@
+{"study": "stage2", "script": "s2d_gpt2.py", "arm": "q4_t8_m8", "init": "pretrained", "n_layer": 12, "n_embd": 768, "n_head": 12, "muon_lr": 0.001, "adamw_lr": 0.0001, "seed": 1, "steps": 3050, "stop_at": 50, "warmup": 152, "seqs_per_step": 32, "micro": 8, "seq_len": 1024, "tokens_per_step": 32768, "eval_windows": 16, "weight_decay": 0.1, "train_shards": "fineweb_train_000001.bin", "compile": true, "device": "cuda", "gpu": "NVIDIA A100-SXM4-40GB", "amp": "torch.float16", "ns_dtype": "torch.float16", "torch": "2.14.1+cu130", "hidden_weights": 84934656, "params": 124439808, "state_bytes_per_weight": 2.7812, "check": false, "deterministic": true, "val_ce_start": 3.43448, "val_se_start": 0.06791}
+{"step": 0, "val_ce": 3.49946, "val_se": 0.06604, "wall_s": 0.0}
+{"step": 10, "train_loss": 3.4522, "grad_norm": 2.6048, "changed4": 0.0009739134046766493, "lr_frac": 0.0658, "tok_per_s": 7132, "skipped": 0, "viol": 0, "mem_gb": 5.7}
+{"step": 20, "train_loss": 3.4362, "grad_norm": 1.8567, "changed4": 0.0009888425285433545, "lr_frac": 0.1316, "tok_per_s": 140071, "skipped": 0, "viol": 0, "mem_gb": 5.7}
+{"step": 30, "train_loss": 3.6038, "grad_norm": 1.6953, "changed4": 0.0009493886688609182, "lr_frac": 0.1974, "tok_per_s": 139948, "skipped": 0, "viol": 0, "mem_gb": 5.7}
+{"step": 40, "train_loss": 3.5016, "grad_norm": 1.4542, "changed4": 0.0010266362884898245, "lr_frac": 0.2632, "tok_per_s": 139831, "skipped": 0, "viol": 0, "mem_gb": 5.7}
+{"step": 50, "train_loss": 3.5678, "grad_norm": 1.499, "changed4": 0.001034713085786796, "lr_frac": 0.3289, "tok_per_s": 139524, "skipped": 0, "viol": 0, "mem_gb": 5.7}
+{"step": 50, "val_ce": 3.41628, "val_se": 0.07009, "wall_s": 55.4}
+final val CE 3.4163 +- 0.0701 at step 50, 55.4 s

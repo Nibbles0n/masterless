@@ -1,0 +1,29 @@
+% made by paper/icml/make_figures.py from the run JSONs; do not edit by hand
+\begin{tabular}{@{}lp{0.43\linewidth}p{0.27\linewidth}l@{}}
+\toprule
+& criterion & result & outcome \\
+\midrule
+P1a & ticker $\le$ fp32 copy (Muon) $+0.03$, each seed & +0.0011, +0.0006, +0.0023 & met \\
+P1b & ticker at least 0.02 below naive rounding and ECO-Muon & 0.160, 0.037 & met \\
+P1d & ticker within 0.01 of the exact fp32 carry & +0.0012 & met \\
+P1e & ticker below ECO-AdamW by $>$2 s.e., each seed & 0.079, 0.080, 0.080 & met \\
+P2a & ticker $\le$ fp32 copy $+0.03$, each seed & +0.0049, +0.0128, +0.0101 & met \\
+GPTQ & every 16-bit model rounded with GPTQ above the ticker by $>$2 s.e. & P1 +0.0091, +0.0122; P2 +0.0028 & \textbf{not met} \\
+P3a & rank correlation of the noise model with the gap $\ge 0.8$ & 0.795 & \textbf{not met} \\
+P3b & noise model predicts the smallest working carry & 12 bits predicted, 6 worked & \textbf{not met} \\
+W1a-P & 4-bit hysteresis carry at most half the plain carry's gap & 15\%, 10\% & met \\
+W1b & ticker below round-to-nearest ECO-AdamW by $>$2 s.e., each seed & 0.022, 0.021, 0.021 & met \\
+W1c & final format $\le$ fp32 copy $+0.03$, each seed & +0.0021, +0.0023, +0.0041 & met \\
+W1d-T & a 4- or 6-bit carry within 0.010 of the fp32 copy & 4-bit +0.0207, 6-bit +0.0083 & 6-bit met, \textbf{4-bit not met} \\
+W1e-A/B & ticker below tuned ECO-Muon (both roundings), each seed & 0.032, 0.035 & met \\
+W3a-B/F & ticker below bf16 (nearest) and FP8 master copies, each seed & 0.0100, 0.0427 & met \\
+P5a & RL: ticker $-$ 16-bit RL, 95\% lower end above $-4$ points & $-$3.7 [$-$5.2, $-$2.2] & \textbf{not met} \\
+P5d & RL: ticker $-$ fp32 master copy, 95\% lower end above $-3$ & +2.0 [+0.5, +3.6] & met \\
+W2d-A & RL, GPTQ start: ticker $-$ 16-bit RL + GPTQ, mean $-$ 2 s.e. above $-2$ & +1.31 $\pm$ 1.23 & met \\
+W2d-A+ & the same, above 0 (stretch) & +1.31 $\pm$ 1.23 & \textbf{not met} \\
+W2d-B & ticker $-$ fp32 master copy, above $-3$ & +1.69 $\pm$ 2.03 & met \\
+W2d-C & ticker $-$ 16-bit RL (6 seeds), above $-4$ & $-$0.76 $\pm$ 1.08 & met \\
+W2d-D & ticker $-$ standard QAT, above 0 & +7.86 $\pm$ 1.86 & met \\
+P6a & ticker's peak memory $\le 0.35\times$ the standard setup's & 0.318 & met \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,7 @@
+NVIDIA A100-SXM4-40GB, 40960 MiB
+env ok: torch 2.13.0+cu130 vllm 0.32.0 transformers 5.19.0
+GATE W2b-G runtime B: versions ok, starting exam 721 / 1319 (want 721) -> PASS
+ "share_moved_by_projection": 0.3802373899421908,
+ "share_codes_changed_by_projection": 8.239303984755696e-07,
+19:45:11 done c2b_s1 (exit 0): done: acc 0.51706 -> 0.55572, 20.09 s/step, 4295.6 s total
+20:51:15 done d2b_s1 (exit 0): done: acc 0.51706 -> 0.54663, 18.97 s/step, 3900.7 s total

@@ -1,0 +1,5 @@
+NVIDIA A100-SXM4-40GB, 40960 MiB
+torch 2.14.1+cu130
+data ready
+21:10:04 done q4_bf16copy_m8: AssertionError: a master left bf16
+GPU check failed: q4_bf16copy_m8

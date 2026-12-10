@@ -1,0 +1,48 @@
+% 1. INTRODUCTION. Budget: 1 page, including Figure 1. Write it SECOND TO LAST (before the abstract), once the
+% results are fixed; a rough version early is fine.
+% Old draft: ../main.tex lines 55-115 (good material; the new version is shorter and leads with the problem).
+\section{Introduction}\label{sec:intro}
+
+\plan{Paragraph 1, the problem (5-6 sentences). 4-bit weights are now the serving format (NVFP4, MXFP4). Training a
+4-bit model still means training a full-precision one: the optimizer updates an fp32 master copy and re-rounds it
+every step, as DeepSeek-V4 does in post-training. Why: a typical update is thousands of times smaller than the gap
+between 4-bit values, so rounding it alone erases it. The cost: memory, and a model being trained that is not the model
+being served, which matters most in RL, where a 4-bit generator writes the answers a full-precision trainer learns
+from. Cite: nvidia2025nvfp4, rouhani2023mx, deepseek2026v4, yao2025offpolicy, liu2025flashrl.}
+
+\plan{Paragraph 2, why the known fix fails for Muon (4-5 sentences). ECO removes the copy by adding each step's
+rounding error into the momentum; this works for SGD-momentum and Adam because their update is linear in the momentum.
+Muon is not: it replaces the momentum by a nearly orthogonal matrix, so its update has a nearly fixed size. An error
+placed in the momentum is reshaped on the way out; on GPT-2 small, at ECO's injection size, about 5\% of it arrives
+(Section~\ref{sec:mechanism}). Number source: runs/paper/M\_RESULT.md (4.6\%).}
+
+\plan{Paragraph 3, the idea (4-5 sentences). Keep the error next to the weight instead: each weight stores a 4-bit
+value and a small integer carry, the part of its intended position the grid cannot show yet, in units of its own gap.
+Each step: add the update to value + carry, round to nearest, keep the remainder as the new carry. With an exact carry
+this is Kahan summation and equals training with a float copy. Say plainly: during the update the ticker is roughly a
+12-bit number (4-bit value + 8-bit carry), so matching the float copy is what one should expect; the question is how
+few carry bits are enough. Credit Error Diffusion (bonin2026errordiffusion) as the binary-weight precursor.}
+
+\plan{Paragraph 4, results in words (3-4 sentences). Matches the float
+copy on GPT-2 small at 2.59 bytes per weight against 8 (or 12 with AdamW): +0.0010 $\pm$ 0.0002 behind an fp32 master
+copy in the same format [W3a]. Beats a fairly tuned ECO in its own setting: ECO-AdamW with round-to-nearest +0.021
+$\pm$ 0.0003 [W1b], ECO-Muon +0.032 [W1e]. Beats every cheaper master copy: bf16 +0.003 to +0.010, FP8 +0.043 [W3a].
+In RL (0.8B, GPTQ start) it ends at 71.9\% against 70.2\% for the fp32-master recipe (a tie, +1.7 $\pm$ 2.0) and 64.1\%
+for standard QAT (+7.9 $\pm$ 1.9), at 2.59 against 8.56 bytes [W2d]; \pending{Wave 3, 4B}. Say where it does NOT win
+(from scratch, bf16-SR + GPTQ ties; in RL, 16-bit RL rounded with GPTQ ties, +1.3 $\pm$ 1.2): reviewers trust a paper
+that says so up front.}
+
+\plan{Contributions: 3 bullets, each with a section pointer. (i) Why error feedback fails under orthogonalised
+updates: Proposition~\ref{prop:polar} plus a no-training measurement. (ii) The ticker, compared with the strongest
+baselines (float copy, ECO with AdamW and with Muon, bf16-SR rounded with GPTQ). (iii) Full-parameter RL with every
+weight in 4 bits, at 0.8B and \pending{4B (Wave 3)}. End with one sentence: every experiment and success criterion was registered before it ran
+(Table~\ref{tab:criteria}). Do NOT put the GitHub link here in the blind version.}
+
+\begin{figure}[t]
+\centering
+\placeholder{1.8cm}{FIGURE 1 (a), still to draw: where the rounding error lives --- float copy / ECO (in the
+momentum, through Newton--Schulz) / ticker (beside the weight).}\\[3pt]
+\includegraphics[width=\linewidth]{figures/fig1_ladder.pdf}
+\caption{\capplan{Caption states the takeaway, e.g. ``The ticker reaches float-copy quality at a third of its memory.''}}
+\label{fig:teaser}
+\end{figure}

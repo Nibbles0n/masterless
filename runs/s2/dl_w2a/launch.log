@@ -1,0 +1,20 @@
+48c9fbb........&variant=GPU&accelerator=A100: Service Unavailable
+72b07be........&variant=GPU&accelerator=A100: Service Unavailable
+[colab] Session READY.
+21:16:37 allocated w2a: [w2a] gpu-a100-s-usc1c0-284w2t8pzd8x4 | Hardware: A100 | Shape: Standard | Variant: GPU
+[colab] Uploaded '/tmp/claude-1000/-home-ubuntu-masterless/7d438534-36c3-490b-a28e-a9498069fa5c/scratchpad/w2code.tar.gz' to '/content/w2code.tar.gz'
+UNPACKED ['data', 'p5_rl.py', 'runs', 's2_gptq_qwen.py', 's2_rl.py']
+STARTED 473
+21:16:42 STARTED w2a
+21:16:43 NVIDIA A100-SXM4-40GB, 40960 MiB
+21:21:44 env ok: torch 2.13.0+cu130 vllm 0.32.0 transformers 5.19.0
+21:31:47 {"p5": "/content/ml/runs/s2/W2/check/p5/p5_ticker_muon_c8_hf_s1", "s2": "/content/ml/runs/s2/W2/check/s2/s2_ticker_muon_c8_fp32_rtn_hf_s1", "logged_rows": 3, "rows_equal": false, "tensors": 320, "tensors_differ": 320, "first_bad": ["model.e
+22:37:06 22:35:07 done a2_s1 (exit 0): done: acc 0.54663 -> 0.68385, 16.51 s/step, 3696.8 s total
+23:32:24 23:30:02 done a2_s2 (exit 0): done: acc 0.54663 -> 0.69977, 15.52 s/step, 3224.7 s total
+00:27:40 W2-G failed: stop before using (a2)
+00:27:40 job ended with exit code 3
+00:27:41 downloaded /content/W2A.log (1799 bytes)
+00:27:42 downloaded /content/W2A.tar.gz (136738 bytes)
+00:27:42 stopping runtime w2a (try 1)
+00:27:45 stopped; Current balance: 291.95 compute units Usage rate: 0.00/hr 
+launcher exit 1

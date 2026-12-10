@@ -1,0 +1,2 @@
+2026-12-09 15:06:55,535 - INFO - core.py:564 - flashinfer.jit: Building JIT module sampling; this can take several minutes on first use.
+flashinfer sampling module built

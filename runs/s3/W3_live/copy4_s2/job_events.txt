@@ -1,0 +1,6 @@
+2026-12-09T20:13:18Z +0s env: start
+2026-12-09T20:13:18Z +0s env: gpu 'NVIDIA RTX PRO 6000 Blackwell Workstation Edition' driver 615.71.09
+2026-12-09T20:14:40Z +82s env: packages installed
+2026-12-09T20:16:46Z +208s env: nvcc release 13.0, FlashInfer sampler built in 93 s
+2026-12-09T20:18:06Z +288s env: model downloaded in 79 s
+2026-12-09T20:18:06Z +288s train attempt 1 start (limit 18612s)

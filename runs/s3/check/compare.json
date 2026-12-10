@@ -1,0 +1,184 @@
+[
+ {
+  "arm": "ticker",
+  "start": "rtn",
+  "check": "s2h vs s3 fp32: weights file",
+  "same": true,
+  "detail": "55 tensors, 32498488 values, 0 tensors differ in any bit; +0/-0 only: 0"
+ },
+ {
+  "arm": "ticker",
+  "start": "rtn",
+  "check": "s2h vs s3 fp32: step numbers",
+  "same": true,
+  "detail": "3 steps x 5 numbers, 0 differ"
+ },
+ {
+  "arm": "ticker",
+  "start": "rtn",
+  "check": "s3 fp32 vs s3 packed: state hashes",
+  "same": true,
+  "detail": "3 steps x 4 hashes, steps differing: []"
+ },
+ {
+  "arm": "ticker",
+  "start": "rtn",
+  "check": "s3 fp32 vs s3 packed: weights file",
+  "same": true,
+  "detail": "55 tensors, 32498488 values, 0 tensors differ in any bit; +0/-0 only: 24135"
+ },
+ {
+  "arm": "ticker",
+  "start": "rtn",
+  "check": "s2h vs s3 packed: step numbers",
+  "same": true,
+  "detail": "3 steps x 5 numbers, 0 differ"
+ },
+ {
+  "arm": "ticker",
+  "start": "rtn",
+  "check": "s2h vs s3 packed: weights file",
+  "same": true,
+  "detail": "55 tensors, 32498488 values, 0 tensors differ in any bit; +0/-0 only: 24135"
+ },
+ {
+  "arm": "ticker",
+  "start": "gptq",
+  "check": "s2h vs s3 fp32: weights file",
+  "same": true,
+  "detail": "55 tensors, 32498488 values, 0 tensors differ in any bit; +0/-0 only: 0"
+ },
+ {
+  "arm": "ticker",
+  "start": "gptq",
+  "check": "s2h vs s3 fp32: step numbers",
+  "same": true,
+  "detail": "3 steps x 5 numbers, 0 differ"
+ },
+ {
+  "arm": "ticker",
+  "start": "gptq",
+  "check": "s3 fp32 vs s3 packed: state hashes",
+  "same": true,
+  "detail": "3 steps x 4 hashes, steps differing: []"
+ },
+ {
+  "arm": "ticker",
+  "start": "gptq",
+  "check": "s3 fp32 vs s3 packed: weights file",
+  "same": true,
+  "detail": "55 tensors, 32498488 values, 0 tensors differ in any bit; +0/-0 only: 24012"
+ },
+ {
+  "arm": "ticker",
+  "start": "gptq",
+  "check": "s2h vs s3 packed: step numbers",
+  "same": true,
+  "detail": "3 steps x 5 numbers, 0 differ"
+ },
+ {
+  "arm": "ticker",
+  "start": "gptq",
+  "check": "s2h vs s3 packed: weights file",
+  "same": true,
+  "detail": "55 tensors, 32498488 values, 0 tensors differ in any bit; +0/-0 only: 24012"
+ },
+ {
+  "arm": "copy4",
+  "start": "rtn",
+  "check": "s2h vs s3 fp32: weights file",
+  "same": true,
+  "detail": "55 tensors, 32498488 values, 0 tensors differ in any bit; +0/-0 only: 0"
+ },
+ {
+  "arm": "copy4",
+  "start": "rtn",
+  "check": "s2h vs s3 fp32: step numbers",
+  "same": true,
+  "detail": "3 steps x 5 numbers, 0 differ"
+ },
+ {
+  "arm": "copy4",
+  "start": "rtn",
+  "check": "s3 fp32 vs s3 packed: state hashes",
+  "same": true,
+  "detail": "3 steps x 4 hashes, steps differing: []"
+ },
+ {
+  "arm": "copy4",
+  "start": "rtn",
+  "check": "s3 fp32 vs s3 packed: weights file",
+  "same": true,
+  "detail": "55 tensors, 32498488 values, 0 tensors differ in any bit; +0/-0 only: 24146"
+ },
+ {
+  "arm": "copy4",
+  "start": "rtn",
+  "check": "s2h vs s3 packed: step numbers",
+  "same": true,
+  "detail": "3 steps x 5 numbers, 0 differ"
+ },
+ {
+  "arm": "copy4",
+  "start": "rtn",
+  "check": "s2h vs s3 packed: weights file",
+  "same": true,
+  "detail": "55 tensors, 32498488 values, 0 tensors differ in any bit; +0/-0 only: 24146"
+ },
+ {
+  "arm": "copy4",
+  "start": "gptq",
+  "check": "s2h vs s3 fp32: weights file",
+  "same": true,
+  "detail": "55 tensors, 32498488 values, 0 tensors differ in any bit; +0/-0 only: 0"
+ },
+ {
+  "arm": "copy4",
+  "start": "gptq",
+  "check": "s2h vs s3 fp32: step numbers",
+  "same": true,
+  "detail": "3 steps x 5 numbers, 0 differ"
+ },
+ {
+  "arm": "copy4",
+  "start": "gptq",
+  "check": "s3 fp32 vs s3 packed: state hashes",
+  "same": true,
+  "detail": "3 steps x 4 hashes, steps differing: []"
+ },
+ {
+  "arm": "copy4",
+  "start": "gptq",
+  "check": "s3 fp32 vs s3 packed: weights file",
+  "same": true,
+  "detail": "55 tensors, 32498488 values, 0 tensors differ in any bit; +0/-0 only: 24042"
+ },
+ {
+  "arm": "copy4",
+  "start": "gptq",
+  "check": "s2h vs s3 packed: step numbers",
+  "same": true,
+  "detail": "3 steps x 5 numbers, 0 differ"
+ },
+ {
+  "arm": "copy4",
+  "start": "gptq",
+  "check": "s2h vs s3 packed: weights file",
+  "same": true,
+  "detail": "55 tensors, 32498488 values, 0 tensors differ in any bit; +0/-0 only: 24042"
+ },
+ {
+  "arm": "float",
+  "start": "bf16",
+  "check": "s2h vs s3: weights file",
+  "same": true,
+  "detail": "55 tensors, 32498488 values, 0 tensors differ in any bit; +0/-0 only: 0"
+ },
+ {
+  "arm": "float",
+  "start": "bf16",
+  "check": "s2h vs s3: step numbers",
+  "same": true,
+  "detail": "3 steps x 5 numbers, 0 differ"
+ }
+]

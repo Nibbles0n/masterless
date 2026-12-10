@@ -1,0 +1,7 @@
+W3u CPU check, padded fixed shapes (s3c --bucket 64) vs s3b, after 3 steps, per tensor:
+distance between the two runs' weights divided by the size of s3b's own 3-step update (weights now minus start).
+float:  largest 0.138 (layers.2.linear_attn.in_proj_a), median 0.0067.  The 8.7% "weights_max_rel_diff" in
+        cpu_check.json is layers.0.post_attention_layernorm, a weight that starts at 0 (its update is all of it).
+ticker: largest 0.046 (layers.3.self_attn.k_proj), median 0.0043.
+Step 1 losses are equal in all arms; later steps differ in the 3rd-4th digit (rounding of other kernel shapes,
+amplified by AdamW on near-zero gradients and by the random rounding of the 4-bit arms).

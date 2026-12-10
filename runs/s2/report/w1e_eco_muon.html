@@ -1,0 +1,112 @@
+<title>ECO-Muon Fairness Test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f6f5f1;--surface:#fff;--ink:#1c1b19;--ink-2:#55534d;--ink-3:#8a877f;--line:#e2e0d8;--fc:#6b6962;--c4:#eb6834;--eco:#3b6fb6;--eco2:#8fb0de;--tun:#d3d0c6;--ok:#1d7a4f;--okbg:#e3f3ea;--warnbg:#fbf1dc;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--surface:#1d1d1b;--ink:#f0efec;--ink-2:#c3c2b7;--ink-3:#8a877f;--line:#33322f;--fc:#b5b3aa;--c4:#ef7a49;--eco:#6f9ee0;--eco2:#33557f;--tun:#5e5c55;--ok:#5fc48f;--okbg:#17301f;--warnbg:#33280f;--warn:#e3b25a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141413;--surface:#1d1d1b;--ink:#f0efec;--ink-2:#c3c2b7;--ink-3:#8a877f;--line:#33322f;--fc:#b5b3aa;--c4:#ef7a49;--eco:#6f9ee0;--eco2:#33557f;--tun:#5e5c55;--ok:#5fc48f;--okbg:#17301f;--warnbg:#33280f;--warn:#e3b25a;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:28px;line-height:1.2;margin:0 0 12px;text-wrap:balance;font-weight:600}
+h2{font-size:19px;margin:36px 0 8px;font-weight:600;text-wrap:balance}
+p{max-width:65ch;margin:0 0 12px;color:var(--ink-2)}
+.lede{font-size:18px;color:var(--ink)}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+.verdicts{display:grid;gap:10px}
+.v{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
+.pill{font:500 12px "IBM Plex Mono",monospace;padding:2px 8px;border-radius:4px;letter-spacing:.04em}
+.pass{background:var(--okbg);color:var(--ok)}
+.v b{font-weight:500}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.note{background:var(--warnbg);border-color:transparent}
+.note p{color:var(--ink)}
+.note b{color:var(--warn);font-weight:600}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:540px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--ink-3);font-size:12px;letter-spacing:.03em}
+td{font-family:"IBM Plex Mono",monospace;font-size:13px}
+td:first-child{font-family:"IBM Plex Sans",sans-serif;font-size:14px}
+.foot{font-size:14px;color:var(--ink-3);margin-top:32px}
+</style>
+<div class="wrap">
+<h1>ECO with Muon loses fairly: tuning and rounding explain little of the gap</h1>
+<p class="lede">P1 beat ECO-Muon by 0.037 at one seed and an untuned rate. With its learning rate tuned and its rounding made round-to-nearest, ECO-Muon still ends 0.032 behind the 4-bit ticker in every seed. It ends about where it would if its hidden matrices never moved at all.</p>
+
+<div class="card verdicts">
+  <div class="v"><span class="pill pass">PASS</span><span><b>W1e-A.</b> The ticker beats tuned round-to-nearest ECO-Muon in all 3 seeds, by +0.0320 ± 0.0001 (about 19 standard errors each).</span></div>
+  <div class="v"><span class="pill pass">PASS</span><span><b>W1e-B.</b> The ticker beats tuned random-rounding ECO-Muon (P1's version) in all 3 seeds, by +0.0346 ± 0.0001.</span></div>
+  <div class="v"><span class="pill pass">PASS</span><span><b>W1e-F, the freezing reading.</b> Round-to-nearest ECO-Muon ends 0.003 from the frozen control and 0.032 from the ticker.</span></div>
+</div>
+
+<h2>Final loss after 100M tokens</h2>
+<p>Each dot is one seed; the black tick marks the mean. The dashed line is the frozen control: the same model with Muon's rate set to 0, so the hidden matrices never change and only the rest of the network trains.</p>
+<div class="card chart" id="c1"></div>
+
+<h2>Where P1's 0.037 gap came from</h2>
+<p>Seed 1, paired over 256 evaluation windows. ECO-AdamW from W1b is shown for contrast: there, most of the gap was random rounding. With Muon, almost all of it survives a fair setup.</p>
+<div class="card chart" id="c2"></div>
+
+<h2>Why it freezes</h2>
+<p>ECO keeps no full-precision weight. It folds each step's rounding error into the momentum, which only works if the next update keeps that correction. Muon rescales every update to a fixed size and shape (its Newton–Schulz step), which discards the correction. A weight then moves only when one step alone is big enough to reach the next 4-bit value, and almost none are. Per step, round-to-nearest ECO-Muon changes 1.5 in a million 4-bit values and random rounding changes 5 in 100 million. The ticker changes 1.4 in a thousand. Random-rounding ECO-Muon ends level with the frozen control (+0.00004 ± 0.00003).</p>
+
+<div class="card note">
+<p><b>Memory: the saving is still a count, not a measurement.</b> Measured alone on the A100, the ticker's peak memory was 5.70 GB against the float copy's 5.62 GB, while the counted state predicts about 0.41 GB <em>less</em>. The research code stores every 4-bit value and 8-bit momentum in a 32-bit number so that any rounding rule can be tried, and keeps the 8-bit carry on top. The extra 0.08 GB is exactly that carry (85M weights × 1 byte). Measuring the saving needs packed storage, which the repo does not have. Step time: 0.234 s against 0.232 s (about 1% slower).</p>
+</div>
+
+<h2>All runs</h2>
+<div class="tw"><table>
+<tr><th>Seed</th><th>Float copy (P1)</th><th>4-bit ticker (P1)</th><th>ECO-Muon, nearest, 1e-2</th><th>ECO-Muon, random, 1e-4</th><th>Frozen</th></tr>
+<tr><td>1</td><td>3.28733</td><td>3.28841</td><td>3.32040</td><td>3.32321</td><td>3.32317</td></tr>
+<tr><td>2</td><td>3.28860</td><td>3.28921</td><td>3.32148</td><td>3.32365</td><td>–</td></tr>
+<tr><td>3</td><td>3.28661</td><td>3.28890</td><td>3.32072</td><td>3.32351</td><td>–</td></tr>
+</table></div>
+<p style="margin-top:12px">Tuning (10M tokens, seed 1): round to nearest 3e-4 3.3555, 1e-3 3.3535, 3e-3 3.3497, 1e-2 <b>3.3433</b>; random rounding 1e-4 <b>3.3567</b>, 3e-4 3.3568, 1e-3 3.3612, 3e-3 3.3773. Both picks sit at the edge of the grid after the one extension the plan allows.</p>
+
+<p class="foot">GPT-2 small from pretrained weights, 100M tokens, one A100 40GB, seeds 1–3, Newton–Schulz in fp32 for ECO. Scripts <code>s2d_gpt2.py</code> and <code>s2e_gpt2.py</code>; pass lines written in <code>STAGE2_PLAN.md</code> before the runs; full result in <code>runs/s2/W1e/RESULT.md</code>. Cost at most 22.3 compute units (cap 30). Not tested: ECO-Muon above 1e-2, where round to nearest was still improving; the frozen control at seeds 2–3; packed storage.</p>
+</div>
+<script>
+const S={fc:[3.28733,3.28860,3.28661],t4:[3.28841,3.28921,3.28890],rtn:[3.32040,3.32148,3.32072],sr:[3.32321,3.32365,3.32351]};
+const FROZEN=3.32317;
+const ROWS=[['fc','Float copy (P1, lr 1e-3)','var(--fc)'],['t4','4-bit ticker (P1, lr 1e-3)','var(--c4)'],['rtn','ECO-Muon, round to nearest (1e-2)','var(--eco)'],['sr','ECO-Muon, random rounding (1e-4)','var(--eco)']];
+const c1=document.getElementById('c1'),c2=document.getElementById('c2');
+const mean=a=>a.reduce((x,y)=>x+y)/a.length;
+function draw1(){
+  const narrow=c1.clientWidth<560,W=narrow?380:700,L=narrow?18:230,R=20,T=narrow?30:34,rowH=narrow?58:46,H=T+rowH*4+34;
+  const x0=3.280,x1=3.330,x=v=>L+(v-x0)/(x1-x0)*(W-L-R);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Final loss per arm: float copy 3.2875, ticker 3.2888, ECO-Muon round to nearest 3.3209, random rounding 3.3235, frozen control 3.3232.">`;
+  for(let v=3.28;v<=3.330+1e-9;v+=0.01){s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T-4}" y2="${H-30}" stroke="var(--line)"/><text x="${x(v)}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono">${v.toFixed(2)}</text>`}
+  s+=`<line x1="${x(FROZEN)}" x2="${x(FROZEN)}" y1="${T-12}" y2="${H-30}" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  s+=`<text x="${x(FROZEN)-6}" y="${T-16}" text-anchor="end" font-size="11" fill="var(--ink-2)">frozen control 3.3232</text>`;
+  ROWS.forEach(([k,lab,c],i)=>{const yc=T+rowH*i+(narrow?36:rowH/2),m=mean(S[k]);
+    if(narrow) s+=`<text x="${L}" y="${yc-16}" font-size="12" fill="var(--ink-2)">${lab}</text>`;
+    else s+=`<text x="${L-12}" y="${yc+4}" text-anchor="end" font-size="13" fill="var(--ink-2)">${lab}</text>`;
+    s+=`<line x1="${x(m)}" x2="${x(m)}" y1="${yc-11}" y2="${yc+11}" stroke="var(--ink)" stroke-width="2"/>`;
+    S[k].forEach((v,j)=>{s+=`<circle cx="${x(v)}" cy="${yc+(j-1)*5}" r="5" fill="${c}" stroke="var(--surface)" stroke-width="2"><title>${lab}, seed ${j+1}: ${v.toFixed(5)}</title></circle>`});
+    const lx=x(m)+(k==='fc'||k==='t4'?14:-14),anc=k==='fc'||k==='t4'?'start':'end';
+    s+=`<text x="${lx}" y="${yc+(narrow?20:-10)}" text-anchor="${anc}" font-size="11" fill="var(--ink)" font-family="IBM Plex Mono">${m.toFixed(4)}</text>`});
+  s+=`<text x="${W-R}" y="${H-36}" text-anchor="end" font-size="11" fill="var(--ink-3)"></text></svg>`;
+  c1.innerHTML=s+`<div class="legend"><span>lower is better · each dot one seed · black tick = mean</span></div>`;
+}
+const SPLIT=[{lab:'ECO-Muon (this test)',parts:[['Left with a fair setup',0.0320,'var(--eco)'],['Rounding',0.0028,'var(--eco2)'],['Tuning',0.0021,'var(--tun)']],tot:0.0369},
+             {lab:'ECO-AdamW (W1b)',parts:[['Left with a fair setup',0.021,'var(--eco)'],['Rounding',0.059,'var(--eco2)']],tot:0.080}];
+function draw2(){
+  const narrow=c2.clientWidth<560,W=narrow?380:700,L=narrow?18:150,R=narrow?48:60,T=narrow?6:10,rowH=narrow?66:50,H=T+rowH*2+28;
+  const x=v=>L+v/0.085*(W-L-R);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gap to the ticker split into parts. ECO-Muon: 0.032 left, 0.003 rounding, 0.002 tuning, total 0.037. ECO-AdamW: 0.021 left, 0.059 rounding, total 0.080.">`;
+  for(let v=0;v<=0.08+1e-9;v+=0.02){s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-24}" stroke="var(--line)"/><text x="${x(v)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono">${v.toFixed(2)}</text>`}
+  SPLIT.forEach((r,i)=>{const y=T+rowH*i+(narrow?24:12),bh=22;let a=0;
+    if(narrow) s+=`<text x="${L}" y="${y-6}" font-size="12" fill="var(--ink-2)">${r.lab}</text>`;
+    else s+=`<text x="${L-12}" y="${y+bh/2+4}" text-anchor="end" font-size="13" fill="var(--ink-2)">${r.lab}</text>`;
+    r.parts.forEach(([n,v,c])=>{const w=x(a+v)-x(a);s+=`<rect x="${x(a)+(a>0?1:0)}" y="${y}" width="${Math.max(1,w-(a>0?1:0))}" height="${bh}" rx="${a===0?3:0}" fill="${c}"><title>${n}: ${v.toFixed(4)}</title></rect>`;a+=v});
+    s+=`<text x="${x(r.tot)+6}" y="${y+bh/2+4}" font-size="11" fill="var(--ink)" font-family="IBM Plex Mono">${r.tot.toFixed(3)}</text>`});
+  c2.innerHTML=s+`</svg><div class="legend"><span><i style="background:var(--eco)"></i>Left with a fair setup</span><span><i style="background:var(--eco2)"></i>Random rounding</span><span><i style="background:var(--tun)"></i>Learning-rate tuning</span></div>`;
+}
+function draw(){draw1();draw2()}
+draw();addEventListener('resize',draw);
+</script>

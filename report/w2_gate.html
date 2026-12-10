@@ -1,0 +1,193 @@
+<title>Wave 2 Gate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, a status strip, two charts, a seed table, then what did not run. */
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --ink: #14171c; --ink-2: #4a5160; --ink-3: #737b8a; --rule: #dde1e8;
+  --p5: #2a78d6; --a2: #eb6834; --band: #e7ebf1; --fail: #c62f2f; --fail-bg: #fbe9e9;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121418; --panel: #1a1d23; --ink: #eef0f3; --ink-2: #b9bfca; --ink-3: #8c93a1; --rule: #2d323b;
+  --p5: #3987e5; --a2: #d95926; --band: #252a33; --fail: #ef7373; --fail-bg: #3a1f22; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121418; --panel: #1a1d23; --ink: #eef0f3; --ink-2: #b9bfca; --ink-3: #8c93a1; --rule: #2d323b;
+  --p5: #3987e5; --a2: #d95926; --band: #252a33; --fail: #ef7373; --fail-bg: #3a1f22; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 1.1rem; margin: 0 0 4px; font-weight: 600; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.lede { color: var(--ink-2); }
+.head { display: flex; flex-direction: column; gap: 10px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--mono); letter-spacing: .05em;
+  color: var(--fail); background: var(--fail-bg); border-radius: 999px; padding: 3px 10px; width: fit-content; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.stat { background: var(--panel); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat b { font: 500 1.45rem var(--mono); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12.5px; color: var(--ink-3); }
+.stat.bad b { color: var(--fail); }
+section { display: flex; flex-direction: column; gap: 10px; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; position: relative; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--mono); font-size: 11px; fill: var(--ink-3); }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font: 12px/1.4 var(--mono);
+  padding: 6px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 620px; }
+th, td { text-align: right; padding: 7px 12px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 500; color: var(--ink-3); font-size: 12px; }
+tr:last-child td { border-bottom: 0; }
+td.m { font-family: var(--mono); }
+.grp { color: var(--ink-3); font-size: 12px; }
+ul { margin: 0; padding-left: 20px; max-width: 68ch; display: flex; flex-direction: column; gap: 6px; }
+.note { color: var(--ink-2); font-size: 14px; }
+code { font-family: var(--mono); font-size: .9em; }
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } h1 { font-size: 1.45rem; } }
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div class="eyebrow">Stage 2 · Wave 2 · 2026-12-04</div>
+    <h1>Wave 2 stopped at its gate</h1>
+    <div class="pill" role="status">✕ W2-G FAIL</div>
+    <p class="lede">Before testing the 4-bit ticker from a GPTQ start, Wave 2 had to repeat P5's 16-bit RL result to within 2 points. It came out 2.27 points lower, so the job stopped by script. Nothing past the gate ran.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><span>16-bit RL now (a2)</span><b>70.03%</b><span>± 0.96, 3 seeds</span></div>
+    <div class="stat"><span>P5's 16-bit RL (a)</span><b>72.30%</b><span>± 0.59, 3 seeds</span></div>
+    <div class="stat bad"><span>difference</span><b>−2.27</b><span>allowed: within ±2.00</span></div>
+    <div class="stat"><span>units spent</span><b>≈30</b><span>of the 110 cap</span></div>
+  </div>
+
+  <section>
+    <h2>Exam score after 200 RL steps, per seed</h2>
+    <p class="note">GSM8K test set, 1,319 questions, greedy decoding. The grey band is the gate: P5's mean ± 2 points. The bar on each row is that arm's mean.</p>
+    <div class="legend"><span><i style="background:var(--p5)"></i>P5 (a)</span><span><i style="background:var(--a2)"></i>Wave 2 (a2)</span></div>
+    <div class="panel" id="dots"></div>
+  </section>
+
+  <section>
+    <h2>Training went the same way</h2>
+    <p class="note">Share of training answers that were correct, mean of 3 seeds, averaged over the last 20 steps. Both runs reach about 0.73. Only the held-out exam differs.</p>
+    <div class="legend"><span><i style="background:var(--p5)"></i>P5 (a)</span><span><i style="background:var(--a2)"></i>Wave 2 (a2)</span></div>
+    <div class="panel" id="curve"></div>
+  </section>
+
+  <section>
+    <h2>Seed by seed</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th></th><th colspan="3" class="grp" style="text-align:center">Wave 2 (a2)</th><th colspan="3" class="grp" style="text-align:center">P5 (a)</th></tr>
+      <tr><th>seed</th><th>1</th><th>2</th><th>3</th><th>1</th><th>2</th><th>3</th></tr></thead>
+      <tbody>
+        <tr><td>exam at step 0</td><td class="m">54.66</td><td class="m">54.66</td><td class="m">54.66</td><td class="m">54.66</td><td class="m">54.66</td><td class="m">54.66</td></tr>
+        <tr><td>exam at step 200 (%)</td><td class="m">68.39</td><td class="m">69.98</td><td class="m">71.72</td><td class="m">72.93</td><td class="m">71.11</td><td class="m">72.86</td></tr>
+        <tr><td>training reward, last 50 steps</td><td class="m">0.720</td><td class="m">0.732</td><td class="m">0.737</td><td class="m">0.730</td><td class="m">0.721</td><td class="m">0.716</td></tr>
+        <tr><td>exam answer length (tokens)</td><td class="m">373</td><td class="m">452</td><td class="m">345</td><td class="m">423</td><td class="m">341</td><td class="m">447</td></tr>
+        <tr><td>answers cut at 1,024 tokens</td><td class="m">1.8%</td><td class="m">7.5%</td><td class="m">3.2%</td><td class="m">5.2%</td><td class="m">3.1%</td><td class="m">3.6%</td></tr>
+        <tr><td>seconds per step</td><td class="m">16.5</td><td class="m">15.5</td><td class="m">15.1</td><td class="m">14.4</td><td class="m">14.3</td><td class="m">18.0</td></tr>
+        <tr><td>peak GPU memory (GB)</td><td class="m">26.8</td><td class="m">29.3</td><td class="m">29.3</td><td class="m">29.3</td><td class="m">29.3</td><td class="m">26.8</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section>
+    <h2>What is the same, and what is not</h2>
+    <ul>
+      <li><b>Same:</b> A100 40GB, torch 2.13.0, vLLM 0.32.0, transformers 5.19.0, every setting, and the starting exam score to the last digit.</li>
+      <li><b>Different:</b> the flash-linear-attention package is 0.6.1 now and was 0.6.0 in P5. Both setups install it without pinning a version. It runs the linear-attention layers during training.</li>
+      <li><b>Not known:</b> whether that version, or plain seed-to-seed luck, explains the gap. Counted over seeds, the difference is 2.27 ± 1.13 points, about two standard errors. Paired question by question, the 95% interval is −3.80 to −0.75.</li>
+      <li><b>Code check:</b> on the CPU, the new script repeated the old one bit for bit. On the A100 the runs matched at step 1 and then drifted slightly. This is typical of GPU sums that don't repeat exactly, but a script bug skipped the test that would prove it. The 16-bit arm doesn't use any of the new 4-bit code.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Not run</h2>
+    <p class="note">The 4-bit roundings of the 16-bit weights, the GPTQ start's exam score, the ticker from the GPTQ start (c2) and the master-copy recipe from the same start (d2). So W2-A, W2-A+, W2-B, W2-C and the prediction are untested. The second A100 was never started. Details: <code>runs/s2/W2/RESULT.md</code>.</p>
+  </section>
+</div>
+
+<script>
+const D = {"a2":{"end":[68.39,69.98,71.72],"reward":[0.4076,0.377,0.3754,0.3831,0.3862,0.3893,0.3916,0.3975,0.4052,0.4055,0.4129,0.415,0.4208,0.4211,0.426,0.4339,0.4341,0.4374,0.4427,0.4503,0.4562,0.4644,0.4702,0.478,0.4822,0.4855,0.4922,0.5016,0.5078,0.5159,0.5184,0.5246,0.5295,0.5415,0.5491,0.5508,0.5594,0.5658,0.5724,0.5755,0.582,0.5854,0.5928,0.5967,0.6039,0.6137,0.6203,0.6205,0.6237,0.6275,0.6326,0.637,0.643,0.6407,0.6398,0.6467,0.6496,0.6519,0.6484,0.6505,0.6502,0.6552,0.6557,0.6572,0.6589,0.66,0.6592,0.663,0.6615,0.6603,0.6619,0.6669,0.6678,0.6703,0.6729,0.6708,0.6739,0.677,0.6812,0.6808,0.6818,0.6804,0.6803,0.6831,0.6815,0.6781,0.6803,0.6784,0.6824,0.6848,0.6863,0.6857,0.6878,0.6908,0.6933,0.695,0.694,0.6938,0.693,0.6917,0.6953,0.6991,0.7023,0.6993,0.704,0.7054,0.7065,0.7085,0.7085,0.7093,0.7063,0.7056,0.7018,0.7031,0.6996,0.6994,0.6996,0.702,0.7046,0.7085,0.7081,0.7064,0.7098,0.7137,0.7138,0.7176,0.7171,0.7173,0.7188,0.7197,0.7249,0.7227,0.7219,0.7172,0.72,0.7184,0.7172,0.7143,0.716,0.7148,0.7144,0.715,0.71,0.7099,0.7079,0.7051,0.7047,0.7012,0.7,0.6976,0.6938,0.699,0.6988,0.7025,0.6993,0.7,0.702,0.6982,0.6966,0.6979,0.6979,0.6985,0.7023,0.701,0.7027,0.7055,0.7067,0.7135,0.715,0.719,0.7241,0.7204,0.7241,0.7236,0.7291,0.7318,0.7327,0.738,0.7348,0.7355,0.7367,0.7367,0.7384,0.7381,0.7378,0.7391,0.7423,0.742,0.739,0.7386,0.7335,0.7378,0.735,0.7346,0.7342,0.7347,0.7324,0.7323,0.7373,0.7363]},"p5":{"end":[72.93,71.11,72.86],"reward":[0.4076,0.3802,0.3772,0.3737,0.3703,0.3772,0.3826,0.3924,0.4021,0.4026,0.4109,0.413,0.4172,0.4198,0.4245,0.4305,0.4337,0.4363,0.4411,0.4484,0.4542,0.4636,0.4723,0.4842,0.4915,0.4952,0.5021,0.5111,0.5172,0.5254,0.5295,0.5381,0.5464,0.5568,0.5646,0.5682,0.5764,0.5857,0.5943,0.5969,0.604,0.6063,0.6124,0.6143,0.6194,0.6286,0.6382,0.6383,0.6411,0.6475,0.6527,0.6542,0.659,0.6587,0.6592,0.665,0.6657,0.6631,0.66,0.6612,0.6623,0.6676,0.6685,0.6691,0.6732,0.6742,0.6706,0.674,0.6735,0.6693,0.6712,0.6776,0.6769,0.6796,0.6826,0.6802,0.6833,0.6894,0.6934,0.6937,0.691,0.69,0.6899,0.6944,0.6904,0.688,0.6902,0.6885,0.6909,0.6954,0.6955,0.6922,0.6952,0.6955,0.694,0.6963,0.6962,0.6935,0.6917,0.6906,0.6972,0.699,0.7016,0.698,0.7029,0.7034,0.7036,0.7052,0.7068,0.7058,0.7032,0.7047,0.7008,0.7006,0.6993,0.699,0.6983,0.7023,0.7052,0.7081,0.7061,0.7053,0.7061,0.7082,0.7094,0.7123,0.7111,0.7115,0.7115,0.7134,0.7166,0.7126,0.7117,0.7072,0.711,0.7094,0.7104,0.7095,0.7107,0.7115,0.7117,0.7126,0.7098,0.7141,0.7146,0.712,0.7133,0.7107,0.7083,0.7055,0.7033,0.7086,0.7104,0.7156,0.714,0.7136,0.7122,0.7092,0.7085,0.7074,0.7062,0.706,0.7077,0.7055,0.705,0.708,0.709,0.7123,0.7153,0.7178,0.7198,0.715,0.717,0.7172,0.7187,0.7226,0.7264,0.7275,0.722,0.7223,0.7228,0.7229,0.7213,0.7195,0.7157,0.7174,0.7179,0.7187,0.7161,0.7162,0.7159,0.7214,0.7182,0.7181,0.7221,0.7233,0.7173,0.7193,0.7266,0.7292]}};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+function tip(panel) { const t = document.createElement("div"); t.className = "tip"; t.hidden = true; panel.appendChild(t); return t; }
+function place(panel, svg, t, x, y, html) {
+  const r = svg.getBoundingClientRect(), pr = panel.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+  t.innerHTML = html; t.hidden = false;
+  t.style.left = (r.left - pr.left + x * r.width / vb.width) + "px"; t.style.top = (r.top - pr.top + y * r.height / vb.height) + "px";
+}
+
+function dots() {
+  const panel = document.getElementById("dots"); panel.innerHTML = "";
+  const W = Math.max(300, panel.clientWidth - 32), H = 190, L = W < 500 ? 84 : 112, R = 12, T = 22, B = 30;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Exam score per seed: Wave 2 seeds 68.39, 69.98, 71.72; P5 seeds 72.93, 71.11, 72.86" }, panel);
+  const x0 = 66, x1 = 76, X = v => L + (v - x0) / (x1 - x0) * (W - L - R);
+  el("rect", { x: X(70.302), y: T, width: X(74.302) - X(70.302), height: H - T - B, fill: css("--band") }, svg);
+  for (let v = 66; v <= 76; v += (W < 500 ? 4 : 2)) {
+    el("line", { x1: X(v), x2: X(v), y1: T, y2: H - B, stroke: css("--rule"), "stroke-width": 1 }, svg);
+    el("text", { x: X(v), y: H - B + 18, "text-anchor": "middle" }, svg).textContent = v + "%";
+  }
+  el("line", { x1: X(72.302), x2: X(72.302), y1: T, y2: H - B, stroke: css("--ink-3"), "stroke-width": 1, "stroke-dasharray": "3 3" }, svg);
+  el("text", { x: X(72.302), y: T - 8, "text-anchor": "middle" }, svg).textContent = "gate 70.3–74.3";
+  const t = tip(panel);
+  const rows = [["P5 (a)", D.p5.end, "--p5", 62], ["Wave 2 (a2)", D.a2.end, "--a2", 124]];
+  for (const [name, vals, col, y] of rows) {
+    const lab = el("text", { x: 0, y: y + 4 }, svg); lab.textContent = name; lab.style.fill = css("--ink-2"); lab.style.fontFamily = "var(--sans)"; lab.style.fontSize = W < 500 ? "12px" : "13px";
+    const m = vals.reduce((a, b) => a + b) / vals.length;
+    el("rect", { x: X(m) - 1.5, y: y - 16, width: 3, height: 32, rx: 1.5, fill: css("--ink") }, svg);
+    const mt = el("text", { x: X(m), y: y - 22, "text-anchor": "middle" }, svg); mt.textContent = "mean " + m.toFixed(2); mt.style.fill = css("--ink-2");
+    vals.forEach((v, i) => {
+      const yy = y + (i - 1) * 9;
+      const c = el("circle", { cx: X(v), cy: yy, r: 6, fill: css(col), stroke: css("--panel"), "stroke-width": 2 }, svg);
+      const hit = el("circle", { cx: X(v), cy: yy, r: 12, fill: "transparent" }, svg);
+      hit.addEventListener("pointerenter", () => { c.setAttribute("r", 8); place(panel, svg, t, X(v), yy, `${name} · seed ${i + 1}<br>${v.toFixed(2)}%`); });
+      hit.addEventListener("pointerleave", () => { c.setAttribute("r", 6); t.hidden = true; });
+    });
+  }
+}
+
+function curve() {
+  const panel = document.getElementById("curve"); panel.innerHTML = "";
+  const W = Math.max(300, panel.clientWidth - 32), H = W < 500 ? 220 : 260, L = 40, R = 12, T = 12, B = 32, n = D.a2.reward.length;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Training reward over 200 steps; both arms rise from about 0.4 to about 0.73" }, panel);
+  const y0 = 0.35, y1 = 0.8, X = i => L + i / (n - 1) * (W - L - R), Y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
+  for (let v = 0.4; v <= 0.8001; v += 0.1) {
+    el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: css("--rule"), "stroke-width": 1 }, svg);
+    el("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = v.toFixed(1);
+  }
+  for (let s = 0; s <= 200; s += (W < 500 ? 100 : 50)) el("text", { x: X(Math.min(s, n - 1)), y: H - B + 18, "text-anchor": "middle" }, svg).textContent = s === 0 ? "step 0" : s;
+  const path = a => a.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+  el("path", { d: path(D.p5.reward), fill: "none", stroke: css("--p5"), "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+  el("path", { d: path(D.a2.reward), fill: "none", stroke: css("--a2"), "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+  const cross = el("line", { y1: T, y2: H - B, stroke: css("--ink-3"), "stroke-width": 1, visibility: "hidden" }, svg);
+  const mp = el("circle", { r: 4, fill: css("--p5"), stroke: css("--panel"), "stroke-width": 2, visibility: "hidden" }, svg);
+  const ma = el("circle", { r: 4, fill: css("--a2"), stroke: css("--panel"), "stroke-width": 2, visibility: "hidden" }, svg);
+  const t = tip(panel);
+  const hit = el("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent" }, svg);
+  hit.addEventListener("pointermove", ev => {
+    const r = svg.getBoundingClientRect(), vx = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((vx - L) / (W - L - R) * (n - 1))));
+    for (const e of [cross, mp, ma]) e.setAttribute("visibility", "visible");
+    cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i));
+    mp.setAttribute("cx", X(i)); mp.setAttribute("cy", Y(D.p5.reward[i])); ma.setAttribute("cx", X(i)); ma.setAttribute("cy", Y(D.a2.reward[i]));
+    place(panel, svg, t, X(i), Math.min(Y(D.p5.reward[i]), Y(D.a2.reward[i])), `step ${i + 1}<br>P5 (a) ${D.p5.reward[i].toFixed(3)}<br>Wave 2 ${D.a2.reward[i].toFixed(3)}`);
+  });
+  hit.addEventListener("pointerleave", () => { for (const e of [cross, mp, ma]) e.setAttribute("visibility", "hidden"); t.hidden = true; });
+}
+function draw() { dots(); curve(); }
+draw();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>

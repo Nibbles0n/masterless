@@ -1,0 +1,6 @@
+17:00:16 +1s pip start
+17:02:11 +116s pip done
+env ok: torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0 transformers 5.19.0 capability (12, 0) NVIDIA RTX PRO 6000 Blackwell Server Edition
+17:02:21 +126s run start
+17:20:22 +1207s run exit 0: done: acc None -> None, 81.21 s/step, 818.8 s total
+17:20:22 +1207s ALL DONE

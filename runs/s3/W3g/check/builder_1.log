@@ -1,0 +1,77 @@
+Loading weights:   0%|          | 0/55 [00:00<?, ?it/s]Loading weights: 100%|██████████| 55/55 [00:00<00:00, 828.40it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+layer 0: 8 matrices rounded
+layer 1: 8 matrices rounded
+layer 2: 8 matrices rounded
+layer 3: 7 matrices rounded
+GPTQ done in 2.2 s: {"values": 707584, "moved_by_projection": 30632, "scales_clamped": 9, "matrices": 31, "rel_change_mean": 0.12035186420525273, "share_moved_by_projection": 0.043290973227206944}
+start sha256 c27f965b034034199d480e2d4a6672de68b67844f3795375b3d73fdbd5bffddf
+{
+ "study": "W3g",
+ "script": "s3f_gptq_start.py",
+ "weights": null,
+ "weights_loaded": 0,
+ "model": "logs/w3cpu/tiny",
+ "format": "E2M1, FP8 E4M3 block scales per 16, fp32 g per matrix, one g per fused group",
+ "calib": 4,
+ "calib_seed": 1234,
+ "calib_source": "MATH train problem + reference solution, chat format",
+ "damp": 0.01,
+ "blocksize": 128,
+ "decoder_matrices": 31,
+ "fused_groups": 11,
+ "gpu": null,
+ "eval_n": 500,
+ "eval_max_new_tokens": 1536,
+ "exam": "vLLM W4A16 NVFP4 (VLLM4Gen), greedy, MATH-500",
+ "rtn_f8_check": {
+  "one_g_per_group": true,
+  "modelopt_readback_max_err": 0.0
+ },
+ "calib_tokens": 861,
+ "gptq_s": 2.2,
+ "gptq_info": {
+  "values": 707584,
+  "moved_by_projection": 30632,
+  "scales_clamped": 9,
+  "matrices": 31,
+  "rel_change_mean": 0.12035186420525273,
+  "share_moved_by_projection": 0.043290973227206944
+ },
+ "start_matrices": 31,
+ "start_values": 707584,
+ "start_sha256": "c27f965b034034199d480e2d4a6672de68b67844f3795375b3d73fdbd5bffddf",
+ "hash_s": 0.0,
+ "start_file": "/tmp/claude-1000/-home-ubuntu-masterless/d4f4c849-2111-4aa4-a80e-b1ff45a7ceba/scratchpad/w3g/start1.pt",
+ "save_s": 0.0,
+ "start_file_gb": 0.01,
+ "gptq_f8_check": {
+  "one_g_per_group": true,
+  "modelopt_readback_max_err": 0.0
+ },
+ "wall_s": 9.8
+}
+	Command being timed: "/home/ubuntu/.venvs/masterless/bin/python s3f_gptq_start.py --model logs/w3cpu/tiny --no-eval --calib 4 --threads 2 --save-start /tmp/claude-1000/-home-ubuntu-masterless/d4f4c849-2111-4aa4-a80e-b1ff45a7ceba/scratchpad/w3g/start1.pt --out runs/s3/W3g/check/builder_1.json"
+	User time (seconds): 14.01
+	System time (seconds): 3.15
+	Percent of CPU this job got: 105%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1238496
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2857
+	Minor (reclaiming a frame) page faults: 270354
+	Voluntary context switches: 9488
+	Involuntary context switches: 987
+	Swaps: 0
+	File system inputs: 2373832
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

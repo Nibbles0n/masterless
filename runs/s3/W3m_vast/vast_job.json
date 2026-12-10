@@ -1,0 +1,33 @@
+{
+ "job_id": "jobW3m_20261208-012028",
+ "job_script": "runs/s3/jobs/jobW3m.sh",
+ "status": "failed",
+ "exit_code": 2,
+ "finish_reason": "exit_code",
+ "error": null,
+ "gpu_name": "A100 PCIE",
+ "offer_id": 59875896,
+ "contract_id": 64679271,
+ "image": "pytorch/pytorch:2.13.0-cuda13.0-cudnn9-runtime",
+ "dph": 0.9,
+ "created": "2026-12-08T01:20:32+00:00",
+ "launched": "2026-12-08T01:23:09+00:00",
+ "ended": "2026-12-08T01:24:09+00:00",
+ "instance_hours": 0.06,
+ "est_cost_usd": 0.054,
+ "max_usd": 3.0,
+ "max_hours": 2.4,
+ "destroy_confirmed": true,
+ "pulled": [
+  {
+   "remote": "/content/ml/.vastjob",
+   "status": "ok",
+   "bytes": 10240
+  },
+  {
+   "remote": "/content/W3M.tar.gz",
+   "status": "ok",
+   "bytes": 10240
+  }
+ ]
+}

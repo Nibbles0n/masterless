@@ -1,0 +1,38 @@
+{"study": "stage2", "script": "s2_gpt2.py", "arm": "q4_t4_m8", "init": "pretrained", "n_layer": 12, "n_embd": 768, "n_head": 12, "muon_lr": 0.0001, "adamw_lr": 0.0001, "seed": 1, "steps": 305, "stop_at": 305, "warmup": 15, "seqs_per_step": 32, "micro": 8, "seq_len": 1024, "tokens_per_step": 32768, "eval_windows": 256, "weight_decay": 0.1, "train_shards": "fineweb_train_000001.bin", "compile": true, "device": "cuda", "gpu": "Tesla T4", "amp": "torch.float16", "ns_dtype": "torch.float16", "torch": "2.14.1+cu130", "hidden_weights": 84934656, "params": 124439808, "state_bytes_per_weight": 2.2812, "check": false, "deterministic": true, "val_ce_start": 3.40256, "val_se_start": 0.0224}
+{"step": 0, "val_ce": 3.46201, "val_se": 0.02248, "wall_s": 10.3}
+{"step": 10, "train_loss": 3.539, "grad_norm": 6.7479, "changed4": 0.015346950954861112, "lr_frac": 0.6667, "tok_per_s": 5114, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 20, "train_loss": 3.43, "grad_norm": 4.1784, "changed4": 0.015770770885326243, "lr_frac": 0.9996, "tok_per_s": 7201, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 30, "train_loss": 3.6135, "grad_norm": 2.7523, "changed4": 0.01936009489459756, "lr_frac": 0.9948, "tok_per_s": 7205, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 40, "train_loss": 3.4963, "grad_norm": 1.6036, "changed4": 0.01993573742148317, "lr_frac": 0.9849, "tok_per_s": 7177, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 50, "train_loss": 3.5723, "grad_norm": 1.9773, "changed4": 0.01703775664906443, "lr_frac": 0.9698, "tok_per_s": 7117, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 60, "train_loss": 3.4458, "grad_norm": 2.6003, "changed4": 0.01462259410340109, "lr_frac": 0.9498, "tok_per_s": 7146, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 70, "train_loss": 3.4475, "grad_norm": 3.4307, "changed4": 0.012872036592459973, "lr_frac": 0.9252, "tok_per_s": 7140, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 80, "train_loss": 3.3915, "grad_norm": 3.0103, "changed4": 0.014491375581717786, "lr_frac": 0.8961, "tok_per_s": 7152, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 90, "train_loss": 3.6159, "grad_norm": 2.6801, "changed4": 0.01543219295548804, "lr_frac": 0.863, "tok_per_s": 7091, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 100, "train_loss": 3.4576, "grad_norm": 2.8133, "changed4": 0.014521916707356771, "lr_frac": 0.8262, "tok_per_s": 7149, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 100, "val_ce": 3.39369, "val_se": 0.02282, "wall_s": 497.0}
+{"step": 110, "train_loss": 3.5448, "grad_norm": 2.2055, "changed4": 0.01544396671248071, "lr_frac": 0.7862, "tok_per_s": 7133, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 120, "train_loss": 3.4603, "grad_norm": 2.2737, "changed4": 0.015207479029525945, "lr_frac": 0.7434, "tok_per_s": 7126, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 130, "train_loss": 3.4785, "grad_norm": 2.7231, "changed4": 0.014573980260778356, "lr_frac": 0.6983, "tok_per_s": 7127, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 140, "train_loss": 3.4203, "grad_norm": 2.5604, "changed4": 0.014270005402741608, "lr_frac": 0.6515, "tok_per_s": 7105, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 150, "train_loss": 3.3269, "grad_norm": 2.0339, "changed4": 0.017517160486291955, "lr_frac": 0.6035, "tok_per_s": 7140, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 160, "train_loss": 3.3465, "grad_norm": 2.1579, "changed4": 0.015884364092791523, "lr_frac": 0.5549, "tok_per_s": 7124, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 170, "train_loss": 3.4465, "grad_norm": 1.557, "changed4": 0.01796303266360436, "lr_frac": 0.5062, "tok_per_s": 7102, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 180, "train_loss": 3.3979, "grad_norm": 1.7467, "changed4": 0.01623785937273944, "lr_frac": 0.458, "tok_per_s": 7136, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 190, "train_loss": 3.3571, "grad_norm": 2.2146, "changed4": 0.013921101888020834, "lr_frac": 0.4109, "tok_per_s": 7077, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 200, "train_loss": 3.4202, "grad_norm": 1.7226, "changed4": 0.015850808885362413, "lr_frac": 0.3655, "tok_per_s": 7142, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 200, "val_ce": 3.37998, "val_se": 0.02268, "wall_s": 967.5}
+{"step": 210, "train_loss": 3.4432, "grad_norm": 2.0392, "changed4": 0.016146553887261286, "lr_frac": 0.3222, "tok_per_s": 7107, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 220, "train_loss": 3.4797, "grad_norm": 1.4421, "changed4": 0.018982757756739486, "lr_frac": 0.2816, "tok_per_s": 7140, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 230, "train_loss": 3.5234, "grad_norm": 2.1654, "changed4": 0.014980928397472993, "lr_frac": 0.2441, "tok_per_s": 7102, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 240, "train_loss": 3.4441, "grad_norm": 2.1771, "changed4": 0.015286186595021942, "lr_frac": 0.2102, "tok_per_s": 7143, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 250, "train_loss": 3.4436, "grad_norm": 1.9466, "changed4": 0.015456517537434896, "lr_frac": 0.1803, "tok_per_s": 7138, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 260, "train_loss": 3.5019, "grad_norm": 2.0072, "changed4": 0.013968196915991512, "lr_frac": 0.1547, "tok_per_s": 7140, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 270, "train_loss": 3.5253, "grad_norm": 2.6654, "changed4": 0.012298795912000868, "lr_frac": 0.1338, "tok_per_s": 7166, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 280, "train_loss": 3.4516, "grad_norm": 1.9177, "changed4": 0.015444991029339073, "lr_frac": 0.1177, "tok_per_s": 7128, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 290, "train_loss": 3.4542, "grad_norm": 3.3283, "changed4": 0.012382625061788676, "lr_frac": 0.1067, "tok_per_s": 7053, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 300, "train_loss": 3.3537, "grad_norm": 1.4148, "changed4": 0.018970312895598234, "lr_frac": 0.101, "tok_per_s": 13066, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 300, "val_ce": 3.40877, "val_se": 0.02232, "wall_s": 1414.7}
+{"step": 305, "train_loss": 3.5271, "grad_norm": 1.6879, "changed4": null, "lr_frac": 0.1, "tok_per_s": 10591, "skipped": 1, "viol": 0, "mem_gb": 5.7}
+{"step": 305, "val_ce": 3.39312, "val_se": 0.02329, "wall_s": 1436.2}
+final val CE 3.3931 +- 0.0233 at step 305, 1436.3 s

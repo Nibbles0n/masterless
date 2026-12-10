@@ -1,0 +1,109 @@
+{
+ "go": false,
+ "lines": {
+  "W3s-E": "PASS",
+  "W3s-A": "PASS",
+  "W3s-C": "FAIL",
+  "W3s-F": "PASS",
+  "W3s-M": "FAIL",
+  "W3s-T": "PASS"
+ },
+ "detail": {
+  "W3s-E": {
+   "ok": true,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 620.73.04, 97887 MiB, 300.00 W",
+   "env_s": 173
+  },
+  "W3s-A": {
+   "ok": true,
+   "exit": 0,
+   "steps": 6,
+   "gap_max": 0.00229,
+   "changed_mean_2_6": 0.001560675557641216,
+   "carry_violations": 0,
+   "fused_g_equal": true,
+   "step_s": 100.74,
+   "exams": [
+    {
+     "acc": 0.75,
+     "n": 40,
+     "eval_s": 10.1
+    },
+    {
+     "acc": 0.775,
+     "n": 40,
+     "eval_s": 10.1
+    }
+   ],
+   "peak_gpu_gb": 91.23
+  },
+  "W3s-C": {
+   "ok": false,
+   "rung": 0,
+   "exits": {
+    "C_r0": 17,
+    "C_r0_resume": 3
+   },
+   "resumes": [],
+   "gap_max": null,
+   "step_s": null,
+   "peak_gpu_gb": 94.97
+  },
+  "W3s-F": {
+   "ok": true,
+   "rung": 2,
+   "exits": {
+    "F_r0": 3,
+    "F_r1": 3,
+    "F_r2": 0
+   },
+   "gap_max": 0.00228,
+   "step_s": 105.38,
+   "peak_gpu_gb": 94.99,
+   "round_exit": 0,
+   "round_s": 608,
+   "gptq_s": 436.8,
+   "rtn_acc": 0.775,
+   "gptq_acc": 0.825
+  },
+  "W3s-M": {
+   "ok": false,
+   "peaks_gb": {
+    "A": 91.23,
+    "C": 94.97,
+    "F": 94.99
+   },
+   "card_gb": 95.59,
+   "limit_gb": 90.81
+  },
+  "W3s-T": {
+   "ok": true,
+   "projected_run_hours": 5.53,
+   "step_s_used": 93.66,
+   "slower_arm_step_s": 93.66,
+   "exam_full_s": 126.2,
+   "setup_s": 386.59999999999997,
+   "env_s": 173,
+   "round_full_s": 840,
+   "line_hours": 6.5,
+   "line_round_s": 2700
+  }
+ },
+ "notes": {
+  "bucket": {
+   "chosen": 256,
+   "A_step_s": 100.74,
+   "B_step_s": 93.66,
+   "B_clean": true,
+   "B_gap_max": 0.00235
+  }
+ },
+ "settings": {
+  "EXPECT_GPU": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "BUCKET": 256,
+  "TICKER_OPTS": "--micro-tokens 16384 --vllm-mem 0.35",
+  "COPY4_OPTS": "--micro-tokens 16384 --vllm-mem 0.35",
+  "FLOAT_OPTS": "--micro-tokens 8192 --vllm-mem 0.25",
+  "RUN_HOURS": 7.0
+ }
+}

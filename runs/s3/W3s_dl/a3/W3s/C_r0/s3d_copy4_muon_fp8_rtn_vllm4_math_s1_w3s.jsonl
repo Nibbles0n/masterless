@@ -1,0 +1,3 @@
+{"step": 1, "reward": 0.668, "solved_any": 0.8125, "zero_var": 0.6562, "loss": -0.01289, "grad_norm": 0.3646, "mean_len": 1021.9, "truncated": 0.3125, "trained_seqs": 88, "changed": 0.001767079286438728, "update_rms": 6.515077202605043e-07, "gen_s": 46.25, "train_s": 45.77, "opt_sync_s": 9.03, "refresh_s": 0.457, "train_tokens": 118611, "profiled": null, "micro_batches": 8, "pad_tokens": 6541, "step_s": 101.15, "mem_gb": 84.75, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00012, "prob_gap_mean": 0.00198, "logp_gap_max": 3.2261}
+{"kind": "state_saved", "step": 1, "save_s": 42.4}
+{"kind": "resume", "step": 1, "load_s": 4.6, "time": "2026-12-08T23:15:06Z"}

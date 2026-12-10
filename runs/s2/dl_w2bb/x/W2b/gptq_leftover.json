@@ -1,0 +1,23 @@
+{
+ "what": "bf16 weight minus its GPTQ 4-bit value, in units of the grid gap on its side, on GPTQ's scales",
+ "weights": 497614848,
+ "share_same_code_as_nearest": 0.7710442916687245,
+ "share_within_half_gap": 0.7712558669471213,
+ "share_beyond_one_gap": 0.03770894111262532,
+ "mean_abs_gaps": 0.34882387648995616,
+ "hist_bins_quarter_gap": [
+  224834864,
+  158611740,
+  69920744,
+  25435660,
+  10330373,
+  4479452,
+  2031270,
+  960041,
+  472055,
+  238834,
+  125763,
+  174052
+ ],
+ "missing": []
+}

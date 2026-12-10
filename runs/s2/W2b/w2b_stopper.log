@@ -1,0 +1,4 @@
+20:26:53 analysis failed: RuntimeError('Boolean value of Tensor with more than one value is ambiguous')
+20:51:38 repacked (exit 0)
+20:51:38 job script pids ['507', '508']
+20:51:48 ended the job script and the RL run; colab-job watch downloads and stops the runtime

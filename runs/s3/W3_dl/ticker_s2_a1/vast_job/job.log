@@ -1,0 +1,9 @@
+2026-12-09T17:28:22Z +0s env: start
+2026-12-09T17:28:22Z +0s env: gpu 'NVIDIA RTX PRO 6000 Blackwell Workstation Edition' driver 595.99.02
+2026-12-09T17:30:08Z +106s env: packages installed
+env ok: torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0 transformers 5.19.0 capability (12, 0) NVIDIA RTX PRO 6000 Blackwell Workstation Edition
+2026-12-09T17:31:35Z +193s env: nvcc release 13.0, FlashInfer sampler built in 69 s
+2026-12-09T17:33:09Z +287s env: model downloaded in 94 s
+2026-12-09T17:33:09Z +287s train attempt 1 start (limit 18613s)
+2026-12-09T21:05:53Z +13051s train attempt 1 exit 0: done: acc 0.688 -> 0.826, 60.29 s/step, 12477.7 s total
+2026-12-09T21:05:53Z +13051s ALL DONE exit 0, 217 min

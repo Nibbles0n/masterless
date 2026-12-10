@@ -1,0 +1,156 @@
+{
+ "arms": {
+  "a_16bit": {
+   "per_seed": {
+    "1": 72.93,
+    "2": 71.11,
+    "3": 72.86
+   },
+   "mean": 72.3,
+   "sd": 1.03,
+   "n": 3,
+   "fla": [
+    "0.6.0"
+   ]
+  },
+  "b_lora_4bit_plus_16bit": {
+   "per_seed": {
+    "1": 70.58,
+    "2": 70.2,
+    "3": 72.78
+   },
+   "mean": 71.19,
+   "sd": 1.39,
+   "n": 3,
+   "fla": [
+    "0.6.0"
+   ]
+  },
+  "c_ticker_rtn_start": {
+   "per_seed": {
+    "1": 69.67,
+    "2": 67.7,
+    "3": 68.38
+   },
+   "mean": 68.59,
+   "sd": 1.0,
+   "n": 3,
+   "fla": [
+    "0.6.0"
+   ]
+  },
+  "d_fp32_master_rtn_start": {
+   "per_seed": {
+    "1": 68.08,
+    "2": 67.32,
+    "3": 64.29
+   },
+   "mean": 66.57,
+   "sd": 2.01,
+   "n": 3,
+   "fla": [
+    "0.6.0"
+   ]
+  },
+  "a2_16bit_fla061": {
+   "per_seed": {
+    "1": 68.38,
+    "2": 69.98,
+    "3": 71.72
+   },
+   "mean": 70.03,
+   "sd": 1.67,
+   "n": 3,
+   "fla": [
+    "0.6.1"
+   ]
+  },
+  "a2b_16bit_fla060": {
+   "per_seed": {
+    "1": 73.69,
+    "2": 72.63,
+    "3": 72.86
+   },
+   "mean": 73.06,
+   "sd": 0.56,
+   "n": 3,
+   "fla": [
+    "0.6.0"
+   ]
+  }
+ },
+ "diffs": {
+  "c_ticker_rtn_start - a_16bit": {
+   "diff": -3.71,
+   "se_unpaired": 0.83,
+   "lower_2se": -5.37,
+   "per_seed": [
+    -3.26,
+    -3.41,
+    -4.47
+   ],
+   "se_paired": 0.38,
+   "lower_2se_paired": -4.48
+  },
+  "c_ticker_rtn_start - d_fp32_master_rtn_start": {
+   "diff": 2.02,
+   "se_unpaired": 1.29,
+   "lower_2se": -0.57,
+   "per_seed": [
+    1.59,
+    0.38,
+    4.09
+   ],
+   "se_paired": 1.09,
+   "lower_2se_paired": -0.17
+  },
+  "b_lora_4bit_plus_16bit - c_ticker_rtn_start": {
+   "diff": 2.6,
+   "se_unpaired": 0.99,
+   "lower_2se": 0.62,
+   "per_seed": [
+    0.91,
+    2.5,
+    4.4
+   ],
+   "se_paired": 1.01,
+   "lower_2se_paired": 0.59
+  },
+  "a2_16bit_fla061 - a_16bit": {
+   "diff": -2.27,
+   "se_unpaired": 1.13,
+   "lower_2se": -4.54,
+   "per_seed": [
+    -4.55,
+    -1.14,
+    -1.14
+   ],
+   "se_paired": 1.14,
+   "lower_2se_paired": -4.55
+  },
+  "a2b_16bit_fla060 - a_16bit": {
+   "diff": 0.76,
+   "se_unpaired": 0.68,
+   "lower_2se": -0.59,
+   "per_seed": [
+    0.76,
+    1.52,
+    0.0
+   ],
+   "se_paired": 0.44,
+   "lower_2se_paired": -0.12
+  },
+  "a2b_16bit_fla060 - a2_16bit_fla061": {
+   "diff": 3.03,
+   "se_unpaired": 1.02,
+   "lower_2se": 1.0,
+   "per_seed": [
+    5.31,
+    2.65,
+    1.14
+   ],
+   "se_paired": 1.22,
+   "lower_2se_paired": 0.6
+  }
+ }
+}

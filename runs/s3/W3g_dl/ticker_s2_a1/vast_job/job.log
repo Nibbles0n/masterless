@@ -1,0 +1,18 @@
+2026-12-10T16:28:31Z +0s env: start
+2026-12-10T16:28:31Z +0s env: gpu 'NVIDIA RTX PRO 6000 Blackwell Workstation Edition' driver 610.57.04
+2026-12-10T16:29:07Z +36s env: packages installed
+env ok: torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0 transformers 5.19.0 capability (12, 0) NVIDIA RTX PRO 6000 Blackwell Workstation Edition
+2026-12-10T16:30:41Z +130s env: nvcc release 13.0, FlashInfer sampler built in 73 s
+2026-12-10T16:31:05Z +154s env: model downloaded in 24 s
+2026-12-10T16:31:05Z +154s start build: s3f_gptq_start.py (GPTQ of the pretrained model, no exam)
+2026-12-10T16:37:57Z +566s start build exit 0: }
+2026-12-10T16:37:57Z +566s train attempt 1 start (limit 20134s)
+2026-12-10T19:59:51Z +12680s train attempt 1 exit 1: [rank0]: TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'
+2026-12-10T19:59:51Z +12680s restarting from the saved state
+2026-12-10T20:00:11Z +12700s train attempt 2 start (limit 8000s)
+2026-12-10T20:03:20Z +12889s train attempt 2 exit 1: [rank0]: TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'
+2026-12-10T20:03:20Z +12889s restarting from the saved state
+2026-12-10T20:03:40Z +12909s train attempt 3 start (limit 7791s)
+2026-12-10T20:06:37Z +13086s train attempt 3 exit 1: [rank0]: TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'
+2026-12-10T20:06:37Z +13086s crashed 3 times: stop
+2026-12-10T20:06:37Z +13086s ALL DONE exit 7, 218 min

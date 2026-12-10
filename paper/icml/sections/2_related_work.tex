@@ -1,0 +1,28 @@
+% 2. RELATED WORK. Budget: 0.75 page (Algoverse says 1; ICML papers usually spend 0.5-0.75 in the main text and can
+% put a longer version in the appendix). Write it SECOND: it does not depend on new results.
+% Old draft: ../main.tex lines 769-828. The table in ../../PAPER_PLAN.md section 7 lists every paper and how we differ.
+% Before submission: search again for papers from Dec 2026 - Jan 2027 on masterless / FP4 / Muon quantization.
+\section{Related work}\label{sec:related}
+
+\plan{Four paragraphs, each opening with a bold run-in title (\textbackslash paragraph\{...\}). Each paragraph
+ends by saying how this paper differs. Never just list papers.}
+
+\plan{\textbf{Low-bit training with a master copy.} Quantization-aware training with a straight-through estimator;
+FP4 training (Full-Stack FP4: ding2026fullstackfp4); NVFP4/MX formats; DeepSeek-V4's FP4 post-training with fp32
+master weights. Difference: all keep a 16- or 32-bit copy; we remove it.}
+
+\plan{\textbf{Training without a master copy.} Stochastic rounding (gupta2015limited, croci2022sr); bf16 with SR or
+Kahan summation (zamirai2020bf16, yu2024collage); FlashOptim (gonzalezortiz2026flashoptim); latent-free binary
+optimizers (helwegen2019bop); ECO (nikdan2026eco); Error Diffusion (bonin2026errordiffusion) --- be precise and
+generous here: it is the closest work. Error feedback in gradient compression (seide2014onebit, karimireddy2019efsgd)
+is the general idea of carrying an error forward. Difference: Muon, multi-level 4-bit grids with block scales, the
+carry in units of each weight's own gap, scale (124M, 0.8B), RL.}
+
+\plan{\textbf{Muon and compressed optimizer state.} Muon (jordan2024muon, liu2025moonlight); MuonQ (su2026muonq) and
+4-bit Muon with GRASP (wu2026grasp) shrink the momentum but keep full-precision weights. Difference: we shrink the
+weights and remove the copy; MuonQ's observation that SR hurts Muon fits our mechanism.}
+
+\plan{\textbf{Quantized RL.} QLoRA/LoRA (dettmers2023qlora, hu2022lora), QeRL (huang2025qerl): frozen 4-bit model +
+16-bit adapter; Scale-QLoRA (li2026scaleqlora): merging an adapter into 4 bits can erase its gain (we measure exactly
+this: rounded LoRA changes no 4-bit value); generator--trainer mismatch (liu2025flashrl, yao2025offpolicy).
+Difference: our trained model is only 4-bit values.}

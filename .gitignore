@@ -2,3 +2,5 @@ data/
 __pycache__/
 *.pt
 .ipynb_checkpoints/
+paper/icml/out/
+logs/

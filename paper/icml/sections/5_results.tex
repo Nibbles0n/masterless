@@ -1,0 +1,78 @@
+% 5. RESULTS. Budget: 2.5 pages (Algoverse says 1; this paper's evidence is its results, so this is where the extra
+% space goes; the Methods budget of 2-4 pages already covers sections 3 and 4). Three experiments only in the main
+% text: GPT-2 continued training (P1), from scratch (P2), RL (P5). Everything else goes to the appendix.
+% Old draft: ../main.tex lines 334-740. Numbers: runs/paper/P1_RESULT.md, P2_RESULT.md, P5_RESULT.md, and the new
+% runs/s2/W1*/RESULT.md and Wave 2 files.
+\section{Results}\label{sec:results}
+
+\plan{Setup paragraph (one, short). Models and data (GPT-2 small on FineWeb; 45M from scratch; Qwen3.5-0.8B on
+GSM8K; Qwen3.5-4B on MATH, \pending{Wave 3}), one GPU type and number format per table, 3 seeds for close comparisons, paired standard errors over 256
+fixed validation windows, and pre-registration: every criterion fixed before its run, Table~\ref{tab:criteria}.
+Hyper-parameters in the Appendix.}
+
+\begin{table*}[t]
+\centering
+{\small\input{tables/tab_main}}
+\caption{\capplan{Takeaway caption: ``Final validation loss. The ticker matches the 4-bit float copy at a third of its
+memory and beats every method without a copy.''}}
+\label{tab:main}
+\end{table*}
+
+\subsection{Continued training of GPT-2 small}\label{sec:p1}
+\plan{3 paragraphs. (1) Headline: ticker vs 4-bit float copy, vs
+Kahan. P1 format (fp32 scales): +0.0013 $\pm$ 0.0005 (P1a). Final format: +0.0010 $\pm$ 0.0002 against a same-format
+fp32 master copy (2 seeds, W3a); W1c against P1's float copy +0.0028 $\pm$ 0.0006. (2) Methods
+without a copy: naive SR, ECO-Muon (frozen weights), ECO-AdamW --- with the W1b round-to-nearest result, which
+removes the rounding confound: ECO-AdamW RTN is +0.0210 $\pm$ 0.0003 behind the ticker (of P1's +0.080, 0.059 was the
+random rounding). Tuned ECO-Muon: +0.0320 $\pm$ 0.0001 (RTN, lr 1e-2) and +0.0346 $\pm$ 0.0001 (SR, lr 1e-4), the
+latter level with frozen hidden weights [W1e]. (2b) Cheaper master copies [W3a]: bf16 RTN +0.0100 $\pm$ 0.0003, bf16
+SR +0.0031 $\pm$ 0.0005, FP8 SR +0.0427 $\pm$ 0.0001 behind the ticker; the ticker's 0.001 gap to fp32 is all the 8-bit
+carry, 8-bit momentum costs +0.0001 $\pm$ 0.0006. (3) Train-in-16-bit-then-round: bf16-SR and float Muon rounded with RTN and with GPTQ;
+the ticker is ahead by 0.009--0.012 even against GPTQ. Figure~\ref{fig:curves}(a).}
+
+\subsection{Training from scratch}\label{sec:p2}
+\plan{1-2 paragraphs. 45M, 0.9B tokens: within 0.005--0.013 of the float copy (P2a passed). Be direct that bf16-SR +
+GPTQ ties here (+0.0028 $\pm$ 0.0021), so from scratch the claim is only against round-to-nearest.
+Figure~\ref{fig:curves}(b).}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_curves.pdf}
+\caption{\capplan{Takeaway caption.}}
+\label{fig:curves}
+\end{figure}
+
+\subsection{Full-parameter RL with 4-bit weights}\label{sec:p5}
+\plan{2-3 paragraphs. (1) Why RL is where this matters (one copy of the weights for
+generator and trainer; LoRA's gain lives in its 16-bit add-on and vanishes when rounded to 4 bits: 47.7\%).
+(2)
+Main comparison (W2d, GPTQ start, 3 seeds, 200 steps): ticker 71.92 $\pm$ 1.02\% vs 4-bit with an fp32 master copy
+(DeepSeek-V4 recipe), same start, 70.23 $\pm$ 1.75 (+1.69 $\pm$ 2.03, W2d-B PASS); vs standard QAT 64.06 $\pm$ 1.56
+(+7.86 $\pm$ 1.86, W2d-D PASS); then vs bf16 RL rounded afterwards with GPTQ 70.61 $\pm$ 0.69 (+1.31 $\pm$ 1.23, W2d-A
+PASS; the stretch line W2d-A+ FAIL). Most of the lead over standard QAT is the GPTQ start kept in the carry.
+\pending{Wave 3: 4B on MATH}. (3) The gap to bf16 RL and where it comes from (the
+starting rounding): $-0.76 \pm 1.08$ against 16-bit RL over 6 seeds (W2d-C PASS); and the failed P5a criterion,
+stated plainly. One table or Figure~\ref{fig:rl}, not both.}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_rl.pdf}
+\caption{\capplan{Takeaway caption.}}
+\label{fig:rl}
+\end{figure}
+
+\subsection{How wide must the carry be?}\label{sec:carry}
+\plan{One paragraph, maybe a small inline table. W1a: gap to the float copy by carry bits (4, 6, 8) and variant (boundary fix or not), and the flip rate.
+10M tokens, lr 1e-3: 8-bit +0.0001 $\pm$ 0.0003, 6-bit +0.0045, 4-bit +0.0475; hysteresis cuts 4-bit to +0.0072
+(W1a-P PASS). At 100M tokens [W1d]: 4-bit (band 1/2, 2.09 bytes) +0.0207 $\pm$ 0.0007, 6-bit (2.34 bytes) +0.0083
+$\pm$ 0.0009, 8-bit (2.59 bytes) +0.0028 $\pm$ 0.0006: short runs understate a narrow carry's cost about 4$\times$;
+the registered flip-rate prediction FAILED. This replaces the old noise-model section: say the registered noise model
+failed (Appendix), and what the flip rates showed instead (weights parked on the rounding line). Numbers:
+runs/s2/W1a/RESULT.md and runs/paper/P3\_RESULT.md.}
+
+\begin{table}[t]
+\centering
+{\footnotesize\input{tables/tab_criteria}}
+\caption{Criteria registered before each experiment, and their outcomes.}
+\label{tab:criteria}
+\end{table}

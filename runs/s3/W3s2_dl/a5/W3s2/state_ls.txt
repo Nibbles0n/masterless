@@ -1,0 +1,23 @@
+total 16501880
+drwxr-xr-x 2 root root          30 Dec  9 15:14 .
+drwxr-xr-x 5 root root          60 Dec  9 15:14 ..
+-rw-r--r-- 1 root root 16897924153 Dec  9 15:14 state.pt
+total 37305520
+drwxr-xr-x 2 root root          22 Dec  9 15:20 .
+drwxr-xr-x 5 root root          60 Dec  9 15:20 ..
+-rw-r--r-- 1 root root 38200848537 Dec  9 15:20 state.pt
+total 35344772
+drwxr-xr-x 2 root root          22 Dec  9 15:28 .
+drwxr-xr-x 5 root root          60 Dec  9 15:28 ..
+-rw-r--r-- 1 root root 36193045341 Dec  9 15:28 state.pt
+total 35344772
+drwxr-xr-x 2 root root          22 Dec  9 15:35 .
+drwxr-xr-x 5 root root          60 Dec  9 15:35 ..
+-rw-r--r-- 1 root root 36193045341 Dec  9 15:35 state.pt
+total 35344772
+drwxr-xr-x 2 root root          30 Dec  9 15:42 .
+drwxr-xr-x 5 root root          60 Dec  9 15:42 ..
+-rw-r--r-- 1 root root 36193045341 Dec  9 15:42 state.pt
+-rw-r--r-- 1 root root 16823156419 Dec  9 15:31 /content/ml/runs/s3/W3s2/F_r2/s3e_float_muon_vllm_math_s1_w3s2.pt
+-rw-r--r-- 1 root root 16823156419 Dec  9 15:38 /content/ml/runs/s3/W3s2/F_r3/s3e_float_muon_vllm_math_s1_w3s2.pt
+-rw-r--r-- 1 root root 16823156419 Dec  9 15:44 /content/ml/runs/s3/W3s2/F_r4/s3e_float_muon_vllm_math_s1_w3s2.pt

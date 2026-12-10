@@ -1,0 +1,12 @@
+{
+ "gptq_trim": {
+  "values": 82935808,
+  "share_carry_ties": 0.00343320945278546,
+  "share_rerounded": 0.001518005346978714
+ },
+ "rtn": {
+  "values": 82935808,
+  "share_carry_ties": 0.00424833384392903,
+  "share_rerounded": 0.0017449760663090183
+ }
+}

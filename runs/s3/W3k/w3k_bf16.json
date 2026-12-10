@@ -1,0 +1,80 @@
+{
+ "mode": "bf16",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "load_s": 162.3,
+ "layer0_gate_up": {
+  "quant_method": "UnquantizedLinearMethod",
+  "parts": {
+   "_gemm_impl": "function"
+  },
+  "params": {
+   "weight": [
+    "torch.bfloat16",
+    [
+     18432,
+     2560
+    ]
+   ]
+  }
+ },
+ "model_weight_gb": 8.412,
+ "vs_trainer_A": {
+  "mean_abs": 0.022277,
+  "p99_abs": 0.20092,
+  "max_abs": 2.74741,
+  "n": 4357
+ },
+ "step": {
+  "s": 36.45,
+  "answers": 256,
+  "tokens": 262358,
+  "tok_per_s": 7198,
+  "mean_len": 1024.8,
+  "truncated": 0.3438,
+  "reward": 0.6211
+ },
+ "fixed": {
+  "s": 32.13,
+  "tokens": 262144,
+  "tok_per_s": 8160
+ },
+ "exam": {
+  "acc": 0.78,
+  "se": 0.0414,
+  "n": 100,
+  "s": 24.2,
+  "correct": "1111011110100111100111011000111111111111111011111101111111110011011111101111111101011111011111010110",
+  "mean_len": 963.2
+ },
+ "convert_only_s": 0.09,
+ "refresh": {
+  "to_B_s": 0.125,
+  "vs_trainer_B": {
+   "mean_abs": 0.019789,
+   "p99_abs": 0.21931,
+   "max_abs": 2.76804,
+   "n": 4357
+  },
+  "B_vs_A_moved": {
+   "mean_abs": 0.078681,
+   "p99_abs": 0.82484,
+   "max_abs": 4.30205,
+   "n": 4357
+  },
+  "back_to_A_s": 0.117,
+  "back_to_A_vs_first_A": {
+   "mean_abs": 0.0,
+   "p99_abs": 0.0,
+   "max_abs": 0.0,
+   "n": 4357
+  },
+  "s3_copy_to_B_s": 0.09,
+  "s3_copy_vs_trainer_B": {
+   "mean_abs": 0.019789,
+   "p99_abs": 0.21931,
+   "max_abs": 2.76804,
+   "n": 4357
+  }
+ },
+ "peak_mem_gb": 78.55
+}

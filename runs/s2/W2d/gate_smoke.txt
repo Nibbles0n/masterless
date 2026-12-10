@@ -1,0 +1,11 @@
+  ok   c2d: step 0 values moved from the GPTQ start 0 of 497614848 (want 0)
+  ok   c2d: 10 steps logged, tripped False (want 10 steps, not tripped)
+  ok   c2d: step 5 share changed 0.0012698756930982894 (tripwire: want >= 0.0001480, a tenth of P5's 0.00147955; None = no update at step 5, not checked)
+  ok   c2d: mean share changed over steps 6-10 0.0011703 (5 steps with an update; P5 0.00137124; want 0.0004571 .. 0.0041137)
+  info c2d: per step [0.0017176698071517352, 0.0013859232753440668, 0.0013629255692949097, 0.001303578465568616, 0.0012698756930982894, 0.001211913194358702, 0.0012060271159754462, 0.0011601743845071118, 0.0011547002713230936, 0.0011184473337901685]; start: re-rounded share 0.0015222154303562903, carry ties 0.0034385087319580947, carry violations 0, leftover trimmed 0.10924364338903328
+  ok   d2d: step 0 values moved from the GPTQ start 0 of 497614848 (want 0)
+  ok   d2d: 10 steps logged, tripped False (want 10 steps, not tripped)
+  ok   d2d: step 5 share changed 0.00029546947923869026 (tripwire: want >= 0.0000383, a tenth of P5's 0.00038321; None = no update at step 5, not checked)
+  ok   d2d: mean share changed over steps 6-10 0.0002948 (5 steps with an update; P5 0.0003431; want 0.0001144 .. 0.0010293)
+  info d2d: per step [0.0002843102463051906, 0.0002955639297965643, 0.00029691638140186684, 0.0002962873808781526, 0.00029546947923869026, 0.00029417530563718227, 0.0002945269832462877, 0.0002955679489692398, 0.0002951579933563397, 0.000294816363678923]; start: re-rounded share 0.0, carry ties None, carry violations None, leftover trimmed 0.10941940984847784
+GATE W2d-G smoke: PASS

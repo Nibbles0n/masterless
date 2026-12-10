@@ -1,0 +1,13 @@
+  ok   c2c: step 0 values moved from the GPTQ start 0 of 497614848 (want 0; at most 0.01% and none in a clipped block)
+  FAIL c2c: step 1 share changed 3.500699400352298e-06 (P5 0.00226; want 0.000753 .. 0.006780)
+  FAIL c2c: step 2 share changed 0.00032021753498802353 (P5 0.00169; want 0.000563 .. 0.005070)
+  FAIL c2c: step 3 share changed 0.00042811825422058144 (P5 0.00164; want 0.000547 .. 0.004920)
+  ok   c2c: 3 steps logged (want 3)
+  info c2c: carry violations at start 0, per step [0, 0, 0], start_requant_codes_changed 4.019172675490584e-09
+  ok   d2c: step 0 values moved from the GPTQ start 0 of 497614848 (want 0; at most 0.01% and none in a clipped block)
+  FAIL d2c: step 1 share changed 0.00028419971905661466 (P5 0.0016; want 0.000533 .. 0.004800)
+  ok   d2c: step 2 share changed 0.0002958553198155373 (P5 0.00064; want 0.000213 .. 0.001920)
+  ok   d2c: step 3 share changed 0.0002969806881646747 (P5 0.00048; want 0.000160 .. 0.001440)
+  ok   d2c: 3 steps logged (want 3)
+  info d2c: carry violations at start None, per step [None, None, None], start_requant_codes_changed 0.0
+GATE W2c-G smoke: FAIL

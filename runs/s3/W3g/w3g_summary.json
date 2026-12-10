@@ -1,0 +1,239 @@
+{
+ "study": "W3g",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "runs": {
+  "1": {
+   "seed": 1,
+   "attempts": 1,
+   "folder": "runs/s3/W3g_dl/ticker_s1_a1/ticker_s1",
+   "status": "done",
+   "summary_missing_log_complete": false,
+   "acc0": 0.702,
+   "acc_end": 0.814,
+   "curve": [
+    [
+     0,
+     0.702
+    ],
+    [
+     50,
+     0.812
+    ],
+    [
+     100,
+     0.798
+    ],
+    [
+     150,
+     0.826
+    ],
+    [
+     200,
+     0.814
+    ]
+   ],
+   "steps_done": 200,
+   "tripped": false,
+   "check_fail": null,
+   "start_sha256": "d54bba61bc1b59e3688d054020f6d872a10749e7d8abe5d6ac33d11ace911289",
+   "start_values_moved": 0,
+   "start_carry_violations": 0,
+   "start_leftover_trimmed": 0.11067045157856684,
+   "changed_step1": 0.001715993723622412,
+   "changed_mean": 0.0009057953393595033,
+   "resumes": null,
+   "last_event": "2026-12-10T20:29:35Z +14472s ALL DONE exit 0, 241 min"
+  },
+  "2": {
+   "seed": 2,
+   "attempts": 1,
+   "folder": "runs/s3/W3g_dl/ticker_s2_a1/ticker_s2",
+   "status": "done",
+   "summary_missing_log_complete": true,
+   "acc0": 0.704,
+   "acc_end": 0.836,
+   "curve": [
+    [
+     0,
+     0.704
+    ],
+    [
+     50,
+     0.82
+    ],
+    [
+     100,
+     0.828
+    ],
+    [
+     150,
+     0.842
+    ],
+    [
+     200,
+     0.836
+    ],
+    [
+     200,
+     0.836
+    ],
+    [
+     200,
+     0.836
+    ]
+   ],
+   "steps_done": 200,
+   "tripped": null,
+   "check_fail": null,
+   "start_sha256": "d54bba61bc1b59e3688d054020f6d872a10749e7d8abe5d6ac33d11ace911289",
+   "start_values_moved": null,
+   "start_carry_violations": null,
+   "start_leftover_trimmed": null,
+   "changed_step1": 0.00171769667845021,
+   "changed_mean": 0.0009049112376063931,
+   "resumes": null,
+   "last_event": "2026-12-10T20:06:37Z +13086s ALL DONE exit 7, 218 min"
+  },
+  "3": {
+   "seed": 3,
+   "attempts": 1,
+   "folder": "runs/s3/W3g_dl/ticker_s3_a1/ticker_s3",
+   "status": "done",
+   "summary_missing_log_complete": false,
+   "acc0": 0.704,
+   "acc_end": 0.846,
+   "curve": [
+    [
+     0,
+     0.704
+    ],
+    [
+     50,
+     0.818
+    ],
+    [
+     100,
+     0.83
+    ],
+    [
+     150,
+     0.838
+    ],
+    [
+     200,
+     0.846
+    ]
+   ],
+   "steps_done": 200,
+   "tripped": false,
+   "check_fail": null,
+   "start_sha256": "d54bba61bc1b59e3688d054020f6d872a10749e7d8abe5d6ac33d11ace911289",
+   "start_values_moved": 0,
+   "start_carry_violations": 0,
+   "start_leftover_trimmed": 0.11067045157856684,
+   "changed_step1": 0.0017153792813819776,
+   "changed_mean": 0.000906010263858365,
+   "resumes": null,
+   "last_event": "2026-12-10T20:04:52Z +12068s ALL DONE exit 0, 201 min"
+  }
+ },
+ "scored_as": {
+  "1": "final exam",
+  "2": "final exam",
+  "3": "final exam"
+ },
+ "score": {
+  "1": 0.814,
+  "2": 0.836,
+  "3": 0.846
+ },
+ "hashes_equal": true,
+ "references": {
+  "1": {
+   "float_gptq": 0.84,
+   "float": 0.84,
+   "ticker": 0.822,
+   "copy4": 0.846,
+   "ticker_rtn_start": 0.688
+  },
+  "2": {
+   "float_gptq": 0.856,
+   "float": 0.856,
+   "ticker": 0.826,
+   "copy4": 0.824,
+   "ticker_rtn_start": 0.688
+  },
+  "3": {
+   "float_gptq": 0.844,
+   "float": 0.846,
+   "ticker": 0.802,
+   "copy4": 0.846,
+   "ticker_rtn_start": 0.688
+  }
+ },
+ "ticker_gptq_mean": {
+  "mean": 83.2,
+  "se": 0.95
+ },
+ "decision": "report 4B as it is; the fp32 copy is not rerun",
+ "lines": {
+  "W3g-A": {
+   "vs": "16-bit RL then GPTQ",
+   "diffs": [
+    -2.6,
+    -2.0,
+    0.2
+   ],
+   "mean": -1.47,
+   "se": 0.85,
+   "mean_minus_2se": -3.17,
+   "threshold": -2,
+   "passed": false,
+   "stretch": {
+    "threshold": 0,
+    "passed": false
+   }
+  },
+  "W3g-C": {
+   "vs": "16-bit RL, unrounded",
+   "diffs": [
+    -2.6,
+    -2.0,
+    0.0
+   ],
+   "mean": -1.53,
+   "se": 0.79,
+   "mean_minus_2se": -3.11,
+   "threshold": -4,
+   "passed": true,
+   "stretch": null
+  },
+  "W3g-S": {
+   "vs": "ticker from round to nearest (Wave 3)",
+   "diffs": [
+    -0.8,
+    1.0,
+    4.4
+   ],
+   "mean": 1.53,
+   "se": 1.52,
+   "mean_minus_2se": -1.52,
+   "threshold": 0,
+   "passed": false,
+   "stretch": null
+  }
+ },
+ "prediction_start_above_rtn": {
+  "starts": {
+   "1": 0.702,
+   "2": 0.704,
+   "3": 0.704
+  },
+  "rtn_start": 0.688,
+  "held": true
+ }
+}

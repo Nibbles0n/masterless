@@ -1,0 +1,29 @@
+% 3. WHY ERROR FEEDBACK FAILS WITH MUON (Algoverse "Methods", part 2 of 2). Budget: 1 page. The conceptual heart of
+% the paper; write it right after Section 3. Nothing in Wave 1 or 2 changes it.
+% Old draft: ../main.tex lines 190-303 (Proposition 1 at line 219, proof in the appendix at line 888, Figure and
+% Table M). Numbers: runs/paper/M_RESULT.md.
+\section{Why error feedback fails with Muon}\label{sec:mechanism}
+For SGD and AdamW error feedback works because the optimizers step is linear so the signal that is added comes back. ECO by \citet{nikdan2026eco} adds the rounding error into the momentum so later steps updates can account for it. With MUON \citep{jordan2024muon}, Newton--Schulz isolates the polar factor $Q$ from the matrix $G = PQ^T$. This pushes non-zero singular values towards $1$. As a result, the update's magnitude does not follow the momentum's; orthogonalization flattens the spectrum, raising small singular values and lowering large ones, to about $1$. This warps the rounding error and treats it as if it were a full gradient direction.
+
+
+
+\plan{Paragraph 2 + Proposition~\ref{prop:polar} (first-order response of the polar factor to a small added error). Say
+in words what it means before and after the maths: an injected error is filtered by the singular-value gaps, loses its
+size, and is spread over other directions. Proof in Appendix~\ref{app:proof}.}
+
+\begin{proposition}[First-order response of the polar factor]\label{prop:polar}
+\plan{Copy from the old draft, line 219.}
+\end{proposition}
+
+\plan{Paragraph 3 (measurement, no training). Pretrained GPT-2 small, real gradients, the real 4-bit rounding leftover
+added to the momentum. Cosine 0.65--0.77, and at ECO's injection size 4.6\% of the error arrives. Compare with SGD and
+Adam, where it arrives whole. Figure~\ref{fig:mechanism}. End with the bridge: so the error must not go through
+Newton--Schulz; the ticker keeps it beside the weight.}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_mechanism.pdf}
+\caption{\capplan{Takeaway caption, e.g. ``Muon passes on only a few percent of an error injected at ECO's size; SGD and
+Adam pass it on whole.'' Claude will redraw this at one-column size.}}
+\label{fig:mechanism}
+\end{figure}

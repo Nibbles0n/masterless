@@ -1,0 +1,12 @@
+NVIDIA A100-SXM4-40GB, 40960 MiB
+env ok: torch 2.13.0+cu130 vllm 0.32.0 transformers 5.19.0
+GATE W2b-G runtime A: versions ok, starting exam 721 / 1319 (want 721) -> PASS
+p5 vs p5 exit 1
+p5 vs s2 exit 1
+15:46:44 done a2b_s1 (exit 0): done: acc 0.54663 -> 0.73692, 15.12 s/step, 3348.2 s total
+16:40:35 done a2b_s2 (exit 0): done: acc 0.54663 -> 0.72631, 15.21 s/step, 3163.3 s total
+17:35:21 done a2b_s3 (exit 0): done: acc 0.54663 -> 0.72858, 15.53 s/step, 3217.2 s total
+17:42:39 done a2b_round_s1 (exit 0)
+17:50:21 done a2b_round_s2 (exit 0)
+17:57:22 done a2b_round_s3 (exit 0)
+ALL DONE

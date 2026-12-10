@@ -1,0 +1,66 @@
+{
+ "W2b-A (c2b s1 - a2b-GPTQ seeds 1-3 pooled), line above -2": {
+  "diff": -15.04,
+  "lo": -17.34,
+  "hi": -12.74
+ },
+ "W2b-A same, seed 1 vs seed 1": {
+  "diff": -16.38,
+  "lo": -19.18,
+  "hi": -13.58
+ },
+ "W2b-B (c2b s1 - d2b s1), line above -3": {
+  "diff": 0.91,
+  "lo": -1.35,
+  "hi": 3.17
+ },
+ "W2b-C (c2b s1 - 16-bit RL, 6 seeds pooled), line above -4": {
+  "diff": -17.11,
+  "lo": -19.34,
+  "hi": -14.88
+ },
+ "c2b: changed per step (step 1, mean, step 200); reward first 20 / last 20": {
+  "step1": 0.0,
+  "mean": 5.860456157449707e-07,
+  "step200": 1.9372412295864613e-06,
+  "reward_first20": 0.3637,
+  "reward_last20": 0.518,
+  "exam": [
+   0.51706,
+   0.55572
+  ]
+ },
+ "d2b: changed per step (step 1, mean, step 200); reward first 20 / last 20": {
+  "step1": 0.0,
+  "mean": 4.972620913433837e-07,
+  "step200": 1.5755156887923086e-06,
+  "reward_first20": 0.3576,
+  "reward_last20": 0.5111,
+  "exam": [
+   0.51706,
+   0.54663
+  ]
+ },
+ "P5 ticker: changed per step (step 1, mean, step 200); reward first 20 / last 20": {
+  "step1": 0.0022562168402177583,
+  "mean": 0.0011188693569690268,
+  "step200": 0.0010399950927509301,
+  "reward_first20": 0.3773,
+  "reward_last20": 0.6893,
+  "exam": [
+   0.48143,
+   0.69674
+  ]
+ },
+ "P5 fp32 master: changed per step (step 1, mean, step 200); reward first 20 / last 20": {
+  "step1": 0.00159537241139557,
+  "mean": 0.00033266510367471996,
+  "step200": 0.0003245301072688249,
+  "reward_first20": 0.4236,
+  "reward_last20": 0.7338,
+  "exam": [
+   0.48143,
+   0.68082
+  ]
+ }
+}

@@ -1,0 +1,660 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(MainProcess pid=1073) INFO 12-09 17:27:14 [api_utils.py:286] non-default args: {'dtype': 'bfloat16', 'seed': 1, 'max_model_len': 2304, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.35, 'max_num_seqs': 256, 'disable_log_stats': True, 'language_model_only': True, 'generation_config': 'vllm', 'model': '/content/nvfp4'}
+(MainProcess pid=1073) WARNING 12-09 17:27:14 [arg_utils.py:1945] The global random seed is set to 1. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+(MainProcess pid=1073) INFO 12-09 17:27:27 [model.py:733] Resolved architecture: Qwen3_5ForConditionalGeneration
+(MainProcess pid=1073) INFO 12-09 17:27:27 [model.py:2152] Using max model len 2304
+(MainProcess pid=1073) INFO 12-09 17:27:29 [model.py:951] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(MainProcess pid=1073) INFO 12-09 17:27:29 [model.py:1008] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(MainProcess pid=1073) INFO 12-09 17:27:30 [scheduler.py:307] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(MainProcess pid=1073) INFO 12-09 17:27:30 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1073) INFO 12-09 17:27:30 [compilation.py:317] Enabled custom fusions: act_quant
+(MainProcess pid=1073) INFO 12-09 17:27:34 [core.py:133] Initializing a V1 LLM engine (v0.32.0) with config: model='/content/nvfp4', speculative_config=None, tokenizer='/content/nvfp4', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=2304, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=modelopt_fp4, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=1, served_model_name=/content/nvfp4, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(MainProcess pid=1073) INFO 12-09 17:27:35 [parallel_state.py:1906] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_750c60d0fa374ab2a9817ced26a9c808 backend=nccl
+(MainProcess pid=1073) INFO 12-09 17:27:35 [parallel_state.py:2350] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(MainProcess pid=1073) INFO 12-09 17:27:35 [gpu_worker.py:518] Using V2 Model Runner
+(MainProcess pid=1073) WARNING 12-09 17:27:35 [flashinfer.py:143] FlashInfer's precompiled kernels are missing or do not match flashinfer-python 0.7.0.post1 (flashinfer-cubin not installed, flashinfer-jit-cache not installed). FlashInfer then downloads and compiles kernels at startup, which can take several minutes, or fails to import mismatched ones. Run `vllm download-kernels` in this Python environment to install them.
+(MainProcess pid=1073) INFO 12-09 17:27:36 [model_runner.py:392] Loading model from scratch...
+(MainProcess pid=1073) INFO 12-09 17:27:36 [cuda.py:565] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(MainProcess pid=1073) INFO 12-09 17:27:36 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(MainProcess pid=1073) INFO 12-09 17:27:37 [__init__.py:1196] Using MarlinNvFp4LinearKernel for NVFP4 GEMM
+(MainProcess pid=1073) INFO 12-09 17:27:37 [qwen_gdn_linear_attn.py:221] Using FlashInfer GDN prefill kernel (requested=auto, head_k_dim=128).
+(MainProcess pid=1073) INFO 12-09 17:27:37 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(MainProcess pid=1073) INFO 12-09 17:27:37 [flash_attn.py:1117] Using FlashAttention version 2
+(MainProcess pid=1073) INFO 12-09 17:27:38 [base_loader.py:82] Initializing model took 2.104733 seconds
+(MainProcess pid=1073) INFO 12-09 17:27:38 [weight_utils.py:1108] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 3.90 GiB. Available RAM: 358.93 GiB.
+(MainProcess pid=1073) INFO 12-09 17:27:38 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  3.04it/s]
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.0.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.1.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.10.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.12.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.13.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.14.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.16.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.17.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.18.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.2.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.20.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.21.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.22.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.24.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.25.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.26.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.28.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.29.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.30.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.4.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.5.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.6.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.8.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=1073) WARNING 12-09 17:27:38 [utils.py:333] Attempted to load weight layers.9.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  3.27it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  3.23it/s]
+
+(MainProcess pid=1073) INFO 12-09 17:27:38 [default_loader.py:501] Loading weights took 0.63 seconds
+(MainProcess pid=1073) WARNING 12-09 17:27:39 [marlin.py:34] Your GPU does not have native support for FP4 computation but FP4 quantization is being used. Weight-only FP4 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads.
+(MainProcess pid=1073) INFO 12-09 17:27:41 [model_runner.py:424] Model loading took 3.09 GiB memory and 5.289865 seconds
+(MainProcess pid=1073) INFO 12-09 17:27:41 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(MainProcess pid=1073) INFO 12-09 17:27:41 [torch_utils.py:295] Reducing Torch threads from 28 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(MainProcess pid=1073) INFO 12-09 17:27:41 [interface.py:1096] Setting attention block size to 528 tokens to ensure that attention page size is >= mamba page size.
+(MainProcess pid=1073) INFO 12-09 17:27:41 [interface.py:1120] Padding mamba page size by 0.76% to ensure that mamba page size and attention page size are exactly equal.
+(MainProcess pid=1073) INFO 12-09 17:27:41 [utils.py:347] Using LBNHC KV cache layout.
+(MainProcess pid=1073) INFO 12-09 17:27:43 [monitor.py:40] [backbone] Starting torch.compile
+(MainProcess pid=1073) INFO 12-09 17:27:51 [backends.py:1104] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/696d288384/rank_0_0/backbone for vLLM's torch.compile
+(MainProcess pid=1073) INFO 12-09 17:27:51 [backends.py:1166] [backbone] Dynamo bytecode transform time: 8.13 s
+(MainProcess pid=1073) INFO 12-09 17:28:12 [backends.py:398] [backbone] Compiling a graph for compile range (1, 16384) takes 20.21 s
+(MainProcess pid=1073) INFO 12-09 17:28:17 [backends.py:927] collected artifacts: 33 entries, 12 artifacts, 28910779 bytes total
+(MainProcess pid=1073) INFO 12-09 17:28:17 [decorators.py:743] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/f4898329787b2bae84ca2afb16dd8b992988d95df04230079e97ff33c4844577/rank_0_0/model
+(MainProcess pid=1073) INFO 12-09 17:28:17 [monitor.py:62] [backbone] torch.compile took 34.52 s in total
+(MainProcess pid=1073) INFO 12-09 17:28:37 [monitor.py:91] [backbone] Initial profiling/warmup run took 19.61 s
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [01:02<52:14, 62.69s/it]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [01:03<21:28, 26.29s/it]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [01:03<11:33, 14.45s/it]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [01:04<06:57,  8.88s/it]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [01:04<04:26,  5.79s/it]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [01:04<02:56,  3.93s/it]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [01:05<02:00,  2.74s/it]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [01:05<01:23,  1.95s/it]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [01:05<00:59,  1.42s/it]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [01:05<00:43,  1.06s/it]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [01:06<00:32,  1.24it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [01:06<00:25,  1.55it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [01:06<00:19,  1.95it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [01:06<00:15,  2.42it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [01:06<00:12,  2.93it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [01:07<00:09,  3.51it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [02:46<17:07, 30.22s/it]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [02:47<11:40, 21.23s/it]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [02:47<05:55, 11.47s/it]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [02:47<03:21,  6.95s/it]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [02:47<02:00,  4.47s/it]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [02:48<01:14,  2.98s/it]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [02:48<00:57,  2.41s/it]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [02:48<00:43,  1.91s/it]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [02:48<00:25,  1.21s/it]Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [02:48<00:19,  1.02it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [02:48<00:14,  1.30it/s]Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [02:48<00:10,  1.65it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [02:48<00:08,  2.11it/s]Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [02:49<00:05,  2.67it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [02:49<00:04,  3.36it/s]Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [02:49<00:03,  4.12it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [02:49<00:02,  4.96it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [02:49<00:02,  5.77it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [02:49<00:01,  6.54it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [02:49<00:01,  7.26it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [02:49<00:01,  7.87it/s]Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [02:49<00:00,  8.32it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [02:49<00:00,  8.74it/s]Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [02:50<00:00,  9.06it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [02:50<00:00,  9.26it/s]Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [02:50<00:00,  9.39it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [02:50<00:00,  9.47it/s]Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [02:50<00:00,  9.32it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [02:50<00:00,  9.46it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [02:50<00:00,  6.01it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [02:50<00:00,  3.35s/it]
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 11.98it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 11.96it/s]
+(MainProcess pid=1073) INFO 12-09 17:31:32 [model_runner.py:1127] Graph capturing finished in 172 secs, took 0.33 GiB
+(MainProcess pid=1073) INFO 12-09 17:31:33 [gpu_worker.py:759] Available KV cache memory: 27.7 GiB
+(MainProcess pid=1073) INFO 12-09 17:31:33 [gpu_worker.py:774] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.3500 is equivalent to --gpu-memory-utilization=0.3457 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.3543. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(MainProcess pid=1073) INFO 12-09 17:31:33 [kv_cache_utils.py:2327] GPU KV cache size: 494,784 tokens, Maximum concurrency for 2,304 tokens per request: 214.75x
+(MainProcess pid=1073) INFO 12-09 17:31:33 [kv_cache_utils.py:853] kv cache group sizes (2304, 2304, 2304, 528)
+(MainProcess pid=1073) INFO 12-09 17:31:33 [kv_cache_utils.py:854] kv lcm block sizes 25344
+(MainProcess pid=1073) INFO 12-09 17:31:33 [kernel_warmup.py:176] JIT kernel warmup starting.
+(MainProcess pid=1073) INFO 12-09 17:31:33 [kernel_warmup.py:189] JIT kernel warmup finished in 0.00s.
+(MainProcess pid=1073) INFO 12-09 17:31:33 [qwen_triton_warmup.py:296] Warming up Qwen GDN Triton kernels for model_type=qwen3_5_text.
+(MainProcess pid=1073) INFO 12-09 17:31:34 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(MainProcess pid=1073) INFO 12-09 17:31:34 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1073) INFO 12-09 17:31:34 [kernel_warmup.py:460] Using FlashInfer autotune cache file: /root/.cache/vllm/flashinfer_autotune_cache/0.7.0.post1/120f/79098a9f99d568cb20d4ad6beecd52ed319093e1657ed38d44196401a175c953/autotune_configs_dp0_rank0.json
+2026-12-09 17:31:34,848 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(MainProcess pid=1073) INFO 12-09 17:31:34 [kernel_warmup.py:367] Running FlashInfer autotune with 16384 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384).
+2026-12-09 17:31:34,973 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:22,  2.19it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:21,  2.24it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:01<00:20,  2.31it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:01<00:19,  2.41it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:02<00:18,  2.52it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:02<00:17,  2.62it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:02<00:15,  2.75it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:03<00:14,  2.89it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:03<00:13,  3.02it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:03<00:12,  3.18it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:03<00:11,  3.36it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:04<00:10,  3.57it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:04<00:09,  3.82it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:04<00:09,  4.07it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:04<00:08,  4.35it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:04<00:07,  4.75it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:05<00:05,  6.45it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:05<00:04,  7.72it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:05<00:03,  8.65it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:05<00:02,  9.21it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:05<00:02,  9.77it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:06<00:02, 10.10it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:06<00:02, 10.40it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:06<00:01, 10.59it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:06<00:01, 10.62it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:06<00:01, 10.71it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:06<00:01, 10.78it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:07<00:01, 10.83it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:07<00:00, 10.93it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:07<00:00, 11.09it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:07<00:00, 11.21it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:07<00:00, 11.29it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:07<00:00, 11.40it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:08<00:00,  6.32it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:00<00:02, 12.45it/s]Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:00<00:02, 12.37it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:02, 12.25it/s]Capturing CUDA graphs (FULL):  23%|██▎       | 8/35 [00:00<00:02, 12.26it/s]Capturing CUDA graphs (FULL):  29%|██▊       | 10/35 [00:00<00:02, 12.36it/s]Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:00<00:01, 12.36it/s]Capturing CUDA graphs (FULL):  40%|████      | 14/35 [00:01<00:01, 12.44it/s]Capturing CUDA graphs (FULL):  46%|████▌     | 16/35 [00:01<00:01, 12.52it/s]Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:01<00:01, 12.50it/s]Capturing CUDA graphs (FULL):  57%|█████▋    | 20/35 [00:01<00:01, 12.51it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 22/35 [00:01<00:01, 12.32it/s]Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:01<00:00, 12.30it/s]Capturing CUDA graphs (FULL):  74%|███████▍  | 26/35 [00:02<00:00, 12.57it/s]Capturing CUDA graphs (FULL):  80%|████████  | 28/35 [00:02<00:00, 13.06it/s]Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:02<00:00, 13.57it/s]Capturing CUDA graphs (FULL):  91%|█████████▏| 32/35 [00:02<00:00, 13.96it/s]Capturing CUDA graphs (FULL):  97%|█████████▋| 34/35 [00:02<00:00, 14.25it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:02<00:00, 12.97it/s]
+(MainProcess pid=1073) INFO 12-09 17:31:51 [model_runner.py:1127] Graph capturing finished in 12 secs, took 0.16 GiB
+(MainProcess pid=1073) INFO 12-09 17:31:51 [gpu_worker.py:971] CUDA graph pool memory: 0.16 GiB (actual), 0.41 GiB (estimated), difference: 0.25 GiB (153.7%).
+(MainProcess pid=1073) INFO 12-09 17:31:51 [gpu_worker.py:1034] Free memory on device (94.3/94.97 GiB) on startup. Desired GPU memory utilization is (0.35, 33.24 GiB). Actual usage is 3.67 GiB for consumed memory (weights + non-torch), 1.88 GiB for peak activation, and 0.16 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=29411843380` (27.39 GiB) to fit into requested memory, or `--kv-cache-memory=94978173440` (88.46 GiB) to fully utilize gpu memory. Current kv cache memory in use is 27.7 GiB.
+(MainProcess pid=1073) INFO 12-09 17:31:52 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(MainProcess pid=1073) INFO 12-09 17:31:52 [core.py:395] init engine (profile, create kv cache, warmup model) took 251.56 s (compilation: 34.52 s)
+(MainProcess pid=1073) INFO 12-09 17:31:53 [hf.py:648] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+(MainProcess pid=1073) WARNING 12-09 17:32:17 [jit_monitor.py:140] Triton kernel JIT compilation during inference: l2norm_fwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function l2norm_fwd_kernel,
+with key as (128, 4, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32'),
+finished after 10.71s,
+best config selected: BT: 16, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+(MainProcess pid=1073) WARNING 12-09 17:32:27 [jit_monitor.py:140] Triton kernel JIT compilation during inference: chunk_local_cumsum_scalar_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (32, 32, 64, False, False, 'torch.float32', 'torch.float32'),
+finished after 0.70s,
+best config selected: num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_gated_delta_rule_fwd_kkt_solve_kernel with config BK: 32, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+(MainProcess pid=1073) WARNING 12-09 17:32:29 [jit_monitor.py:140] Triton kernel JIT compilation during inference: chunk_gated_delta_rule_fwd_kkt_solve_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel chunk_gated_delta_rule_fwd_kkt_solve_kernel with config BK: 32, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_gated_delta_rule_fwd_kkt_solve_kernel with config BK: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_gated_delta_rule_fwd_kkt_solve_kernel with config BK: 64, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_gated_delta_rule_fwd_kkt_solve_kernel with config BK: 64, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_gated_delta_rule_fwd_kkt_solve_kernel with config BK: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_gated_delta_rule_fwd_kkt_solve_kernel,
+with key as (32, 32, 128, 16, 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16'),
+finished after 10.10s,
+best config selected: BK: 64, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None
+(MainProcess pid=1073) WARNING 12-09 17:32:39 [jit_monitor.py:140] Triton kernel JIT compilation during inference: recompute_w_u_fwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 8, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 8, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function recompute_w_u_fwd_kernel,
+with key as (32, 32, 128, 128, 64, 64, 64, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32'),
+finished after 6.19s,
+best config selected: num_warps: 8, num_ctas: 1, num_stages: 4, maxnreg: None;
+Autotuning kernel chunk_gated_delta_rule_fwd_kernel_h_blockdim64 with config BV: 32, num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None
+(MainProcess pid=1073) WARNING 12-09 17:32:45 [jit_monitor.py:140] Triton kernel JIT compilation during inference: chunk_gated_delta_rule_fwd_kernel_h_blockdim64. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel chunk_gated_delta_rule_fwd_kernel_h_blockdim64 with config BV: 64, num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel chunk_gated_delta_rule_fwd_kernel_h_blockdim64 with config BV: 32, num_warps: 2, num_ctas: 1, num_stages: 1, maxnreg: None
+Autotuning kernel chunk_gated_delta_rule_fwd_kernel_h_blockdim64 with config BV: 64, num_warps: 2, num_ctas: 1, num_stages: 1, maxnreg: None
+Triton autotuning for function chunk_gated_delta_rule_fwd_kernel_h_blockdim64,
+with key as (32, 32, 128, 128, 64, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'),
+finished after 4.53s,
+best config selected: BV: 32, num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None;
+Autotuning kernel chunk_fwd_kernel_o with config BK: 64, BV: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+(MainProcess pid=1073) WARNING 12-09 17:32:49 [jit_monitor.py:140] Triton kernel JIT compilation during inference: chunk_fwd_kernel_o. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel chunk_fwd_kernel_o with config BK: 32, BV: 32, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_fwd_kernel_o,
+with key as (32, 32, 128, 128, 64, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'),
+finished after 1.72s,
+best config selected: BK: 64, BV: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_bwd_kernel_dv_local with config num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None
+(MainProcess pid=1073) WARNING 12-09 17:32:52 [jit_monitor.py:140] Triton kernel JIT compilation during inference: chunk_bwd_kernel_dv_local. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel chunk_bwd_kernel_dv_local with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_bwd_kernel_dv_local with config num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel chunk_bwd_kernel_dv_local with config num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel chunk_bwd_kernel_dv_local with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_bwd_kernel_dv_local with config num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function chunk_bwd_kernel_dv_local,
+with key as (32, 32, 128, 128, 64, 64, 64, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16'),
+finished after 4.20s,
+best config selected: num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_gated_delta_rule_bwd_kernel_dhu_blockdim64 with config BV: 32, num_warps: 2, num_ctas: 1, num_stages: 1, maxnreg: None
+(MainProcess pid=1073) WARNING 12-09 17:32:57 [jit_monitor.py:140] Triton kernel JIT compilation during inference: chunk_gated_delta_rule_bwd_kernel_dhu_blockdim64. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel chunk_gated_delta_rule_bwd_kernel_dhu_blockdim64 with config BV: 64, num_warps: 2, num_ctas: 1, num_stages: 1, maxnreg: None
+Autotuning kernel chunk_gated_delta_rule_bwd_kernel_dhu_blockdim64 with config BV: 32, num_warps: 4, num_ctas: 1, num_stages: 1, maxnreg: None
+Autotuning kernel chunk_gated_delta_rule_bwd_kernel_dhu_blockdim64 with config BV: 64, num_warps: 4, num_ctas: 1, num_stages: 1, maxnreg: None
+Triton autotuning for function chunk_gated_delta_rule_bwd_kernel_dhu_blockdim64,
+with key as (32, 32, 128, 128, 64, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16'),
+finished after 5.74s,
+best config selected: BV: 32, num_warps: 4, num_ctas: 1, num_stages: 1, maxnreg: None;
+Autotuning kernel chunk_bwd_kernel_dqkwg with config num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None
+(MainProcess pid=1073) WARNING 12-09 17:33:03 [jit_monitor.py:140] Triton kernel JIT compilation during inference: chunk_bwd_kernel_dqkwg. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel chunk_bwd_kernel_dqkwg with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_bwd_kernel_dqkwg with config num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning failed with out of resource: shared memory, Required: 122884, Hardware limit: 101376. Reducing block sizes or `num_stages` may help.
+Autotuning kernel chunk_bwd_kernel_dqkwg with config num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel chunk_bwd_kernel_dqkwg with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_bwd_kernel_dqkwg with config num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning failed with out of resource: shared memory, Required: 122888, Hardware limit: 101376. Reducing block sizes or `num_stages` may help.
+Autotuning kernel chunk_bwd_kernel_dqkwg with config num_warps: 8, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel chunk_bwd_kernel_dqkwg with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_bwd_kernel_dqkwg with config num_warps: 8, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning failed with out of resource: shared memory, Required: 122896, Hardware limit: 101376. Reducing block sizes or `num_stages` may help.
+Triton autotuning for function chunk_bwd_kernel_dqkwg,
+with key as (32, 32, 128, 128, 64, 64, 64, True, False, True, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32'),
+finished after 14.21s,
+best config selected: num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None;
+(MainProcess pid=1073) WARNING 12-09 17:33:18 [jit_monitor.py:140] Triton kernel JIT compilation during inference: prepare_wy_repr_bwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (32, 32, 64, False, True, 'torch.float32', 'torch.float32'),
+finished after 0.70s,
+best config selected: num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel l2norm_bwd_kernel with config BT: 8, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+(MainProcess pid=1073) WARNING 12-09 17:33:18 [jit_monitor.py:140] Triton kernel JIT compilation during inference: l2norm_bwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel l2norm_bwd_kernel with config BT: 16, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 32, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 64, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 128, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 8, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 16, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 32, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 64, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 128, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 16, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 128, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 16, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 128, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 8, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 16, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 32, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 64, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_bwd_kernel with config BT: 128, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function l2norm_bwd_kernel,
+with key as (128, 4, 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16'),
+finished after 13.12s,
+best config selected: BT: 8, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (16, 32, 64, False, False, 'torch.float32', 'torch.float32'),
+finished after 0.74s,
+best config selected: num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (16, 32, 64, False, True, 'torch.float32', 'torch.float32'),
+finished after 0.72s,
+best config selected: num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (10, 32, 64, False, False, 'torch.float32', 'torch.float32'),
+finished after 0.70s,
+best config selected: num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (10, 32, 64, False, True, 'torch.float32', 'torch.float32'),
+finished after 0.70s,
+best config selected: num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (8, 32, 64, False, False, 'torch.float32', 'torch.float32'),
+finished after 0.71s,
+best config selected: num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (8, 32, 64, False, True, 'torch.float32', 'torch.float32'),
+finished after 0.80s,
+best config selected: num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (6, 32, 64, False, False, 'torch.float32', 'torch.float32'),
+finished after 0.72s,
+best config selected: num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (6, 32, 64, False, True, 'torch.float32', 'torch.float32'),
+finished after 0.70s,
+best config selected: num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (5, 32, 64, False, False, 'torch.float32', 'torch.float32'),
+finished after 0.72s,
+best config selected: num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (5, 32, 64, False, True, 'torch.float32', 'torch.float32'),
+finished after 0.70s,
+best config selected: num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (4, 32, 64, False, False, 'torch.float32', 'torch.float32'),
+finished after 0.74s,
+best config selected: num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (4, 32, 64, False, True, 'torch.float32', 'torch.float32'),
+finished after 0.86s,
+best config selected: num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (3, 32, 64, False, False, 'torch.float32', 'torch.float32'),
+finished after 0.72s,
+best config selected: num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (3, 32, 64, False, True, 'torch.float32', 'torch.float32'),
+finished after 0.70s,
+best config selected: num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None;
+warm-up 110.4 s, 9 shapes
+(MainProcess pid=1073) INFO 12-09 17:34:07 [inplace.py:91] Reloading weights inplace...
+(MainProcess pid=1073) WARNING 12-09 17:34:07 [layerwise.py:208] Allocating 16.4 MB of device memory to buffers to load ['MergedColumnParallelLinear', 'RowParallelLinear'] layers. This extra memory usage can be avoided by ordering weights by their parent layer when reloading.
+(MainProcess pid=1073) WARNING 12-09 17:34:07 [modelopt.py:2512] Dropping input_scale from a weight-only W4A16 NVFP4 checkpoint (deprecated).
+(MainProcess pid=1073) WARNING 12-09 17:34:07 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:34:07 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:34:07 [inplace.py:113] Reloading and processing weights took 0.74 seconds
+(MainProcess pid=1073) WARNING 12-09 17:34:08 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topk_log_softmax_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function l2norm_fwd_kernel,
+with key as (128, 1, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32'),
+finished after 9.78s,
+best config selected: BT: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (1, 32, 64, False, False, 'torch.float32', 'torch.float32'),
+finished after 0.70s,
+best config selected: num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None;
+start_gen_check {'mean_abs': 0.0218, 'max_abs': 1.0351, 'tokens': 1129, 'refresh_s': 0.748}
+question order 6d3104fb7d1f7ae2
+{"study": "W3", "script": "s3e_rl.py", "offload": true, "bucket": 256, "micro_tokens": 8192, "weight_cache": true, "spec_mtp": null, "storage": "packed", "scales": "fp8", "start": "rtn", "start_file": null, "start_fp8_floored": 0, "start_requant_codes_changed": 0.0, "arm": "copy4", "opt": "muon", "model": "Qwen/Qwen3.5-4B", "gen": "vllm4", "carry_bits": null, "lr": 1e-06, "muon_lr": 4e-05, "lora_lr": null, "lora_rank": 32, "lora_alpha": 32, "weight_decay": 0.0, "clip": 1.0, "seed": 1, "steps": 200, "questions": 32, "answers": 8, "temperature": 1.0, "max_new_tokens": 1536, "eval_max_new_tokens": 1536, "eval_n": 500, "task": "math", "instruction": "Please reason step by step, and put your final answer within \\boxed{}.", "dtype": "bf16", "device": "cuda", "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition", "torch": "2.13.0+cu130", "transformers": "5.19.0", "vllm": "0.32.0", "decoder_matrix_weights": 3569090560, "trainable_params": 4205751296, "state_bytes_per_weight": 8.5625, "state_bytes_held": 4.5625, "grad_bytes_held": 4.0, "state_bytes_on_gpu": 0.5625, "setup_peak_mem_gb": 67.74, "fused_groups": 88, "start_gen_check": {"mean_abs": 0.0218, "max_abs": 1.0351, "tokens": 1129, "refresh_s": 0.748}, "profile_step": null, "warmup_s": 110.4, "warm_shapes": [[32, 256], [16, 512], [10, 768], [8, 1024], [6, 1280], [5, 1536], [4, 1792], [4, 2048], [3, 2304]], "nvfp4_write_s": 8.0, "nvfp4_matrices": 248, "nvfp4_groups_shared": 88, "nvfp4_readback_max_err": 0.0, "vllm_load_s": 287.8, "kernel": {"spec": "QuantSpec", "ctx": "CkptCtx", "fmt": "_DropInputScale", "wkey": "KNvfp4Static", "akey": "NoneType", "out_dtype": "dtype", "input_dtype": "dtype", "marlin_input_dtype": "NoneType", "kernel": "MarlinNvFp4LinearKernel"}, "vllm_weight_gb": 3.281, "refresh_mode": "reload_weights, all", "fla": "0.6.0"}
+{"step": 0, "acc": 0.688, "se": 0.02072, "n": 500, "mean_len": 953.6, "truncated": 0.266, "eval_s": 77.3, "kind": "eval"}
+(MainProcess pid=1073) WARNING 12-09 17:37:26 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:37:27 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:37:27 [inplace.py:113] Reloading and processing weights took 0.87 seconds
+{"step": 1, "reward": 0.6094, "solved_any": 0.7812, "zero_var": 0.5938, "loss": -0.021037, "grad_norm": 0.4024, "mean_len": 1048.2, "truncated": 0.3516, "trained_seqs": 104, "changed": 0.0017484412051455484, "update_rms": 6.552960601098264e-07, "gen_s": 44.43, "train_s": 45.58, "opt_sync_s": 20.33, "refresh_s": 0.869, "train_tokens": 133401, "profiled": null, "micro_batches": 20, "pad_tokens": 17639, "step_s": 110.48, "mem_gb": 67.81, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00019, "prob_gap_mean": 0.00203, "logp_gap_max": 5.4922}
+(MainProcess pid=1073) WARNING 12-09 17:38:57 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:38:57 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:38:57 [inplace.py:113] Reloading and processing weights took 0.66 seconds
+{"step": 2, "reward": 0.6562, "solved_any": 0.7812, "zero_var": 0.6562, "loss": -0.012583, "grad_norm": 0.404, "mean_len": 999.4, "truncated": 0.3242, "trained_seqs": 88, "changed": 0.0007112641042092247, "update_rms": 6.561693277853195e-07, "gen_s": 43.3, "train_s": 36.32, "opt_sync_s": 10.49, "refresh_s": 0.668, "train_tokens": 105151, "profiled": null, "micro_batches": 16, "pad_tokens": 15681, "step_s": 90.23, "mem_gb": 72.55, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00035, "prob_gap_mean": 0.00225, "logp_gap_max": 5.2464}
+(MainProcess pid=1073) WARNING 12-09 17:40:29 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:40:29 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:40:29 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 3, "reward": 0.5898, "solved_any": 0.75, "zero_var": 0.6875, "loss": -0.008768, "grad_norm": 0.3776, "mean_len": 998.7, "truncated": 0.3398, "trained_seqs": 80, "changed": 0.0005079551693975509, "update_rms": 6.594930072222045e-07, "gen_s": 43.46, "train_s": 37.98, "opt_sync_s": 10.5, "refresh_s": 0.679, "train_tokens": 107735, "profiled": null, "micro_batches": 17, "pad_tokens": 18729, "step_s": 92.07, "mem_gb": 72.55, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00025, "prob_gap_mean": 0.00217, "logp_gap_max": 4.6963}
+(MainProcess pid=1073) WARNING 12-09 17:42:02 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:42:03 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:42:03 [inplace.py:113] Reloading and processing weights took 0.67 seconds
+{"step": 4, "reward": 0.6641, "solved_any": 0.8125, "zero_var": 0.6875, "loss": -0.010824, "grad_norm": 0.366, "mean_len": 1019.7, "truncated": 0.3203, "trained_seqs": 80, "changed": 0.00042818134600653004, "update_rms": 6.631204972028094e-07, "gen_s": 44.77, "train_s": 38.19, "opt_sync_s": 10.51, "refresh_s": 0.676, "train_tokens": 111332, "profiled": null, "micro_batches": 17, "pad_tokens": 15132, "step_s": 93.64, "mem_gb": 72.55, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00014, "prob_gap_mean": 0.00203, "logp_gap_max": 5.1559}
+(MainProcess pid=1073) WARNING 12-09 17:43:34 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:43:34 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:43:34 [inplace.py:113] Reloading and processing weights took 0.67 seconds
+{"step": 5, "reward": 0.5625, "solved_any": 0.6875, "zero_var": 0.6875, "loss": -0.014734, "grad_norm": 0.3461, "mean_len": 1017.3, "truncated": 0.3711, "trained_seqs": 80, "changed": 0.00037934565605418543, "update_rms": 6.656979439721199e-07, "gen_s": 44.45, "train_s": 36.08, "opt_sync_s": 10.49, "refresh_s": 0.671, "train_tokens": 102032, "profiled": null, "micro_batches": 16, "pad_tokens": 17776, "step_s": 91.16, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00018, "prob_gap_mean": 0.00203, "logp_gap_max": 4.9838}
+(MainProcess pid=1073) WARNING 12-09 17:44:47 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:44:48 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:44:48 [inplace.py:113] Reloading and processing weights took 0.73 seconds
+{"step": 6, "reward": 0.7695, "solved_any": 0.8438, "zero_var": 0.7812, "loss": -0.014245, "grad_norm": 0.3638, "mean_len": 879.8, "truncated": 0.1953, "trained_seqs": 56, "changed": 0.000348592723856242, "update_rms": 6.654319230371874e-07, "gen_s": 38.45, "train_s": 24.55, "opt_sync_s": 10.61, "refresh_s": 0.737, "train_tokens": 67157, "profiled": null, "micro_batches": 11, "pad_tokens": 14763, "step_s": 73.73, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.0002, "prob_gap_mean": 0.00188, "logp_gap_max": 3.6109}
+(MainProcess pid=1073) WARNING 12-09 17:46:11 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:46:12 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:46:12 [inplace.py:113] Reloading and processing weights took 0.70 seconds
+{"step": 7, "reward": 0.7148, "solved_any": 0.9062, "zero_var": 0.6875, "loss": -0.016938, "grad_norm": 0.514, "mean_len": 806.8, "truncated": 0.2422, "trained_seqs": 80, "changed": 0.00034405151098211415, "update_rms": 6.644218055372899e-07, "gen_s": 35.78, "train_s": 37.47, "opt_sync_s": 10.48, "refresh_s": 0.71, "train_tokens": 109718, "profiled": null, "micro_batches": 17, "pad_tokens": 16746, "step_s": 83.92, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00022, "prob_gap_mean": 0.00242, "logp_gap_max": 5.2534}
+(MainProcess pid=1073) WARNING 12-09 17:47:33 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:47:33 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:47:33 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 8, "reward": 0.6562, "solved_any": 0.7812, "zero_var": 0.7188, "loss": -0.012488, "grad_norm": 0.3768, "mean_len": 935.1, "truncated": 0.3047, "trained_seqs": 72, "changed": 0.00032751984864177834, "update_rms": 6.681331425963476e-07, "gen_s": 40.46, "train_s": 30.58, "opt_sync_s": 10.31, "refresh_s": 0.688, "train_tokens": 90785, "profiled": null, "micro_batches": 14, "pad_tokens": 14687, "step_s": 81.5, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.0001, "prob_gap_mean": 0.00205, "logp_gap_max": 3.9154}
+(MainProcess pid=1073) WARNING 12-09 17:48:51 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:48:51 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:48:51 [inplace.py:113] Reloading and processing weights took 0.70 seconds
+{"step": 9, "reward": 0.7422, "solved_any": 0.875, "zero_var": 0.6875, "loss": -0.021664, "grad_norm": 0.4727, "mean_len": 825.4, "truncated": 0.1836, "trained_seqs": 80, "changed": 0.000322006399299658, "update_rms": 6.687260032110128e-07, "gen_s": 35.1, "train_s": 32.85, "opt_sync_s": 10.33, "refresh_s": 0.708, "train_tokens": 97126, "profiled": null, "micro_batches": 15, "pad_tokens": 18074, "step_s": 78.4, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00024, "prob_gap_mean": 0.00234, "logp_gap_max": 5.0358}
+(MainProcess pid=1073) WARNING 12-09 17:50:08 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:50:08 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:50:08 [inplace.py:113] Reloading and processing weights took 0.70 seconds
+{"step": 10, "reward": 0.5195, "solved_any": 0.625, "zero_var": 0.8125, "loss": -0.010149, "grad_norm": 0.2647, "mean_len": 1033.4, "truncated": 0.4102, "trained_seqs": 48, "changed": 0.00030271885283852256, "update_rms": 6.698238071453552e-07, "gen_s": 43.18, "train_s": 23.01, "opt_sync_s": 10.3, "refresh_s": 0.704, "train_tokens": 67319, "profiled": null, "micro_batches": 11, "pad_tokens": 13577, "step_s": 76.63, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00034, "prob_gap_mean": 0.00217, "logp_gap_max": 4.5928}
+(MainProcess pid=1073) WARNING 12-09 17:51:40 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:51:41 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:51:41 [inplace.py:113] Reloading and processing weights took 0.80 seconds
+{"step": 11, "reward": 0.6367, "solved_any": 0.8438, "zero_var": 0.625, "loss": -0.017952, "grad_norm": 0.4048, "mean_len": 947.9, "truncated": 0.3086, "trained_seqs": 96, "changed": 0.0003029819450700629, "update_rms": 6.700310137512322e-07, "gen_s": 40.62, "train_s": 41.29, "opt_sync_s": 10.49, "refresh_s": 0.804, "train_tokens": 128501, "profiled": null, "micro_batches": 19, "pad_tokens": 15371, "step_s": 92.53, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00031, "prob_gap_mean": 0.0022, "logp_gap_max": 5.1235}
+(MainProcess pid=1073) WARNING 12-09 17:52:51 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:52:51 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:52:51 [inplace.py:113] Reloading and processing weights took 0.67 seconds
+{"step": 12, "reward": 0.707, "solved_any": 0.8125, "zero_var": 0.8125, "loss": -0.007868, "grad_norm": 0.341, "mean_len": 870.0, "truncated": 0.2578, "trained_seqs": 48, "changed": 0.00029420940218451613, "update_rms": 6.696894972033097e-07, "gen_s": 36.97, "train_s": 23.0, "opt_sync_s": 10.21, "refresh_s": 0.673, "train_tokens": 67975, "profiled": null, "micro_batches": 11, "pad_tokens": 12921, "step_s": 70.3, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00033, "prob_gap_mean": 0.00207, "logp_gap_max": 2.8325}
+(MainProcess pid=1073) WARNING 12-09 17:54:00 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:54:01 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:54:01 [inplace.py:113] Reloading and processing weights took 0.72 seconds
+{"step": 13, "reward": 0.6641, "solved_any": 0.75, "zero_var": 0.8125, "loss": -0.011057, "grad_norm": 0.3587, "mean_len": 893.7, "truncated": 0.2812, "trained_seqs": 48, "changed": 0.0002905132225056234, "update_rms": 6.696211243029807e-07, "gen_s": 37.6, "train_s": 21.69, "opt_sync_s": 10.27, "refresh_s": 0.724, "train_tokens": 63234, "profiled": null, "micro_batches": 10, "pad_tokens": 13566, "step_s": 69.7, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 5e-05, "prob_gap_mean": 0.00227, "logp_gap_max": 2.8125}
+(MainProcess pid=1073) WARNING 12-09 17:55:26 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:55:26 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:55:26 [inplace.py:113] Reloading and processing weights took 0.69 seconds
+{"step": 14, "reward": 0.6953, "solved_any": 0.875, "zero_var": 0.625, "loss": -0.023132, "grad_norm": 0.5134, "mean_len": 827.2, "truncated": 0.2344, "trained_seqs": 96, "changed": 0.0002923475833574814, "update_rms": 6.693530034603505e-07, "gen_s": 35.26, "train_s": 40.08, "opt_sync_s": 10.29, "refresh_s": 0.691, "train_tokens": 120098, "profiled": null, "micro_batches": 19, "pad_tokens": 21214, "step_s": 85.75, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00022, "prob_gap_mean": 0.00234, "logp_gap_max": 6.1149}
+(MainProcess pid=1073) WARNING 12-09 17:56:34 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:56:34 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:56:34 [inplace.py:113] Reloading and processing weights took 0.77 seconds
+{"step": 15, "reward": 0.8555, "solved_any": 0.9375, "zero_var": 0.7188, "loss": -0.024781, "grad_norm": 0.5326, "mean_len": 726.8, "truncated": 0.125, "trained_seqs": 72, "changed": 0.00028876403741349727, "update_rms": 6.687696623830994e-07, "gen_s": 30.97, "train_s": 26.36, "opt_sync_s": 10.22, "refresh_s": 0.774, "train_tokens": 78978, "profiled": null, "micro_batches": 12, "pad_tokens": 14206, "step_s": 67.66, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00024, "prob_gap_mean": 0.00223, "logp_gap_max": 3.8015}
+(MainProcess pid=1073) WARNING 12-09 17:57:53 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:57:53 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:57:53 [inplace.py:113] Reloading and processing weights took 0.71 seconds
+{"step": 16, "reward": 0.6641, "solved_any": 0.7812, "zero_var": 0.6562, "loss": -0.021768, "grad_norm": 0.4567, "mean_len": 845.2, "truncated": 0.2578, "trained_seqs": 88, "changed": 0.0002868105986080667, "update_rms": 6.703302688526591e-07, "gen_s": 36.27, "train_s": 32.56, "opt_sync_s": 10.22, "refresh_s": 0.716, "train_tokens": 95152, "profiled": null, "micro_batches": 15, "pad_tokens": 20560, "step_s": 79.17, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00023, "prob_gap_mean": 0.00229, "logp_gap_max": 5.3273}
+(MainProcess pid=1073) WARNING 12-09 17:59:02 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:59:02 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:59:02 [inplace.py:113] Reloading and processing weights took 0.71 seconds
+{"step": 17, "reward": 0.8086, "solved_any": 0.9062, "zero_var": 0.7812, "loss": -0.012241, "grad_norm": 0.4376, "mean_len": 767.9, "truncated": 0.1797, "trained_seqs": 56, "changed": 0.00028640741466644097, "update_rms": 6.715766427376515e-07, "gen_s": 32.53, "train_s": 25.83, "opt_sync_s": 10.23, "refresh_s": 0.711, "train_tokens": 73237, "profiled": null, "micro_batches": 12, "pad_tokens": 18923, "step_s": 68.7, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00024, "prob_gap_mean": 0.00266, "logp_gap_max": 3.5061}
+(MainProcess pid=1073) WARNING 12-09 17:59:59 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 17:59:59 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 17:59:59 [inplace.py:113] Reloading and processing weights took 0.75 seconds
+{"step": 18, "reward": 0.6523, "solved_any": 0.7188, "zero_var": 0.875, "loss": -0.00244, "grad_norm": 0.288, "mean_len": 793.4, "truncated": 0.25, "trained_seqs": 32, "changed": 0.00028072417417169713, "update_rms": 6.717469741268352e-07, "gen_s": 34.21, "train_s": 12.41, "opt_sync_s": 10.34, "refresh_s": 0.758, "train_tokens": 33826, "profiled": null, "micro_batches": 6, "pad_tokens": 10718, "step_s": 57.1, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00022, "prob_gap_mean": 0.00244, "logp_gap_max": 2.0519}
+(MainProcess pid=1073) WARNING 12-09 18:01:12 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:01:12 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:01:12 [inplace.py:113] Reloading and processing weights took 0.85 seconds
+{"step": 19, "reward": 0.7578, "solved_any": 0.875, "zero_var": 0.6875, "loss": -0.02173, "grad_norm": 0.4358, "mean_len": 762.7, "truncated": 0.1758, "trained_seqs": 80, "changed": 0.0002819443729665408, "update_rms": 6.718658944745717e-07, "gen_s": 32.88, "train_s": 30.04, "opt_sync_s": 10.37, "refresh_s": 0.857, "train_tokens": 87724, "profiled": null, "micro_batches": 14, "pad_tokens": 18772, "step_s": 73.4, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00031, "prob_gap_mean": 0.0018, "logp_gap_max": 4.2246}
+(MainProcess pid=1073) WARNING 12-09 18:02:39 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:02:39 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:02:39 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 20, "reward": 0.7031, "solved_any": 0.8438, "zero_var": 0.625, "loss": -0.025425, "grad_norm": 0.4829, "mean_len": 863.0, "truncated": 0.2461, "trained_seqs": 96, "changed": 0.0002806314334596206, "update_rms": 6.715566501526286e-07, "gen_s": 36.96, "train_s": 39.32, "opt_sync_s": 10.3, "refresh_s": 0.689, "train_tokens": 117823, "profiled": null, "micro_batches": 18, "pad_tokens": 18369, "step_s": 86.71, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00029, "prob_gap_mean": 0.00217, "logp_gap_max": 5.5209}
+(MainProcess pid=1073) WARNING 12-09 18:04:18 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:04:18 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:04:18 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 21, "reward": 0.6094, "solved_any": 0.7812, "zero_var": 0.5312, "loss": -0.024228, "grad_norm": 0.4453, "mean_len": 908.9, "truncated": 0.2812, "trained_seqs": 120, "changed": 0.0002798107762219404, "update_rms": 6.721595491145796e-07, "gen_s": 39.74, "train_s": 49.04, "opt_sync_s": 10.39, "refresh_s": 0.685, "train_tokens": 140560, "profiled": null, "micro_batches": 22, "pad_tokens": 27376, "step_s": 99.32, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00017, "prob_gap_mean": 0.00194, "logp_gap_max": 5.7336}
+(MainProcess pid=1073) WARNING 12-09 18:05:26 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:05:26 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:05:26 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 22, "reward": 0.7109, "solved_any": 0.8125, "zero_var": 0.7188, "loss": -0.013574, "grad_norm": 0.4715, "mean_len": 667.1, "truncated": 0.1367, "trained_seqs": 72, "changed": 0.0002787211429008963, "update_rms": 6.717985363539393e-07, "gen_s": 30.38, "train_s": 26.75, "opt_sync_s": 10.44, "refresh_s": 0.681, "train_tokens": 76555, "profiled": null, "micro_batches": 12, "pad_tokens": 14581, "step_s": 67.68, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00023, "prob_gap_mean": 0.00207, "logp_gap_max": 3.2416}
+(MainProcess pid=1073) WARNING 12-09 18:06:53 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:06:53 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:06:53 [inplace.py:113] Reloading and processing weights took 0.69 seconds
+{"step": 23, "reward": 0.7969, "solved_any": 0.9688, "zero_var": 0.5312, "loss": -0.018335, "grad_norm": 0.5952, "mean_len": 695.3, "truncated": 0.1055, "trained_seqs": 120, "changed": 0.0002786875208904758, "update_rms": 6.719223529335501e-07, "gen_s": 31.32, "train_s": 44.91, "opt_sync_s": 10.49, "refresh_s": 0.689, "train_tokens": 126471, "profiled": null, "micro_batches": 20, "pad_tokens": 25849, "step_s": 86.83, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00022, "prob_gap_mean": 0.0022, "logp_gap_max": 5.8025}
+(MainProcess pid=1073) WARNING 12-09 18:08:20 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:08:20 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:08:20 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 24, "reward": 0.6758, "solved_any": 0.8125, "zero_var": 0.5938, "loss": -0.017801, "grad_norm": 0.4899, "mean_len": 845.3, "truncated": 0.2461, "trained_seqs": 104, "changed": 0.0002778452895294425, "update_rms": 6.722584715257297e-07, "gen_s": 38.2, "train_s": 38.48, "opt_sync_s": 10.49, "refresh_s": 0.685, "train_tokens": 111903, "profiled": null, "micro_batches": 17, "pad_tokens": 18145, "step_s": 87.3, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00021, "prob_gap_mean": 0.00238, "logp_gap_max": 4.8049}
+(MainProcess pid=1073) WARNING 12-09 18:09:32 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:09:32 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:09:32 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 25, "reward": 0.6992, "solved_any": 0.7812, "zero_var": 0.8125, "loss": -0.006955, "grad_norm": 0.3421, "mean_len": 874.6, "truncated": 0.2578, "trained_seqs": 48, "changed": 0.00027613392919903946, "update_rms": 6.728483090665203e-07, "gen_s": 39.16, "train_s": 22.37, "opt_sync_s": 10.5, "refresh_s": 0.682, "train_tokens": 61717, "profiled": null, "micro_batches": 10, "pad_tokens": 13035, "step_s": 72.15, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 6e-05, "prob_gap_mean": 0.00205, "logp_gap_max": 3.0111}
+{"kind": "state_saved", "step": 25, "save_s": 30.7}
+(MainProcess pid=1073) WARNING 12-09 18:11:06 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:11:06 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:11:06 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 26, "reward": 0.7617, "solved_any": 0.8125, "zero_var": 0.8438, "loss": -0.001149, "grad_norm": 0.2853, "mean_len": 799.5, "truncated": 0.168, "trained_seqs": 40, "changed": 0.000274326746138938, "update_rms": 6.727194597819989e-07, "gen_s": 35.07, "train_s": 17.65, "opt_sync_s": 10.48, "refresh_s": 0.682, "train_tokens": 46631, "profiled": null, "micro_batches": 8, "pad_tokens": 13785, "step_s": 63.31, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00019, "prob_gap_mean": 0.00209, "logp_gap_max": 2.0698}
+(MainProcess pid=1073) WARNING 12-09 18:12:27 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:12:27 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:12:27 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 27, "reward": 0.6094, "solved_any": 0.7188, "zero_var": 0.7188, "loss": -0.01289, "grad_norm": 0.3987, "mean_len": 893.8, "truncated": 0.293, "trained_seqs": 72, "changed": 0.0002744099606147287, "update_rms": 6.729416698612571e-07, "gen_s": 40.34, "train_s": 29.42, "opt_sync_s": 10.5, "refresh_s": 0.683, "train_tokens": 85231, "profiled": null, "micro_batches": 13, "pad_tokens": 12561, "step_s": 80.39, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00018, "prob_gap_mean": 0.00238, "logp_gap_max": 4.0248}
+(MainProcess pid=1073) WARNING 12-09 18:13:46 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:13:47 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:13:47 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 28, "reward": 0.7109, "solved_any": 0.7812, "zero_var": 0.7188, "loss": -0.014107, "grad_norm": 0.4629, "mean_len": 868.1, "truncated": 0.2695, "trained_seqs": 72, "changed": 0.0002737795479193445, "update_rms": 6.723224815608136e-07, "gen_s": 38.86, "train_s": 30.16, "opt_sync_s": 10.59, "refresh_s": 0.686, "train_tokens": 87506, "profiled": null, "micro_batches": 13, "pad_tokens": 12334, "step_s": 79.73, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00021, "prob_gap_mean": 0.00224, "logp_gap_max": 3.8916}
+(MainProcess pid=1073) WARNING 12-09 18:15:02 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:15:02 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:15:02 [inplace.py:113] Reloading and processing weights took 0.73 seconds
+{"step": 29, "reward": 0.7383, "solved_any": 0.875, "zero_var": 0.6562, "loss": -0.015313, "grad_norm": 0.4391, "mean_len": 735.3, "truncated": 0.1484, "trained_seqs": 88, "changed": 0.0002737010965616967, "update_rms": 6.731999876537831e-07, "gen_s": 33.42, "train_s": 31.52, "opt_sync_s": 10.56, "refresh_s": 0.734, "train_tokens": 88544, "profiled": null, "micro_batches": 14, "pad_tokens": 17952, "step_s": 75.61, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00021, "prob_gap_mean": 0.0019, "logp_gap_max": 4.4935}
+(MainProcess pid=1073) WARNING 12-09 18:16:26 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:16:27 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:16:27 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 30, "reward": 0.6836, "solved_any": 0.875, "zero_var": 0.6875, "loss": -0.016481, "grad_norm": 0.4821, "mean_len": 782.3, "truncated": 0.2461, "trained_seqs": 80, "changed": 0.00027340970580471904, "update_rms": 6.725964863501333e-07, "gen_s": 35.99, "train_s": 37.9, "opt_sync_s": 10.5, "refresh_s": 0.683, "train_tokens": 109976, "profiled": null, "micro_batches": 17, "pad_tokens": 15976, "step_s": 84.51, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00024, "prob_gap_mean": 0.00229, "logp_gap_max": 5.4419}
+(MainProcess pid=1073) WARNING 12-09 18:18:14 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:18:14 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:18:14 [inplace.py:113] Reloading and processing weights took 0.69 seconds
+{"step": 31, "reward": 0.5352, "solved_any": 0.7188, "zero_var": 0.5625, "loss": -0.015734, "grad_norm": 0.4689, "mean_len": 1023.8, "truncated": 0.3164, "trained_seqs": 112, "changed": 0.00027324972107180154, "update_rms": 6.725972077005021e-07, "gen_s": 45.18, "train_s": 51.67, "opt_sync_s": 10.52, "refresh_s": 0.689, "train_tokens": 151453, "profiled": null, "micro_batches": 23, "pad_tokens": 20579, "step_s": 107.52, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00031, "prob_gap_mean": 0.00229, "logp_gap_max": 6.8262}
+(MainProcess pid=1073) WARNING 12-09 18:19:33 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:19:33 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:19:33 [inplace.py:113] Reloading and processing weights took 0.70 seconds
+{"step": 32, "reward": 0.7305, "solved_any": 0.8438, "zero_var": 0.7188, "loss": -0.012309, "grad_norm": 0.4558, "mean_len": 811.7, "truncated": 0.2148, "trained_seqs": 72, "changed": 0.0002728224413560411, "update_rms": 6.722000559862895e-07, "gen_s": 36.29, "train_s": 31.85, "opt_sync_s": 10.66, "refresh_s": 0.708, "train_tokens": 85692, "profiled": null, "micro_batches": 14, "pad_tokens": 21828, "step_s": 78.92, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.0002, "prob_gap_mean": 0.00226, "logp_gap_max": 4.1512}
+(MainProcess pid=1073) WARNING 12-09 18:20:40 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:20:40 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:20:40 [inplace.py:113] Reloading and processing weights took 0.72 seconds
+{"step": 33, "reward": 0.8789, "solved_any": 0.9688, "zero_var": 0.6562, "loss": -0.010175, "grad_norm": 0.6258, "mean_len": 591.7, "truncated": 0.0586, "trained_seqs": 88, "changed": 0.0002723175508328934, "update_rms": 6.716985611257136e-07, "gen_s": 26.6, "train_s": 29.76, "opt_sync_s": 10.54, "refresh_s": 0.722, "train_tokens": 82488, "profiled": null, "micro_batches": 13, "pad_tokens": 17864, "step_s": 67.01, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00026, "prob_gap_mean": 0.00254, "logp_gap_max": 4.1893}
+(MainProcess pid=1073) WARNING 12-09 18:21:51 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:21:51 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:21:51 [inplace.py:113] Reloading and processing weights took 0.75 seconds
+{"step": 34, "reward": 0.6875, "solved_any": 0.75, "zero_var": 0.75, "loss": -0.007545, "grad_norm": 0.3611, "mean_len": 814.7, "truncated": 0.2109, "trained_seqs": 64, "changed": 0.00027276752540568764, "update_rms": 6.728104255571006e-07, "gen_s": 36.04, "train_s": 24.4, "opt_sync_s": 10.59, "refresh_s": 0.755, "train_tokens": 62863, "profiled": null, "micro_batches": 11, "pad_tokens": 21105, "step_s": 71.15, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.0003, "prob_gap_mean": 0.00192, "logp_gap_max": 2.9036}
+(MainProcess pid=1073) WARNING 12-09 18:23:07 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:23:07 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:23:07 [inplace.py:113] Reloading and processing weights took 0.71 seconds
+{"step": 35, "reward": 0.7109, "solved_any": 0.8125, "zero_var": 0.6875, "loss": -0.011525, "grad_norm": 0.468, "mean_len": 735.6, "truncated": 0.1367, "trained_seqs": 80, "changed": 0.0002718286307646954, "update_rms": 6.730524685975317e-07, "gen_s": 33.35, "train_s": 31.64, "opt_sync_s": 10.55, "refresh_s": 0.719, "train_tokens": 88570, "profiled": null, "micro_batches": 14, "pad_tokens": 17414, "step_s": 75.65, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00013, "prob_gap_mean": 0.00184, "logp_gap_max": 6.1055}
+(MainProcess pid=1073) WARNING 12-09 18:24:45 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:24:45 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:24:45 [inplace.py:113] Reloading and processing weights took 0.70 seconds
+{"step": 36, "reward": 0.7031, "solved_any": 0.875, "zero_var": 0.5, "loss": -0.013633, "grad_norm": 0.522, "mean_len": 904.7, "truncated": 0.2227, "trained_seqs": 128, "changed": 0.000272243022043128, "update_rms": 6.729277958188683e-07, "gen_s": 39.96, "train_s": 47.62, "opt_sync_s": 10.54, "refresh_s": 0.703, "train_tokens": 136383, "profiled": null, "micro_batches": 21, "pad_tokens": 21825, "step_s": 98.27, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00019, "prob_gap_mean": 0.00221, "logp_gap_max": 6.5901}
+(MainProcess pid=1073) WARNING 12-09 18:25:52 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:25:52 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:25:52 [inplace.py:113] Reloading and processing weights took 0.70 seconds
+{"step": 37, "reward": 0.8047, "solved_any": 0.9062, "zero_var": 0.7812, "loss": -0.008631, "grad_norm": 0.4642, "mean_len": 689.1, "truncated": 0.1133, "trained_seqs": 56, "changed": 0.00027142096388834693, "update_rms": 6.727728374869735e-07, "gen_s": 31.51, "train_s": 24.52, "opt_sync_s": 10.55, "refresh_s": 0.703, "train_tokens": 66317, "profiled": null, "micro_batches": 11, "pad_tokens": 15603, "step_s": 66.7, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00021, "prob_gap_mean": 0.00236, "logp_gap_max": 3.2893}
+(MainProcess pid=1073) WARNING 12-09 18:27:26 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:27:27 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:27:27 [inplace.py:113] Reloading and processing weights took 0.72 seconds
+{"step": 38, "reward": 0.7617, "solved_any": 0.9688, "zero_var": 0.5625, "loss": -0.022124, "grad_norm": 0.6207, "mean_len": 758.7, "truncated": 0.1719, "trained_seqs": 112, "changed": 0.00027223994002550613, "update_rms": 6.72737157209029e-07, "gen_s": 34.4, "train_s": 49.82, "opt_sync_s": 10.57, "refresh_s": 0.726, "train_tokens": 143041, "profiled": null, "micro_batches": 22, "pad_tokens": 24127, "step_s": 94.91, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00029, "prob_gap_mean": 0.00238, "logp_gap_max": 7.4629}
+(MainProcess pid=1073) WARNING 12-09 18:28:54 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:28:55 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:28:55 [inplace.py:113] Reloading and processing weights took 0.70 seconds
+{"step": 39, "reward": 0.5273, "solved_any": 0.6875, "zero_var": 0.6562, "loss": -0.011208, "grad_norm": 0.5006, "mean_len": 976.9, "truncated": 0.4102, "trained_seqs": 88, "changed": 0.00027088413245529976, "update_rms": 6.725592798700195e-07, "gen_s": 43.5, "train_s": 33.64, "opt_sync_s": 10.55, "refresh_s": 0.703, "train_tokens": 96323, "profiled": null, "micro_batches": 15, "pad_tokens": 15805, "step_s": 87.83, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00025, "prob_gap_mean": 0.00278, "logp_gap_max": 5.3675}
+(MainProcess pid=1073) WARNING 12-09 18:29:50 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:29:50 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:29:50 [inplace.py:113] Reloading and processing weights took 0.72 seconds
+{"step": 40, "reward": 0.9336, "solved_any": 0.9688, "zero_var": 0.8125, "loss": -0.013134, "grad_norm": 0.5558, "mean_len": 560.4, "truncated": 0.0469, "trained_seqs": 48, "changed": 0.0002707678563359289, "update_rms": 6.717860064034648e-07, "gen_s": 26.1, "train_s": 18.51, "opt_sync_s": 10.58, "refresh_s": 0.729, "train_tokens": 50995, "profiled": null, "micro_batches": 8, "pad_tokens": 11469, "step_s": 55.29, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00015, "prob_gap_mean": 0.00177, "logp_gap_max": 2.4885}
+(MainProcess pid=1073) WARNING 12-09 18:31:00 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:31:01 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:31:01 [inplace.py:113] Reloading and processing weights took 0.83 seconds
+{"step": 41, "reward": 0.7656, "solved_any": 0.8438, "zero_var": 0.75, "loss": -0.018927, "grad_norm": 0.5249, "mean_len": 698.0, "truncated": 0.1445, "trained_seqs": 64, "changed": 0.000271506419831499, "update_rms": 6.724866273480346e-07, "gen_s": 32.68, "train_s": 27.42, "opt_sync_s": 10.69, "refresh_s": 0.83, "train_tokens": 74389, "profiled": null, "micro_batches": 12, "pad_tokens": 18283, "step_s": 70.9, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00027, "prob_gap_mean": 0.00224, "logp_gap_max": 4.2331}
+(MainProcess pid=1073) WARNING 12-09 18:32:32 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:32:32 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:32:32 [inplace.py:113] Reloading and processing weights took 0.72 seconds
+{"step": 42, "reward": 0.6914, "solved_any": 0.8438, "zero_var": 0.5938, "loss": -0.012577, "grad_norm": 0.4977, "mean_len": 886.2, "truncated": 0.2109, "trained_seqs": 104, "changed": 0.00027031900249681535, "update_rms": 6.731093913281454e-07, "gen_s": 39.21, "train_s": 41.16, "opt_sync_s": 10.57, "refresh_s": 0.724, "train_tokens": 113330, "profiled": null, "micro_batches": 18, "pad_tokens": 24910, "step_s": 91.08, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00028, "prob_gap_mean": 0.00229, "logp_gap_max": 5.8265}
+(MainProcess pid=1073) WARNING 12-09 18:33:53 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:33:53 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:33:53 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 43, "reward": 0.6641, "solved_any": 0.7812, "zero_var": 0.6875, "loss": -0.007242, "grad_norm": 0.4588, "mean_len": 802.4, "truncated": 0.1953, "trained_seqs": 80, "changed": 0.00027046665915924533, "update_rms": 6.733074524798802e-07, "gen_s": 36.64, "train_s": 33.9, "opt_sync_s": 10.52, "refresh_s": 0.687, "train_tokens": 93842, "profiled": null, "micro_batches": 15, "pad_tokens": 20334, "step_s": 81.18, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00035, "prob_gap_mean": 0.00219, "logp_gap_max": 4.8462}
+(MainProcess pid=1073) WARNING 12-09 18:35:15 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:35:15 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:35:15 [inplace.py:113] Reloading and processing weights took 0.69 seconds
+{"step": 44, "reward": 0.7344, "solved_any": 0.8438, "zero_var": 0.6875, "loss": -0.01164, "grad_norm": 0.5107, "mean_len": 785.1, "truncated": 0.1875, "trained_seqs": 80, "changed": 0.0002703220845144372, "update_rms": 6.730870166827257e-07, "gen_s": 36.25, "train_s": 35.5, "opt_sync_s": 10.54, "refresh_s": 0.696, "train_tokens": 97860, "profiled": null, "micro_batches": 16, "pad_tokens": 23484, "step_s": 82.4, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.0003, "prob_gap_mean": 0.00217, "logp_gap_max": 5.3737}
+(MainProcess pid=1073) WARNING 12-09 18:36:20 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:36:21 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:36:21 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 45, "reward": 0.8242, "solved_any": 0.9062, "zero_var": 0.6875, "loss": -0.00663, "grad_norm": 0.6532, "mean_len": 577.1, "truncated": 0.0586, "trained_seqs": 80, "changed": 0.00027055547730343946, "update_rms": 6.724600453620384e-07, "gen_s": 27.07, "train_s": 27.38, "opt_sync_s": 10.52, "refresh_s": 0.682, "train_tokens": 75042, "profiled": null, "micro_batches": 12, "pad_tokens": 18142, "step_s": 65.07, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00015, "prob_gap_mean": 0.00214, "logp_gap_max": 5.2453}
+(MainProcess pid=1073) WARNING 12-09 18:37:20 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:37:20 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:37:20 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 46, "reward": 0.7461, "solved_any": 0.8125, "zero_var": 0.8125, "loss": -0.001283, "grad_norm": 0.4192, "mean_len": 679.9, "truncated": 0.1289, "trained_seqs": 48, "changed": 0.00027036299129378215, "update_rms": 6.731897576196724e-07, "gen_s": 30.69, "train_s": 18.17, "opt_sync_s": 10.53, "refresh_s": 0.686, "train_tokens": 48508, "profiled": null, "micro_batches": 8, "pad_tokens": 12932, "step_s": 59.49, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00028, "prob_gap_mean": 0.00209, "logp_gap_max": 2.6288}
+(MainProcess pid=1073) WARNING 12-09 18:38:28 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:38:28 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:38:28 [inplace.py:113] Reloading and processing weights took 0.70 seconds
+{"step": 47, "reward": 0.8438, "solved_any": 0.9375, "zero_var": 0.75, "loss": -0.008489, "grad_norm": 0.5223, "mean_len": 693.7, "truncated": 0.0938, "trained_seqs": 64, "changed": 0.00026980206408660026, "update_rms": 6.731602468285353e-07, "gen_s": 30.94, "train_s": 26.82, "opt_sync_s": 10.6, "refresh_s": 0.703, "train_tokens": 71355, "profiled": null, "micro_batches": 12, "pad_tokens": 18757, "step_s": 68.46, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00015, "prob_gap_mean": 0.00212, "logp_gap_max": 4.5496}
+(MainProcess pid=1073) WARNING 12-09 18:39:37 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:39:37 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:39:37 [inplace.py:113] Reloading and processing weights took 0.75 seconds
+{"step": 48, "reward": 0.8555, "solved_any": 0.9688, "zero_var": 0.7188, "loss": -0.004599, "grad_norm": 0.6071, "mean_len": 628.9, "truncated": 0.0859, "trained_seqs": 72, "changed": 0.0002692680344877548, "update_rms": 6.726891757935781e-07, "gen_s": 28.73, "train_s": 29.45, "opt_sync_s": 10.62, "refresh_s": 0.758, "train_tokens": 83160, "profiled": null, "micro_batches": 13, "pad_tokens": 15144, "step_s": 68.91, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00035, "prob_gap_mean": 0.00232, "logp_gap_max": 4.8726}
+(MainProcess pid=1073) WARNING 12-09 18:40:38 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:40:38 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:40:38 [inplace.py:113] Reloading and processing weights took 0.71 seconds
+{"step": 49, "reward": 0.8242, "solved_any": 0.9062, "zero_var": 0.7812, "loss": -0.010692, "grad_norm": 0.616, "mean_len": 594.0, "truncated": 0.0703, "trained_seqs": 56, "changed": 0.0002695936076219932, "update_rms": 6.719342357690526e-07, "gen_s": 27.39, "train_s": 22.85, "opt_sync_s": 10.53, "refresh_s": 0.711, "train_tokens": 64682, "profiled": null, "micro_batches": 10, "pad_tokens": 11606, "step_s": 60.86, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00035, "prob_gap_mean": 0.00209, "logp_gap_max": 3.3084}
+(MainProcess pid=1073) WARNING 12-09 18:41:44 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:41:44 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:41:44 [inplace.py:113] Reloading and processing weights took 0.70 seconds
+{"step": 50, "reward": 0.7617, "solved_any": 0.875, "zero_var": 0.8125, "loss": -0.015313, "grad_norm": 0.6138, "mean_len": 650.8, "truncated": 0.1328, "trained_seqs": 48, "changed": 0.00026927307778931784, "update_rms": 6.722973424875764e-07, "gen_s": 30.45, "train_s": 24.74, "opt_sync_s": 10.54, "refresh_s": 0.706, "train_tokens": 66737, "profiled": null, "micro_batches": 11, "pad_tokens": 17231, "step_s": 65.85, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00025, "prob_gap_mean": 0.00312, "logp_gap_max": 3.6024}
+{"step": 50, "acc": 0.814, "se": 0.0174, "n": 500, "mean_len": 619.4, "truncated": 0.09, "eval_s": 52.4, "kind": "eval"}
+{"kind": "state_saved", "step": 50, "save_s": 30.3}
+(MainProcess pid=1073) WARNING 12-09 18:44:37 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:44:37 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:44:37 [inplace.py:113] Reloading and processing weights took 0.67 seconds
+{"step": 51, "reward": 0.7266, "solved_any": 0.9062, "zero_var": 0.625, "loss": -0.013185, "grad_norm": 0.5842, "mean_len": 823.2, "truncated": 0.2109, "trained_seqs": 96, "changed": 0.0002697289362139357, "update_rms": 6.726938928973296e-07, "gen_s": 36.53, "train_s": 43.0, "opt_sync_s": 10.48, "refresh_s": 0.673, "train_tokens": 119685, "profiled": null, "micro_batches": 19, "pad_tokens": 25723, "step_s": 90.13, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00027, "prob_gap_mean": 0.00226, "logp_gap_max": 7.221}
+(MainProcess pid=1073) WARNING 12-09 18:45:48 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:45:48 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:45:48 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 52, "reward": 0.6758, "solved_any": 0.8125, "zero_var": 0.75, "loss": -0.017602, "grad_norm": 0.5133, "mean_len": 733.1, "truncated": 0.1914, "trained_seqs": 64, "changed": 0.000269443989675622, "update_rms": 6.727115146163144e-07, "gen_s": 33.56, "train_s": 27.19, "opt_sync_s": 10.51, "refresh_s": 0.68, "train_tokens": 79532, "profiled": null, "micro_batches": 12, "pad_tokens": 11092, "step_s": 71.37, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00025, "prob_gap_mean": 0.00258, "logp_gap_max": 4.0414}
+(MainProcess pid=1073) WARNING 12-09 18:46:58 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:46:58 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:46:58 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 53, "reward": 0.7305, "solved_any": 0.875, "zero_var": 0.7188, "loss": -0.013813, "grad_norm": 0.5302, "mean_len": 664.0, "truncated": 0.1992, "trained_seqs": 72, "changed": 0.0002692285286255107, "update_rms": 6.728656902811619e-07, "gen_s": 30.77, "train_s": 28.75, "opt_sync_s": 10.52, "refresh_s": 0.68, "train_tokens": 77349, "profiled": null, "micro_batches": 13, "pad_tokens": 19931, "step_s": 70.14, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00023, "prob_gap_mean": 0.00235, "logp_gap_max": 4.7944}
+(MainProcess pid=1073) WARNING 12-09 18:48:13 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:48:13 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:48:13 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 54, "reward": 0.7344, "solved_any": 0.875, "zero_var": 0.6875, "loss": -0.014671, "grad_norm": 0.5859, "mean_len": 712.4, "truncated": 0.1055, "trained_seqs": 80, "changed": 0.00026960285367485886, "update_rms": 6.727546578298546e-07, "gen_s": 32.46, "train_s": 31.67, "opt_sync_s": 10.52, "refresh_s": 0.68, "train_tokens": 90330, "profiled": null, "micro_batches": 14, "pad_tokens": 15142, "step_s": 74.76, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00027, "prob_gap_mean": 0.00255, "logp_gap_max": 5.8601}
+(MainProcess pid=1073) WARNING 12-09 18:49:23 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:49:23 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:49:23 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 55, "reward": 0.8398, "solved_any": 0.9688, "zero_var": 0.6562, "loss": -0.003402, "grad_norm": 3.07, "mean_len": 590.0, "truncated": 0.0859, "trained_seqs": 88, "changed": 0.00026479882875261087, "update_rms": 6.651954583966671e-07, "gen_s": 27.46, "train_s": 31.55, "opt_sync_s": 10.52, "refresh_s": 0.679, "train_tokens": 88674, "profiled": null, "micro_batches": 14, "pad_tokens": 17310, "step_s": 69.62, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00013, "prob_gap_mean": 0.00233, "logp_gap_max": 6.5703}
+(MainProcess pid=1073) WARNING 12-09 18:50:24 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:50:24 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:50:24 [inplace.py:113] Reloading and processing weights took 0.69 seconds
+{"step": 56, "reward": 0.8242, "solved_any": 0.9375, "zero_var": 0.6875, "loss": -0.016129, "grad_norm": 0.647, "mean_len": 554.3, "truncated": 0.0781, "trained_seqs": 80, "changed": 0.0002678444225298671, "update_rms": 6.700431509196837e-07, "gen_s": 25.81, "train_s": 24.64, "opt_sync_s": 10.54, "refresh_s": 0.689, "train_tokens": 67020, "profiled": null, "micro_batches": 11, "pad_tokens": 17460, "step_s": 61.07, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.0001, "prob_gap_mean": 0.00268, "logp_gap_max": 3.7505}
+(MainProcess pid=1073) WARNING 12-09 18:51:43 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:51:43 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:51:43 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 57, "reward": 0.7656, "solved_any": 0.9688, "zero_var": 0.4688, "loss": -0.01611, "grad_norm": 0.8743, "mean_len": 557.4, "truncated": 0.0781, "trained_seqs": 136, "changed": 0.00026898336813286125, "update_rms": 6.709421695504882e-07, "gen_s": 25.57, "train_s": 43.07, "opt_sync_s": 10.52, "refresh_s": 0.682, "train_tokens": 115127, "profiled": null, "micro_batches": 19, "pad_tokens": 30793, "step_s": 79.24, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00033, "prob_gap_mean": 0.00232, "logp_gap_max": 7.0547}
+(MainProcess pid=1073) WARNING 12-09 18:52:57 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:52:58 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:52:58 [inplace.py:113] Reloading and processing weights took 0.67 seconds
+{"step": 58, "reward": 0.7578, "solved_any": 0.9062, "zero_var": 0.6875, "loss": -0.014638, "grad_norm": 0.5364, "mean_len": 679.3, "truncated": 0.1367, "trained_seqs": 80, "changed": 0.0002688508413751205, "update_rms": 6.714601658327483e-07, "gen_s": 31.63, "train_s": 32.31, "opt_sync_s": 10.51, "refresh_s": 0.672, "train_tokens": 90027, "profiled": null, "micro_batches": 14, "pad_tokens": 20053, "step_s": 74.55, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00041, "prob_gap_mean": 0.00227, "logp_gap_max": 5.0585}
+(MainProcess pid=1073) WARNING 12-09 18:54:15 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:54:15 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:54:15 [inplace.py:113] Reloading and processing weights took 0.68 seconds
+{"step": 59, "reward": 0.7852, "solved_any": 0.9375, "zero_var": 0.625, "loss": -0.018179, "grad_norm": 0.6782, "mean_len": 661.4, "truncated": 0.1211, "trained_seqs": 96, "changed": 0.0002688222626662631, "update_rms": 6.710431115310938e-07, "gen_s": 30.49, "train_s": 36.52, "opt_sync_s": 10.53, "refresh_s": 0.685, "train_tokens": 102266, "profiled": null, "micro_batches": 16, "pad_tokens": 19590, "step_s": 77.64, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00027, "prob_gap_mean": 0.00247, "logp_gap_max": 5.4483}
+(MainProcess pid=1073) WARNING 12-09 18:55:37 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:55:37 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:55:37 [inplace.py:113] Reloading and processing weights took 0.78 seconds
+{"step": 60, "reward": 0.6875, "solved_any": 0.8438, "zero_var": 0.625, "loss": -0.021972, "grad_norm": 0.7007, "mean_len": 702.3, "truncated": 0.1602, "trained_seqs": 96, "changed": 0.0002690214730780045, "update_rms": 6.717341790327838e-07, "gen_s": 32.48, "train_s": 38.47, "opt_sync_s": 10.64, "refresh_s": 0.786, "train_tokens": 105637, "profiled": null, "micro_batches": 17, "pad_tokens": 24411, "step_s": 81.69, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00028, "prob_gap_mean": 0.00266, "logp_gap_max": 7.4412}
+(MainProcess pid=1073) WARNING 12-09 18:56:46 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=1073) WARNING 12-09 18:56:46 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=1073) INFO 12-09 18:56:46 [inplace.py:113] Reloading and processing weights took 0.72 seconds
+{"step": 61, "reward": 0.6953, "solved_any": 0.8125, "zero_var": 0.6875, "loss": -0.009376, "grad_norm": 0.6559, "mean_len": 681.4, "truncated": 0.1758, "trained_seqs": 80, "changed": 0.0002685748607062523, "update_rms": 6.717589831072713e-07, "gen_s": 31.31, "train_s": 27.39, "opt_sync_s": 10.59, "refresh_s": 0.728, "train_tokens": 73555, "profiled": null, "micro_batches": 12, "pad_tokens": 18605, "step_s": 69.4, "mem_gb": 72.56, "carry_violations": null, "fp8_floored": 0, "gen_minus_train_logp": 0.00039, "prob_gap_mean": 0.00271, "logp_gap_max": 4.7394}

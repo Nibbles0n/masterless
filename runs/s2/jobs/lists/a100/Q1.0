@@ -1,0 +1,7 @@
+W1b/tune_a100 eco_adamw_q4_rtn_0.0003 s2_gpt2.py --arm eco_adamw_q4_rtn --adamw-lr 0.0003 --steps 305
+W1b/tune_a100 eco_adamw_q4_rtn_0.001 s2_gpt2.py --arm eco_adamw_q4_rtn --adamw-lr 0.001 --steps 305
+PICK
+W1b eco_adamw_q4_rtn_s1 s2_gpt2.py --arm eco_adamw_q4_rtn --adamw-lr @RTN_LR@ --seed 1 --steps 3050
+W1b eco_adamw_q4_rtn_s2 s2_gpt2.py --arm eco_adamw_q4_rtn --adamw-lr @RTN_LR@ --seed 2 --steps 3050
+W1b eco_adamw_q4_rtn_s3 s2_gpt2.py --arm eco_adamw_q4_rtn --adamw-lr @RTN_LR@ --seed 3 --steps 3050
+base p1_q4_t8_m8_s1 p1_paper_gpt2.py --arm q4_t8_m8 --muon-lr 0.001 --seed 1 --steps 3050

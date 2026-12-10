@@ -1,0 +1,38 @@
+{
+ "study": "W3",
+ "script": "s3_gptq_math.py",
+ "weights": "logs/w3cpu/gptq/tiny_float.pt",
+ "weights_loaded": 55,
+ "model": "logs/w3cpu/tiny",
+ "format": "E2M1, FP8 E4M3 block scales per 16, fp32 g per matrix, one g per fused group",
+ "calib": 4,
+ "calib_seed": 1234,
+ "calib_source": "MATH train problem + reference solution, chat format",
+ "damp": 0.01,
+ "blocksize": 128,
+ "decoder_matrices": 31,
+ "fused_groups": 11,
+ "gpu": null,
+ "eval_n": 500,
+ "eval_max_new_tokens": 1536,
+ "exam": "vLLM W4A16 NVFP4 (VLLM4Gen), greedy, MATH-500",
+ "rtn_f8_check": {
+  "one_g_per_group": true,
+  "modelopt_readback_max_err": 0.0
+ },
+ "calib_tokens": 506,
+ "gptq_s": 1.8,
+ "gptq_info": {
+  "values": 707584,
+  "moved_by_projection": 0,
+  "scales_clamped": 11,
+  "matrices": 31,
+  "rel_change_mean": 0.12729053295427753,
+  "share_moved_by_projection": 0.0
+ },
+ "gptq_f8_check": {
+  "one_g_per_group": true,
+  "modelopt_readback_max_err": 0.0
+ },
+ "wall_s": 42.1
+}

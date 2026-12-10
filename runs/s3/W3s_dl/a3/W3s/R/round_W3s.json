@@ -1,0 +1,79 @@
+{
+ "study": "W3",
+ "script": "s3_gptq_math.py",
+ "weights": "/content/ml/runs/s3/W3s/F_r2/s3d_float_muon_vllm_math_s1_w3s.pt",
+ "weights_loaded": 426,
+ "model": "Qwen/Qwen3.5-4B",
+ "format": "E2M1, FP8 E4M3 block scales per 16, fp32 g per matrix, one g per fused group",
+ "calib": 128,
+ "calib_seed": 1234,
+ "calib_source": "MATH train problem + reference solution, chat format",
+ "damp": 0.01,
+ "blocksize": 128,
+ "decoder_matrices": 248,
+ "fused_groups": 88,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+ "eval_n": 40,
+ "eval_max_new_tokens": 1536,
+ "exam": "vLLM W4A16 NVFP4 (VLLM4Gen), greedy, MATH-500",
+ "nvfp4_write_s": 8.9,
+ "nvfp4_matrices": 248,
+ "nvfp4_groups_shared": 88,
+ "nvfp4_readback_max_err": 0.0,
+ "vllm_load_s": 106.3,
+ "kernel": {
+  "spec": "QuantSpec",
+  "ctx": "CkptCtx",
+  "fmt": "_DropInputScale",
+  "wkey": "KNvfp4Static",
+  "akey": "NoneType",
+  "out_dtype": "dtype",
+  "input_dtype": "dtype",
+  "marlin_input_dtype": "NoneType",
+  "kernel": "MarlinNvFp4LinearKernel"
+ },
+ "vllm_weight_gb": 3.281,
+ "rtn_f8_check": {
+  "one_g_per_group": true,
+  "modelopt_readback_max_err": 0.0
+ },
+ "rtn_f8": {
+  "acc": 0.775,
+  "se": 0.06603,
+  "n": 40,
+  "mean_len": 863.7,
+  "truncated": 0.15,
+  "eval_s": 10.0,
+  "correct": "1111111110001111110011011010101111111111",
+  "refresh_s": 0.55
+ },
+ "calib_tokens": 44698,
+ "gptq_s": 436.8,
+ "gptq_info": {
+  "values": 3569090560,
+  "moved_by_projection": 1288115555,
+  "scales_clamped": 70,
+  "matrices": 248,
+  "rel_change_mean": 0.12348908285099652,
+  "share_moved_by_projection": 0.36090862177506644
+ },
+ "gptq_f8_check": {
+  "one_g_per_group": true,
+  "modelopt_readback_max_err": 0.0
+ },
+ "gptq_f8": {
+  "acc": 0.825,
+  "se": 0.06008,
+  "n": 40,
+  "mean_len": 831.5,
+  "truncated": 0.125,
+  "eval_s": 10.0,
+  "correct": "1111111110101111100110111011101111111111",
+  "refresh_s": 0.52
+ },
+ "gptq_minus_rtn_f8": {
+  "mean": 0.05,
+  "se": 0.0615
+ },
+ "wall_s": 599.4
+}

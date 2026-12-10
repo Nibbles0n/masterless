@@ -1,0 +1,45 @@
+{
+ "study": "W3g",
+ "script": "s3f_gptq_start.py",
+ "weights": null,
+ "weights_loaded": 0,
+ "model": "logs/w3cpu/tiny",
+ "format": "E2M1, FP8 E4M3 block scales per 16, fp32 g per matrix, one g per fused group",
+ "calib": 4,
+ "calib_seed": 1234,
+ "calib_source": "MATH train problem + reference solution, chat format",
+ "damp": 0.01,
+ "blocksize": 128,
+ "decoder_matrices": 31,
+ "fused_groups": 11,
+ "gpu": null,
+ "eval_n": 500,
+ "eval_max_new_tokens": 1536,
+ "exam": "vLLM W4A16 NVFP4 (VLLM4Gen), greedy, MATH-500",
+ "rtn_f8_check": {
+  "one_g_per_group": true,
+  "modelopt_readback_max_err": 0.0
+ },
+ "calib_tokens": 861,
+ "gptq_s": 2.2,
+ "gptq_info": {
+  "values": 707584,
+  "moved_by_projection": 30632,
+  "scales_clamped": 9,
+  "matrices": 31,
+  "rel_change_mean": 0.12035186420525273,
+  "share_moved_by_projection": 0.043290973227206944
+ },
+ "start_matrices": 31,
+ "start_values": 707584,
+ "start_sha256": "c27f965b034034199d480e2d4a6672de68b67844f3795375b3d73fdbd5bffddf",
+ "hash_s": 0.0,
+ "start_file": "/tmp/claude-1000/-home-ubuntu-masterless/d4f4c849-2111-4aa4-a80e-b1ff45a7ceba/scratchpad/w3g/start1.pt",
+ "save_s": 0.0,
+ "start_file_gb": 0.01,
+ "gptq_f8_check": {
+  "one_g_per_group": true,
+  "modelopt_readback_max_err": 0.0
+ },
+ "wall_s": 9.8
+}

@@ -1,0 +1,612 @@
+{
+ "written": "2026-12-10T02:50:05+00:00",
+ "spend_usd": 45.59,
+ "reruns": 1,
+ "env_failures": 0,
+ "bad_hosts": [
+  315373,
+  553845,
+  540159,
+  207261,
+  168410,
+  168410,
+  337427,
+  207261
+ ],
+ "smoke": {
+  "attempts": [
+   {
+    "job_id": "jobW3s2_20261209-143342",
+    "local_dir": "/home/ubuntu/masterless/runs/s3/W3s2_dl/a4",
+    "max_usd": 1.72,
+    "max_hours": 1.25,
+    "offers": [
+     44111199,
+     63911251,
+     63639620
+    ],
+    "hosts": {
+     "44111199": 315373,
+     "63911251": 553845,
+     "63639620": 540159
+    },
+    "launched": 1796826823.964871
+   },
+   {
+    "job_id": "jobW3s2_20261209-145944",
+    "local_dir": "/home/ubuntu/masterless/runs/s3/W3s2_dl/a5",
+    "max_usd": 2.46,
+    "max_hours": 1.25,
+    "offers": [
+     49836882,
+     61967912,
+     64722052
+    ],
+    "hosts": {
+     "49836882": 166545,
+     "61967912": 603398,
+     "64722052": 598965
+    },
+    "launched": 1796828386.0692108
+   }
+  ],
+  "code": "63715f8b7e7ef306",
+  "decision": {
+   "go": true,
+   "lines": {
+    "W3s2-E": "PASS",
+    "W3s2-U": "PASS",
+    "W3s2-A": "PASS",
+    "W3s2-C": "PASS",
+    "W3s2-F": "PASS",
+    "W3s2-M": "PASS",
+    "W3s2-T": "PASS"
+   },
+   "detail": {
+    "W3s2-E": {
+     "ok": true,
+     "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 615.71.10, 97887 MiB, 600.00 W",
+     "env_s": 171
+    },
+    "W3s2-U": {
+     "ok": true,
+     "codes_equal": true,
+     "master_equal": true,
+     "momentum_equal": true,
+     "pinned": true,
+     "codes_changed_share": 0.1853,
+     "seconds": 13.73
+    },
+    "W3s2-A": {
+     "ok": true,
+     "rung": 1,
+     "peak_ram_gb": 28.5,
+     "exits": {
+      "A_r1": 17,
+      "A_r1_resume": 0
+     },
+     "resumes": [
+      {
+       "step": 2,
+       "order_same": true,
+       "load_s": 1.4,
+       "time": "2026-12-09T15:15:30Z"
+      }
+     ],
+     "gap_max": 0.00236,
+     "step_s": 67.78,
+     "peak_gpu_gb": 85.64,
+     "card_gb": 95.59,
+     "carry_violations": 0,
+     "fused_g_equal": true,
+     "changed_mean_2_3": 0.001753236264198351,
+     "exams": [
+      {
+       "acc": 0.75,
+       "n": 40,
+       "eval_s": 8.4
+      },
+      {
+       "acc": 0.775,
+       "n": 40,
+       "eval_s": 8.2
+      }
+     ]
+    },
+    "W3s2-C": {
+     "ok": true,
+     "rung": 1,
+     "peak_ram_gb": 57.2,
+     "exits": {
+      "C_r1": 17,
+      "C_r1_resume": 0
+     },
+     "resumes": [
+      {
+       "step": 2,
+       "order_same": true,
+       "load_s": 12.2,
+       "time": "2026-12-09T15:23:02Z"
+      }
+     ],
+     "gap_max": 0.0023,
+     "step_s": 65.69,
+     "peak_gpu_gb": 78.43,
+     "card_gb": 95.59,
+     "offload": true,
+     "state_bytes_held_end": 8.5625,
+     "state_bytes_on_gpu": 0.5625,
+     "fused_g_equal": true
+    },
+    "W3s2-F": {
+     "ok": true,
+     "rung": 4,
+     "peak_ram_gb": 26.6,
+     "exits": {
+      "F_r2": 17,
+      "F_r2_resume": 0,
+      "F_r3": 17,
+      "F_r3_resume": 0,
+      "F_r4": 17,
+      "F_r4_resume": 0
+     },
+     "resumes": [
+      {
+       "step": 2,
+       "order_same": true,
+       "load_s": 2.5,
+       "time": "2026-12-09T15:43:09Z"
+      }
+     ],
+     "gap_max": 0.00229,
+     "step_s": 68.78,
+     "peak_gpu_gb": 86.07,
+     "card_gb": 95.59,
+     "saved": [
+      "/content/ml/runs/s3/W3s2/F_r2/s3e_float_muon_vllm_math_s1_w3s2.pt",
+      "/content/ml/runs/s3/W3s2/F_r3/s3e_float_muon_vllm_math_s1_w3s2.pt",
+      "/content/ml/runs/s3/W3s2/F_r4/s3e_float_muon_vllm_math_s1_w3s2.pt"
+     ]
+    },
+    "W3s2-M": {
+     "ok": true,
+     "peaks_gb": {
+      "A": 85.64,
+      "C": 78.43,
+      "F": 86.07
+     },
+     "card_gb": 95.59,
+     "limit_gb": 90.81
+    },
+    "W3s2-T": {
+     "ok": true,
+     "projected_run_hours": 4.05,
+     "step_s": {
+      "A": 67.78,
+      "C": 65.69,
+      "F": 68.78
+     },
+     "slowest_step_s": 68.78,
+     "exam_full_s": 102.5,
+     "setup_s": 154.6,
+     "env_s": 171,
+     "round_full_s_from_W3s": 840,
+     "line_hours": 6.5
+    }
+   },
+   "settings": {
+    "EXPECT_GPU": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "BUCKET": 256,
+    "TICKER_OPTS": "--micro-tokens 8192 --vllm-mem 0.35",
+    "COPY4_OPTS": "--offload --micro-tokens 8192 --vllm-mem 0.35",
+    "FLOAT_OPTS": "--micro-tokens 4096 --vllm-mem 0.20",
+    "RUN_HOURS": 5.25
+   }
+  },
+  "result": "go"
+ },
+ "runs": {
+  "ticker_s1": {
+   "attempts": [
+    {
+     "job_id": "jobW3tickers1_20261209-171429",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/ticker_s1_a1",
+     "max_usd": 4.51,
+     "max_hours": 5.5,
+     "offers": [
+      63258372,
+      49836882,
+      61174939
+     ],
+     "hosts": {
+      "63258372": 556752,
+      "49836882": 166545,
+      "61174939": 696527
+     },
+     "launched": 1796836470.8778737,
+     "settled": true,
+     "rc": null,
+     "reason": "interrupted (outbid stop) before its first save; destroyed and moved to on-demand at the owner's word, 2026-12-09",
+     "cost": 0.178,
+     "destroyed": true
+    },
+    {
+     "job_id": "jobW3tickers1_20261209-182100",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/ticker_s1_a2",
+     "max_usd": 10.84,
+     "max_hours": 5.5,
+     "offers": [
+      58492825,
+      52503526,
+      60994939
+     ],
+     "hosts": {
+      "58492825": 207261,
+      "52503526": 150140,
+      "60994939": 435175
+     },
+     "launched": 1796840461.4671605,
+     "settled": true,
+     "rc": 0,
+     "reason": "exit_code",
+     "cost": 5.264,
+     "destroyed": true
+    }
+   ],
+   "result": "done"
+  },
+  "copy4_s1": {
+   "attempts": [
+    {
+     "job_id": "jobW3copy4s1_20261209-171431",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/copy4_s1_a1",
+     "max_usd": 8.41,
+     "max_hours": 5.5,
+     "offers": [
+      60504566,
+      53428983,
+      62228542
+     ],
+     "hosts": {
+      "60504566": 568479,
+      "53428983": 116365,
+      "62228542": 337559
+     },
+     "launched": 1796836473.035788,
+     "settled": true,
+     "rc": 0,
+     "reason": "exit_code",
+     "cost": 5.646,
+     "destroyed": true
+    }
+   ],
+   "result": "done"
+  },
+  "float_s1": {
+   "attempts": [
+    {
+     "job_id": "jobW3floats1_20261209-172237",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/float_s1_a1",
+     "max_usd": 6.64,
+     "max_hours": 6.5,
+     "offers": [
+      63258372,
+      58644073,
+      63791395
+     ],
+     "hosts": {
+      "63258372": 556752,
+      "58644073": 151822,
+      "63791395": 71277
+     },
+     "launched": 1796836958.3867848,
+     "settled": true,
+     "rc": null,
+     "reason": "interrupted (outbid stop) before its first save; destroyed and moved to on-demand at the owner's word, 2026-12-09",
+     "cost": 0.188,
+     "destroyed": true
+    },
+    {
+     "job_id": "jobW3floats1_20261209-183642",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/float_s1_a2",
+     "max_usd": 10.58,
+     "max_hours": 6.5,
+     "offers": [
+      58492825,
+      63766774,
+      63065494
+     ],
+     "hosts": {
+      "58492825": 207261,
+      "63766774": 168410,
+      "63065494": 168410
+     },
+     "launched": 1796841403.9286997,
+     "settled": true,
+     "rc": null,
+     "reason": "",
+     "cost": 0.0,
+     "destroyed": null
+    },
+    {
+     "job_id": "jobW3floats1_20261209-190800",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/float_s1_a3",
+     "max_usd": 11.26,
+     "max_hours": 6.5,
+     "offers": [
+      64976663,
+      64733882,
+      43944779
+     ],
+     "hosts": {
+      "64976663": 645827,
+      "64733882": 416210,
+      "43944779": 406593
+     },
+     "launched": 1796843281.7996633,
+     "settled": true,
+     "rc": 0,
+     "reason": "exit_code",
+     "cost": 4.496,
+     "destroyed": true
+    }
+   ],
+   "result": "done"
+  },
+  "ticker_s2": {
+   "attempts": [
+    {
+     "job_id": "jobW3tickers2_20261209-172239",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/ticker_s2_a1",
+     "max_usd": 8.22,
+     "max_hours": 5.5,
+     "offers": [
+      49836882,
+      64722052,
+      28810503
+     ],
+     "hosts": {
+      "49836882": 166545,
+      "64722052": 598965,
+      "28810503": 337427
+     },
+     "launched": 1796836960.4566877,
+     "settled": true,
+     "rc": 0,
+     "reason": "exit_code",
+     "cost": 2.819,
+     "destroyed": true
+    }
+   ],
+   "result": "done"
+  },
+  "copy4_s2": {
+   "attempts": [
+    {
+     "job_id": "jobW3copy4s2_20261209-172241",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/copy4_s2_a1",
+     "max_usd": 8.4,
+     "max_hours": 5.5,
+     "offers": [
+      29220889,
+      60504566,
+      64656644
+     ],
+     "hosts": {
+      "29220889": 337427,
+      "60504566": 568479,
+      "64656644": 670771
+     },
+     "launched": 1796836963.5992103,
+     "settled": true,
+     "rc": null,
+     "reason": "instance gone for this run: interrupted (outbid) and not running again within 60 min",
+     "cost": 2.064,
+     "destroyed": true
+    },
+    {
+     "job_id": "jobW3copy4s2_20261209-201237",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/copy4_s2_a2",
+     "max_usd": 9.72,
+     "max_hours": 5.5,
+     "offers": [
+      63258372,
+      64746946,
+      63799440
+     ],
+     "hosts": {
+      "63258372": 556752,
+      "64746946": 416210,
+      "63799440": 110914
+     },
+     "launched": 1796847159.1533163,
+     "settled": true,
+     "rc": 0,
+     "reason": "exit_code",
+     "cost": 4.511,
+     "destroyed": true
+    }
+   ],
+   "result": "done"
+  },
+  "float_s2": {
+   "attempts": [
+    {
+     "job_id": "jobW3floats2_20261209-173047",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/float_s2_a1",
+     "max_usd": 7.83,
+     "max_hours": 6.5,
+     "offers": [
+      63791395,
+      64722052,
+      63766771
+     ],
+     "hosts": {
+      "63791395": 71277,
+      "64722052": 598965,
+      "63766771": 168410
+     },
+     "launched": 1796837449.7545311,
+     "settled": true,
+     "rc": null,
+     "reason": "interrupted (outbid stop) before its first save; destroyed and moved to on-demand at the owner's word, 2026-12-09",
+     "cost": 0.188,
+     "destroyed": true
+    },
+    {
+     "job_id": "jobW3floats2_20261209-190802",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/float_s2_a2",
+     "max_usd": 12.05,
+     "max_hours": 6.5,
+     "offers": [
+      64976667,
+      62244450,
+      51488023
+     ],
+     "hosts": {
+      "64976667": 645827,
+      "62244450": 701215,
+      "51488023": 61966
+     },
+     "launched": 1796843284.1564486,
+     "settled": true,
+     "rc": 0,
+     "reason": "exit_code",
+     "cost": 4.711,
+     "destroyed": true
+    }
+   ],
+   "result": "done"
+  },
+  "ticker_s3": {
+   "attempts": [
+    {
+     "job_id": "jobW3tickers3_20261209-173050",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/ticker_s3_a1",
+     "max_usd": 8.32,
+     "max_hours": 5.5,
+     "offers": [
+      61174939,
+      60247346,
+      53428983
+     ],
+     "hosts": {
+      "61174939": 696527,
+      "60247346": 568479,
+      "53428983": 116365
+     },
+     "launched": 1796837451.9519224,
+     "settled": true,
+     "rc": null,
+     "reason": "seed 3 dropped for now at the owner's word, 2026-12-09",
+     "cost": 0.102,
+     "destroyed": true
+    },
+    {
+     "job_id": "jobW3tickers3_20261209-233105",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/ticker_s3_a2",
+     "max_usd": 10.05,
+     "max_hours": 5.5,
+     "offers": [
+      62432131,
+      64475454,
+      64976667
+     ],
+     "hosts": {
+      "62432131": 673766,
+      "64475454": 416210,
+      "64976667": 645827
+     },
+     "launched": 1796859066.877377,
+     "settled": true,
+     "rc": 0,
+     "reason": "exit_code",
+     "cost": 4.475,
+     "destroyed": true
+    }
+   ],
+   "result": "done"
+  },
+  "copy4_s3": {
+   "attempts": [
+    {
+     "job_id": "jobW3copy4s3_20261209-173846",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/copy4_s3_a1",
+     "max_usd": 6.08,
+     "max_hours": 5.5,
+     "offers": [
+      61174939,
+      58644073,
+      61967912
+     ],
+     "hosts": {
+      "61174939": 696527,
+      "58644073": 151822,
+      "61967912": 603398
+     },
+     "launched": 1796837927.4699237,
+     "settled": true,
+     "rc": null,
+     "reason": "seed 3 dropped for now at the owner's word, 2026-12-09",
+     "cost": 0.521,
+     "destroyed": true
+    },
+    {
+     "job_id": "jobW3copy4s3_20261209-233107",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/copy4_s3_a2",
+     "max_usd": 10.14,
+     "max_hours": 5.5,
+     "offers": [
+      50317285,
+      60414397,
+      58800789
+     ],
+     "hosts": {
+      "50317285": 684952,
+      "60414397": 618801,
+      "58800789": 334617
+     },
+     "launched": 1796859068.950714,
+     "settled": true,
+     "rc": 0,
+     "reason": "exit_code",
+     "cost": 4.669,
+     "destroyed": true
+    }
+   ],
+   "result": "done"
+  },
+  "float_s3": {
+   "attempts": [
+    {
+     "job_id": "jobW3floats3_20261209-233109",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3_dl/float_s3_a1",
+     "max_usd": 12.12,
+     "max_hours": 6.5,
+     "offers": [
+      64656644,
+      51488023,
+      59875926
+     ],
+     "hosts": {
+      "64656644": 670771,
+      "51488023": 61966,
+      "59875926": 337559
+     },
+     "launched": 1796859071.0231242,
+     "settled": true,
+     "rc": 0,
+     "reason": "exit_code",
+     "cost": 5.088,
+     "destroyed": true
+    }
+   ],
+   "result": "done"
+  }
+ },
+ "instances_after": {
+  "count": 0,
+  "total_hourly_burn_rate": 0,
+  "instances": []
+ }
+}

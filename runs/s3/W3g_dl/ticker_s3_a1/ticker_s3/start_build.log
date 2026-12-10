@@ -1,0 +1,81 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+layer 0: 8 matrices rounded
+layer 1: 8 matrices rounded
+layer 2: 8 matrices rounded
+layer 3: 7 matrices rounded
+layer 4: 8 matrices rounded
+layer 5: 8 matrices rounded
+layer 6: 8 matrices rounded
+layer 7: 7 matrices rounded
+layer 8: 8 matrices rounded
+layer 9: 8 matrices rounded
+layer 10: 8 matrices rounded
+layer 11: 7 matrices rounded
+layer 12: 8 matrices rounded
+layer 13: 8 matrices rounded
+layer 14: 8 matrices rounded
+layer 15: 7 matrices rounded
+layer 16: 8 matrices rounded
+layer 17: 8 matrices rounded
+layer 18: 8 matrices rounded
+layer 19: 7 matrices rounded
+layer 20: 8 matrices rounded
+layer 21: 8 matrices rounded
+layer 22: 8 matrices rounded
+layer 23: 7 matrices rounded
+layer 24: 8 matrices rounded
+layer 25: 8 matrices rounded
+layer 26: 8 matrices rounded
+layer 27: 7 matrices rounded
+layer 28: 8 matrices rounded
+layer 29: 8 matrices rounded
+layer 30: 8 matrices rounded
+layer 31: 7 matrices rounded
+GPTQ done in 188.4 s: {"values": 3569090560, "moved_by_projection": 1200596063, "scales_clamped": 68, "matrices": 248, "rel_change_mean": 0.12349113149027671, "share_moved_by_projection": 0.3363871111748983}
+start sha256 d54bba61bc1b59e3688d054020f6d872a10749e7d8abe5d6ac33d11ace911289
+{
+ "study": "W3g",
+ "script": "s3f_gptq_start.py",
+ "weights": null,
+ "weights_loaded": 0,
+ "model": "Qwen/Qwen3.5-4B",
+ "format": "E2M1, FP8 E4M3 block scales per 16, fp32 g per matrix, one g per fused group",
+ "calib": 128,
+ "calib_seed": 1234,
+ "calib_source": "MATH train problem + reference solution, chat format",
+ "damp": 0.01,
+ "blocksize": 128,
+ "decoder_matrices": 248,
+ "fused_groups": 88,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+ "eval_n": 500,
+ "eval_max_new_tokens": 1536,
+ "exam": "vLLM W4A16 NVFP4 (VLLM4Gen), greedy, MATH-500",
+ "rtn_f8_check": {
+  "one_g_per_group": true,
+  "modelopt_readback_max_err": 0.0
+ },
+ "calib_tokens": 44698,
+ "gptq_s": 188.4,
+ "gptq_info": {
+  "values": 3569090560,
+  "moved_by_projection": 1200596063,
+  "scales_clamped": 68,
+  "matrices": 248,
+  "rel_change_mean": 0.12349113149027671,
+  "share_moved_by_projection": 0.3363871111748983
+ },
+ "start_matrices": 248,
+ "start_values": 3569090560,
+ "start_sha256": "d54bba61bc1b59e3688d054020f6d872a10749e7d8abe5d6ac33d11ace911289",
+ "hash_s": 15.6,
+ "start_file": "/content/start/gptq_start.pt",
+ "save_s": 13.1,
+ "start_file_gb": 26.59,
+ "gptq_f8_check": {
+  "one_g_per_group": true,
+  "modelopt_readback_max_err": 0.0
+ },
+ "wall_s": 226.4
+}

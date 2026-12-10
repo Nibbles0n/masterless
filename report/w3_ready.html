@@ -1,0 +1,388 @@
+<title>Wave 3 Readiness</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column. The ask first (money, arms, start, card), then what "go" does, cost chart, guards table, tested / untested, pass lines. */
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --ink: #14171c; --ink-2: #4a5160; --ink-3: #737b8a; --rule: #dde1e8;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #8a5cd6; --band: #e7ebf1;
+  --pass: #1f7a3a; --pass-bg: #e5f3e9; --fail: #c62f2f; --fail-bg: #fbe9e9; --open: #7a5c00; --open-bg: #fbf2d9;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121418; --panel: #1a1d23; --ink: #eef0f3; --ink-2: #b9bfca; --ink-3: #8c93a1; --rule: #2d323b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #a07ee8; --band: #252a33;
+  --pass: #6fcf8a; --pass-bg: #1d3325; --fail: #ef7373; --fail-bg: #3a1f22; --open: #e8c25a; --open-bg: #3a3120; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121418; --panel: #1a1d23; --ink: #eef0f3; --ink-2: #b9bfca; --ink-3: #8c93a1; --rule: #2d323b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #a07ee8; --band: #252a33;
+  --pass: #6fcf8a; --pass-bg: #1d3325; --fail: #ef7373; --fail-bg: #3a1f22; --open: #e8c25a; --open-bg: #3a3120; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 30px; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 1.1rem; margin: 0 0 2px; font-weight: 600; text-wrap: balance; }
+h3 { font-size: .98rem; margin: 0; font-weight: 600; }
+p { margin: 0; max-width: 70ch; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.lede { color: var(--ink-2); }
+.muted { color: var(--ink-3); font-size: 13.5px; }
+.head { display: flex; flex-direction: column; gap: 10px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--mono); letter-spacing: .04em;
+  border-radius: 999px; padding: 3px 10px; width: fit-content; white-space: nowrap; }
+.pill.pass { color: var(--pass); background: var(--pass-bg); }
+.pill.fail { color: var(--fail); background: var(--fail-bg); }
+.pill.open { color: var(--open); background: var(--open-bg); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.stat { background: var(--panel); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat b { font: 500 1.45rem var(--mono); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12.5px; color: var(--ink-3); }
+section { display: flex; flex-direction: column; gap: 12px; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; }
+.asks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ask { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ask .q { font: 500 12px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.ask .rec { font-weight: 600; }
+.ask .alt { color: var(--ink-2); font-size: 13.5px; }
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.step { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px; display: flex;
+  flex-direction: column; gap: 4px; min-width: 0; position: relative; }
+.step .n { font: 600 12px var(--mono); color: var(--s1); }
+.step b { font-size: 14px; }
+.step span { font-size: 12.5px; color: var(--ink-2); }
+.step.gate { border-color: var(--s2); }
+.step.gate .n { color: var(--s2); }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--mono); font-size: 11px; fill: var(--ink-3); }
+svg text.lab { fill: var(--ink-2); font-size: 12px; }
+svg text.val { fill: var(--ink); font-size: 12px; font-weight: 500; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 500; color: var(--ink-3); font-size: 12px; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td .pill { font-size: 11px; padding: 1px 8px; }
+table.guards { min-width: 760px; }
+table.guards td:first-child { font-weight: 500; width: 22%; }
+table.guards td:last-child { width: 20%; }
+table.cost { min-width: 620px; }
+ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+code { font: 12.5px var(--mono); background: var(--band); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.checks { display: flex; flex-direction: column; gap: 0; }
+.check { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.check:last-child { border-bottom: 0; }
+.check p { font-size: 14px; }
+.check p.sub { color: var(--ink-3); font-size: 13px; }
+.lines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.line { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.line b { font: 600 13px var(--mono); }
+.line span { font-size: 13.5px; color: var(--ink-2); }
+@media (max-width: 720px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .asks, .lines { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .check { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+
+<div class="wrap">
+
+<header class="head">
+  <div class="eyebrow">Stage 2 · Wave 3 · readiness for rented GPUs · updated 9 Dec 2026, 15:50 UTC, after the second smoke test</div>
+  <h1>Second smoke test: all 7 checks pass. Wave 3 is ready to run</h1>
+  <p class="lede">The shorter smoke test (W3s2) ran on one interruptible RTX PRO 6000 Blackwell (96 GB) in Thailand for 39 minutes.
+  All three arms fit on the card and continue correctly after being killed and restarted. Standard QAT now keeps its 32-bit
+  master copy in main memory. The machine is destroyed. The 9 runs wait for your money and your yes.</p>
+  <div class="pills">
+    <span class="pill pass">0 machines live</span>
+    <span class="pill pass">W3s2: 7 / 7 pass</span>
+    <span class="pill open">credit now $17.86</span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>$0.66</b><span>this smoke test, all in (first test: $1.90)</span></div>
+  <div class="stat"><b>4.1 h</b><span>projected per run (line: at most 6.5)</span></div>
+  <div class="stat"><b>~$25</b><span>expected for the 9 runs on interruptible machines</span></div>
+  <div class="stat"><b>3 min</b><span>setup per machine (install, compile, model download)</span></div>
+</div>
+
+<section>
+  <h2>What the second smoke test found</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Check</th><th>Result</th><th>What it means</th></tr></thead>
+    <tbody>
+    <tr><td>W3s2-E · environment</td><td><span class="pill pass">pass</span></td><td>Packages 51 s, sampler kernel 38 s, model
+      71 s: 171 s in all. The first test took about 15 minutes, because this host downloads much faster.</td></tr>
+    <tr><td>W3s2-U · offload maths on the GPU</td><td><span class="pill pass">pass</span></td><td>The optimizer alone, offload off
+      and on, 5 steps on random matrices: identical bits in every weight, master copy and momentum. Master copy and momentum sit in
+      pinned main memory. 14 s.</td></tr>
+    <tr><td>W3s2-A · ticker</td><td><span class="pill pass">pass</span></td><td>Killed after step 2 and restarted; it trained on
+      the same question order (fingerprints match). Generator gap at most 0.0024. 68 s per step. 40-problem exam 75.0% → 77.5%
+      (too few problems and steps to read as a gain).</td></tr>
+    <tr><td>W3s2-C · standard QAT, offload</td><td><span class="pill pass">pass</span></td><td>Now fits, at 82% of the card. Training
+      state on the GPU: 0.56 bytes per weight (8.56 before). 66 s per step, no slower than the ticker. Restart: same question order.</td></tr>
+    <tr><td>W3s2-F · 16-bit</td><td><span class="pill pass">pass</span></td><td>Fits only at the smallest memory setting (vLLM 20%,
+      4,096 tokens per batch), at 90% of the card. 69 s per step. Restart: same question order.</td></tr>
+    <tr><td>W3s2-M · memory headroom</td><td><span class="pill pass">pass</span></td><td>GPU peaks: ticker 85.6, QAT 78.4, 16-bit
+      86.1 GB. Line: 90.8 GB (95% of the card).</td></tr>
+    <tr><td>W3s2-T · time</td><td><span class="pill pass">pass</span></td><td>Projected 4.1 hours per run (first test: 5.5). Time
+      limit per run set by rule to 5.25 h.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="panel">
+    <svg viewBox="0 0 760 170" role="img" aria-label="Peak main memory by arm: ticker 28.5 GB, standard QAT 58.5 GB, 16-bit 28.0 GB; machine had 93 GB">
+      <!-- x = 150 + GB * 6 ; 100 GB = 750 -->
+      <g stroke="var(--rule)" stroke-width="1">
+        <line x1="150" y1="14" x2="150" y2="130"/><line x1="270" y1="14" x2="270" y2="130"/><line x1="390" y1="14" x2="390" y2="130"/>
+        <line x1="510" y1="14" x2="510" y2="130"/><line x1="630" y1="14" x2="630" y2="130"/><line x1="750" y1="14" x2="750" y2="130"/>
+      </g>
+      <g text-anchor="middle"><text x="150" y="148">0</text><text x="270" y="148">20</text><text x="390" y="148">40</text>
+        <text x="510" y="148">60</text><text x="630" y="148">80</text><text x="750" y="148">100 GB</text></g>
+      <text class="lab" x="140" y="39" text-anchor="end">ticker</text>
+      <rect x="150" y="24" width="171" height="24" fill="var(--s1)"/><text class="val" x="327" y="41">28.5 GB</text>
+      <text class="lab" x="140" y="75" text-anchor="end">standard QAT</text>
+      <rect x="150" y="60" width="351" height="24" fill="var(--s2)"/><text class="val" x="507" y="77">58.5 GB</text>
+      <text class="lab" x="140" y="111" text-anchor="end">16-bit</text>
+      <rect x="150" y="96" width="168" height="24" fill="var(--s4)"/><text class="val" x="324" y="113">28.0 GB</text>
+      <line x1="708" y1="10" x2="708" y2="130" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="704" y="10" text-anchor="end" style="fill: var(--ink-3)">this machine: 93 GB</text>
+    </svg>
+    <p class="muted" style="margin-top:6px">Peak main memory used by programs, sampled every 2 s (file cache not counted: Linux
+    lends spare memory to recently read files and takes it back on demand). So: QAT machines need at least 90 GB; ticker and 16-bit
+    machines can use 48 GB hosts, which opens more cheap offers.</p>
+  </div>
+  <p><b>One risk to know about.</b> The 16-bit arm took the last rung of the memory ladder, at 90% of the card. A training step with
+  unusually long answers could need more than the 3 steps here did. By the plan's rule, a run that runs out of memory is not retried
+  and counts as not learning. The ticker and QAT arms have room to spare.</p>
+  <p class="muted">The first machine rented for this test (Spain, $0.34/h) never finished starting; after 25 minutes the launcher
+  destroyed it and rented the Thailand one by itself. That wait is too long: a healthy machine starts in about 6 minutes, so I
+  would cut it to 12 for the 9 runs. The launcher's record says that attempt cost $0.00; the balance says about 15¢.</p>
+</section>
+
+<section>
+  <h2>Interruptible machines: built (9 Dec)</h2>
+  <p>You chose interruptible machines. When one is taken back (outbid), Vast stops it but keeps its disk. The launcher now
+  waits for it, and when it runs again restarts the run there, continuing from its last save (every 25 steps). It keeps
+  the first try's logs. The run keeps the time limit it had left; the waiting does not count against it.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>What happens</th><th>Extra time</th><th>Extra money</th></tr></thead>
+    <tbody>
+    <tr><td>Taken back, runs again within an hour</td><td>the wait itself, plus about 5 min of setup and up to 25 steps
+      trained again (about 14 min on average, 28 at most)</td><td>about 15¢ per time (a stopped machine bills only its disk,
+      cents per hour)</td></tr>
+    <tr><td>Taken back and not running again within an hour</td><td>the hour, then the whole run again on another machine
+      (about 4 h)</td><td>up to about $2 (the hours lost)</td></tr>
+    <tr><td>Taken back 5 times on one machine</td><td>as above: it moves to another machine after the 4th restart</td><td>as above</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Tested against a fake Vast with a fake clock, 14 cases, all pass: a 20-minute pause, two pauses, a
+  machine that never comes back (destroyed after 60 minutes), one destroyed during the pause, five pauses, a listing glitch
+  (no restart), a restart nobody saw, and on-demand machines unchanged. <code>runs/s3/W3/check/outbid_dryrun.json</code>. Not
+  yet seen on the real Vast: an actual outbid stop.</p>
+</section>
+
+<section>
+  <h2>What is left to decide</h2>
+  <div class="asks">
+    <div class="ask">
+      <div class="q">Money</div>
+      <div class="rec">Add about $30 to Vast (fleet cap $45).</div>
+      <div class="alt">Expected spend about $25; bad case (two runs lost and re-run, pricier hosts) about $40. Unspent money
+      stays as Vast credit. The launcher refuses to start unless the credit covers the cap. Then reply "go".</div>
+    </div>
+  </div>
+</section>
+
+<p class="muted" style="border-top:1px solid var(--rule);padding-top:16px">Below: the readiness plan as written before the first
+smoke test (8 Dec). Its prices are on-demand with a 200 GB disk and are replaced by the estimates above; the guards still hold,
+except that interruptible machines are now possible (bid 1.1× the minimum), downloads are capped at 1¢ per GB, and the disk is 150 GB.</p>
+
+<section>
+  <h2>What I need from you</h2>
+  <p class="muted">Four choices, then one word. My recommendation is in bold; the alternative is underneath.</p>
+  <div class="asks">
+    <div class="ask">
+      <div class="q">1 · Money</div>
+      <div class="rec">Add $110 to Vast. The fleet cap is then $130.</div>
+      <div class="alt">Expected spend is about $89. What is not spent stays as credit in the Vast account. The launcher
+      refuses to start unless the credit covers the cap, because a machine is stopped the moment credit hits zero and
+      its unsaved work goes with it. Leaner: add $90 (cap $110). The expected run still fits, but only about 7 of the
+      9 machines can be running at once, so it takes about 5 hours longer, and there is less room for re-runs.</div>
+    </div>
+    <div class="ask">
+      <div class="q">2 · The three arms</div>
+      <div class="rec">Ticker · standard QAT (fp32 master copy, the DeepSeek recipe) · 16-bit RL then GPTQ.</div>
+      <div class="alt">Each is scored as its final 4-bit model on all 500 MATH-500 problems, through the same 4-bit
+      kernel. Please confirm, or name a change.</div>
+    </div>
+    <div class="ask">
+      <div class="q">3 · Starting weights</div>
+      <div class="rec">Round to nearest (as W3t).</div>
+      <div class="alt">Built and tested on the GPU in W3t. A GPTQ start for 4B (as Wave 2d at 0.8B) is not built:
+      about a day of work plus another smoke test. Both 4-bit arms get the same start either way.</div>
+    </div>
+    <div class="ask">
+      <div class="q">4 · Which card</div>
+      <div class="rec">RTX PRO 6000 Blackwell, Workstation Edition.</div>
+      <div class="alt">12 usable offers on 11 hosts at 20:47 UTC today, $1.67/h on average for the cheapest 9. The Server
+      Edition (W3t's exact card) has only 8 offers on 7 hosts, so the runs would queue, about 5 hours longer. Same chip either
+      way; all 9 runs use one variant.</div>
+    </div>
+  </div>
+  <p>Then reply <b>"go"</b>. The launcher also refuses to start until the CPU check below has passed on the current
+  scripts. I start one command; it runs the smoke test, checks it, and starts the 9 runs only if every
+  check passes. If any check fails, nothing more is rented and I come back to you.</p>
+</section>
+
+<section>
+  <h2>What "go" does</h2>
+  <div class="flow">
+    <div class="step"><span class="n">1</span><b>Smoke test</b><span>One machine, about 75 min, about $2.70. Installs, runs all three arms for a few steps, kills and resumes one, rounds with GPTQ, times two batching modes.</span></div>
+    <div class="step gate"><span class="n">2</span><b>Automatic check</b><span>Six pass lines, written in the plan before the run. All pass, or stop and ask you.</span></div>
+    <div class="step"><span class="n">3</span><b>Settings fixed</b><span>Memory settings, batching mode and the time limit per run are set by rules written in advance.</span></div>
+    <div class="step"><span class="n">4</span><b>9 runs</b><span>Started three at a time, seed 1 first, until all 9 run together. About 5 h each; results copied here every 10 min.</span></div>
+    <div class="step"><span class="n">5</span><b>Done</b><span>Results downloaded, every machine destroyed and confirmed gone, then a results report.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>What it costs</h2>
+  <p class="muted">Each bar adds up machine hours × price per hour. Prices include the 200 GB disk; measured today on
+  Vast. The run time comes from W3t: 81 seconds per RL step on this chip, 200 steps.</p>
+  <div class="panel">
+    <svg viewBox="0 0 760 230" role="img" aria-label="Cost bars: best $70, expected $89, bad case $136; credit now $21; cap $130">
+      <!-- scale: x = 110 + dollars * 4.2 ; 150 dollars = 740 -->
+      <g stroke="var(--rule)" stroke-width="1">
+        <line x1="110" y1="20" x2="110" y2="180"/><line x1="236" y1="20" x2="236" y2="180"/>
+        <line x1="362" y1="20" x2="362" y2="180"/><line x1="488" y1="20" x2="488" y2="180"/>
+        <line x1="614" y1="20" x2="614" y2="180"/><line x1="740" y1="20" x2="740" y2="180"/>
+      </g>
+      <g text-anchor="middle">
+        <text x="110" y="198">$0</text><text x="236" y="198">$30</text><text x="362" y="198">$60</text>
+        <text x="488" y="198">$90</text><text x="614" y="198">$120</text><text x="740" y="198">$150</text>
+      </g>
+      <!-- best: runs 66.5, smoke 2.0, lost 0, downloads 1.0 -->
+      <text class="lab" x="100" y="49" text-anchor="end">best</text>
+      <rect x="110" y="34" width="279.3" height="24" fill="var(--s1)"/>
+      <rect x="389.3" y="34" width="8.4" height="24" fill="var(--s2)"/>
+      <rect x="397.7" y="34" width="4.2" height="24" fill="var(--ink-3)"/>
+      <text class="val" x="408" y="50">$70</text>
+      <!-- expected: runs 80.6, smoke 2.7, lost 4.2, downloads 1.5 -->
+      <text class="lab" x="100" y="97" text-anchor="end">expected</text>
+      <rect x="110" y="82" width="338.5" height="24" fill="var(--s1)"/>
+      <rect x="448.5" y="82" width="11.3" height="24" fill="var(--s2)"/>
+      <rect x="459.8" y="82" width="17.6" height="24" fill="var(--s4)"/>
+      <rect x="477.4" y="82" width="6.3" height="24" fill="var(--ink-3)"/>
+      <text class="val" x="490" y="98">$89</text>
+      <!-- bad: runs 106.0, smoke 4.9, lost 22.4, downloads 3.0 -->
+      <text class="lab" x="100" y="145" text-anchor="end">bad case</text>
+      <rect x="110" y="130" width="445.2" height="24" fill="var(--s1)"/>
+      <rect x="555.2" y="130" width="20.6" height="24" fill="var(--s2)"/>
+      <rect x="575.8" y="130" width="94.1" height="24" fill="var(--s4)"/>
+      <rect x="669.9" y="130" width="12.6" height="24" fill="var(--ink-3)"/>
+      <text class="val" x="688" y="146">$136</text>
+      <!-- credit now 21.19 -> 199.0 ; cap 130 -> 656 -->
+      <line x1="199" y1="16" x2="199" y2="180" stroke="var(--fail)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="203" y="14" style="fill: var(--fail)">credit now $21</text>
+      <line x1="656" y1="16" x2="656" y2="180" stroke="var(--pass)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="652" y="14" text-anchor="end" style="fill: var(--pass)">fleet cap $130</text>
+    </svg>
+    <div class="legend" style="margin-top:8px">
+      <span><i style="background:var(--s1)"></i>9 runs</span>
+      <span><i style="background:var(--s2)"></i>smoke test</span>
+      <span><i style="background:var(--s4)"></i>time lost to failed machines</span>
+      <span><i style="background:var(--ink-3)"></i>download traffic</span>
+    </div>
+  </div>
+  <div class="tablewrap">
+    <table class="cost">
+      <tr><th></th><th class="num">best</th><th class="num">expected</th><th class="num">bad case</th></tr>
+      <tr><td>Price per machine hour</td><td class="num">$1.56</td><td class="num">$1.69</td><td class="num">$1.90</td></tr>
+      <tr><td>Hours per ticker or QAT run (install, load, 200 steps, 5 exams, boot, download)</td><td class="num">4.6</td><td class="num">5.1</td><td class="num">5.9</td></tr>
+      <tr><td>Extra for the 16-bit run's GPTQ rounding and its two exams</td><td class="num">0.4</td><td class="num">0.6</td><td class="num">0.9</td></tr>
+      <tr><td>Smoke test hours</td><td class="num">1.3</td><td class="num">1.6</td><td class="num">2.6</td></tr>
+      <tr><td>Hours lost to machines that die mid-run</td><td class="num">0</td><td class="num">2.5 (one, halfway)</td><td class="num">11.8 (two, near the end)</td></tr>
+      <tr><td><b>Total</b></td><td class="num"><b>$70</b></td><td class="num"><b>$89</b></td><td class="num"><b>$136</b> (the cap stops it at $130)</td></tr>
+    </table>
+  </div>
+  <p class="muted">Why more than the $65 I said earlier: these cards cost $1.69/h with 200 GB of disk on verified
+  hosts (I had assumed about $1.40); each run now has 5 exams instead of 2, the 16-bit arm has its GPTQ step, every
+  machine installs its own software (about 20 minutes), and the total keeps room for one machine to die mid-run.</p>
+</section>
+
+<section>
+  <h2>What could go wrong, and the guard for each</h2>
+  <div class="tablewrap">
+    <table class="guards">
+      <tr><th>Risk</th><th>Guard</th><th>Checked by</th></tr>
+      <tr><td>A bad host, or a machine that never boots</td><td>Each launch has 2 back-up offers. A machine not ready in 15 minutes is destroyed. A host that fails is never used again. Two failed launch rounds in a row stop all launching.</td><td>W3m (real, once); fake-Vast dry run</td></tr>
+      <tr><td>Graphics driver too old</td><td>Only offers whose driver supports CUDA 13.0 are searched. Each run checks the driver at start and gives up (code 6), so the launcher moves it to another host.</td><td>job-script simulation</td></tr>
+      <tr><td>Software versions drift</td><td>All 202 packages pinned to W3t's exact versions, installed from prebuilt files only, in a fresh environment; versions checked before training. This test caught two bugs that would have failed every machine (fixed).</td><td>resolves against the package index today</td></tr>
+      <tr><td>Hugging Face slow or rate-limited with many machines</td><td>Machines start 3 at a time. The model download is tried 5 times with growing pauses. The MATH data files travel with the job.</td><td>not testable without renting</td></tr>
+      <tr><td>4-bit vLLM fails on this card</td><td>Same chip as W3t's card, where it worked. The smoke test runs the exact path first.</td><td>smoke test</td></tr>
+      <tr><td>The QAT or 16-bit arm runs out of memory</td><td>The smoke test tries three memory settings for each and keeps the first that fits with 5% of the card spare. A run that still runs out is not retried and counts as not learning (written in the plan).</td><td>smoke test</td></tr>
+      <tr><td>A NaN, or a crash mid-run</td><td>A bad step is not applied; the run stops with its last good weights and takes its exam. State is saved every 25 steps; after a crash the run restarts from it, up to 2 times on the same machine.</td><td>CPU check; job-script simulation; smoke test kills and resumes on the GPU</td></tr>
+      <tr><td>A machine dies mid-run</td><td>Results are copied here every 10 minutes. The run starts again from scratch on another host, at most 2 such re-runs (in the budget).</td><td>fake-Vast dry run</td></tr>
+      <tr><td>A machine is never destroyed</td><td>Four separate stops: the finisher here destroys and confirms; a watchdog here destroys at the deadline; the machine destroys itself at its deadline; the launcher checks Vast's list at the end and destroys anything left.</td><td>W3m (finisher, real); the rest built, not yet triggered</td></tr>
+      <tr><td>Results lost before download</td><td>10-minute copies; the finisher downloads before destroying (and retries); the machine waits 30 minutes after the job ends before destroying itself.</td><td>W3m (real, once)</td></tr>
+      <tr><td>Interruptible machines</td><td>On-demand machines only: nobody can outbid and stop them.</td><td>code read</td></tr>
+      <tr><td>Runs on different card variants</td><td>Every run checks the card's exact name at start; a different card is refused and the run moves.</td><td>job-script simulation</td></tr>
+      <tr><td>The 16-bit arm's GPTQ step fails</td><td>Run on the CPU; run on the GPU in the smoke test; a 1-hour limit; a failure counts as not learning.</td><td>CPU check; smoke test</td></tr>
+      <tr><td>Spending more than agreed</td><td>Each run has its own dollar cap. The launcher never starts a run whose worst case would pass the fleet cap, stops everything if spend reaches it, and refuses to begin if the credit is below the cap.</td><td>fake-Vast dry run</td></tr>
+      <tr><td>A bug of ours repeated on 9 machines</td><td>The smoke test comes first. Two install failures on two hosts stop all launching. A job that fails twice in a row is refused.</td><td>fake-Vast dry run</td></tr>
+      <tr><td>This computer switches off</td><td>The runs still finish and the machines still destroy themselves, but downloads go through this computer: a run that ends while it is off would lose its last results. This server has been up 79 days; please keep it on during the wave.</td><td>not a guard: a known limit</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Set up and tested so far</h2>
+  <div class="panel checks">
+    <div class="check"><span class="pill pass">pass</span><div><p>The rounding script for the 16-bit arm (GPTQ, then the 4-bit exam) runs on a tiny model.</p><p class="sub">Both roundings land exactly in the 4-bit format; one shared scale per fused group; the 4-bit checkpoint reads back exactly. <code>runs/s3/W3/check/gptq_cpu.json</code></p></div></div>
+    <div class="check"><span class="pill pass">pass</span><div><p>The pinned software list resolves from prebuilt files against the real package index.</p><p class="sub">Caught two bugs first: the install would have rejected the numpy version W3t used, and one package had no prebuilt file for the Linux version I had assumed. Both fixed.</p></div></div>
+    <div class="check"><span class="pill pass">pass</span><div><p>The per-run job script behaves right in 5 simulated cases.</p><p class="sub">Crash then recover; out of memory (no retry); three crashes (stop); killed early (retry); generator mismatch (stop). Stand-in programs replace the GPU parts.</p></div></div>
+    <div class="check"><span class="pill pass">pass</span><div><p>The smoke test's own steps run in order, with the memory ladder and the kill-and-resume branch.</p><p class="sub">Simulated; the script that judges it was checked on made-up results.</p></div></div>
+    <div class="check"><span class="pill pass">pass</span><div><p>The launcher passes a 12-point dry run against a fake Vast.</p><p class="sub">Smoke test, then 9 runs with a lost machine (re-run elsewhere), an out-of-memory run (not re-run), a machine that never boots (re-run, no re-run budget used), the cap, the final summary. <code>runs/s3/W3/check/fleet_dryrun.py</code></p></div></div>
+    <div class="check" id="cpucheck"><span class="pill pass">replaced</span><div><p>The training script's new parts, on a tiny model on this computer's CPU (stopped 9 Dec: too slow here; replaced by the optimizer-only test and the restart fingerprint, both passed on the GPU in W3s2).</p><p class="sub">Must match the W3u script bit for bit; a run killed after step 2 and resumed must equal the uninterrupted run bit for bit; a NaN at step 3 must stop with step 2's weights. All three arms, 18 short runs. Slow here (about 20 min each: this computer has little free memory), so it ends about 03:30 UTC. The launcher will not start without its pass.</p></div></div>
+    <div class="check"><span class="pill pass">pass</span><div><p>The launcher reads offers, prices and credit from the real Vast (read-only, nothing rented).</p><p class="sub">This found a bug that would have stopped "go" at its first call: the launcher could not find the <code>vastai</code> program from a normal shell. Fixed and re-checked.</p></div></div>
+    <div class="check"><span class="pill pass">done</span><div><p>The plan: Wave 3 and its smoke test are written in <code>STAGE2_PLAN.md</code> with their pass lines, before any run.</p><p class="sub">Also the rule for runs that stop early, re-runs, the time limit and the cap.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Still untested until we rent</h2>
+  <ul>
+    <li>A job of several hours on Vast, and 9 machines at once. Vast has run one short job for us (W3m).</li>
+    <li>The Workstation card itself: its speed may differ from W3t's Server card. The smoke test measures it, and the time limits follow from that measurement.</li>
+    <li>The QAT and 16-bit arms' memory at 4B, and the faster batching mode, have never run on a GPU.</li>
+    <li>The full install on a Vast machine (it resolves; the download and install have not run there).</li>
+    <li>On the GPU a resumed run is equivalent, not bit-for-bit identical: vLLM's random state is not saved.</li>
+    <li>A machine destroying itself from inside (never needed so far: the finisher always got there first).</li>
+    <li>Nine downloads of the model from Hugging Face at nearly the same time.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Pass lines, written before any run</h2>
+  <p class="muted">Paired by seed. A line "above T" passes if the mean difference minus twice its standard error is
+  above T, in points of MATH-500 accuracy (as Wave 2d).</p>
+  <div class="lines">
+    <div class="line"><b>W3-A</b><span>Ticker − (16-bit RL + GPTQ) above −2. Stretch: above 0.</span></div>
+    <div class="line"><b>W3-B</b><span>Ticker − standard QAT above −3. Stretch: above 0.</span></div>
+    <div class="line"><b>W3-C</b><span>Ticker − the 16-bit model itself (not rounded) above −4.</span></div>
+  </div>
+  <p class="muted">Smoke-test lines W3s-E, A, C, F, M, T: install, ticker runs cleanly, QAT fits and resumes, 16-bit
+  fits and rounds, memory headroom, and a projected run time of at most 6.5 hours. A run that stops early for its own
+  reasons counts as not learning; one lost to a machine is run again.</p>
+</section>
+
+</div>

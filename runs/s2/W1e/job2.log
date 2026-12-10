@@ -1,0 +1,8 @@
+19:11:22 done eco_muon_q4_0.0001: final val CE 3.3567 +- 0.0225 at step 305, 330.2 s
+PICK eco_muon_q4 (final losses from the logs) {'0.0001': 3.35673, '0.0003': 3.35682, '0.001': 3.36115, '0.003': 3.37734} -> 0.0001
+TUNED eco_muon_q4 0.0001
+20:40:28 done sr_s1: final val CE 3.3232 +- 0.0225 at step 3050, 5329.9 s
+20:41:06 done sr_s2: final val CE 3.3236 +- 0.0225 at step 3050, 5366.2 s
+20:41:12 done sr_s3: final val CE 3.3235 +- 0.0225 at step 3050, 5373.6 s
+first job exit file: 0
+ALL DONE, 7 long result files

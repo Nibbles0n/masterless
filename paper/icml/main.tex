@@ -1,0 +1,93 @@
+%%%%%%%% Masterless Muon: ICML 2027 submission skeleton %%%%%%%%
+% Built from the ICML 2026 style (the 2027 style is not out yet; swap the .sty/.bst when it is).
+% Deadlines (ICML 2027, Anywhere on Earth): abstract 14 Jan 2027, full paper 22 Jan 2027.
+% Limits: 8 pages for the main text (sections 1-7). References, the impact statement and the appendix do not count.
+%
+% How this skeleton works
+%   - One file per section in sections/. Write one section at a time.
+%   - Grey [PLAN: ...] boxes say what each paragraph should do and where its numbers come from. Delete each box
+%     when you have written that paragraph. \hideplans below hides all of them at once (to check the page count).
+%   - Dashed boxes are figure/table placeholders, drawn at about their final size so the page count is honest.
+%   - Every number must come from a RESULT.md file (runs/paper/ or runs/s2/). The plan boxes name the file.
+%   - Old draft: ../main.tex (line numbers given in each section file). Reuse its maths and tables freely; the
+%     prose is yours to write.
+
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Blind version for review. For an arXiv preprint use [preprint]; after acceptance use [accepted].
+\usepackage{icml2026}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% ---------------------------------------------------------------- notation (same as the old draft)
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\RTN}{\operatorname{RTN}}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\polar}{\operatorname{polar}}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+
+% ---------------------------------------------------------------- writing aids (remove before submission)
+\newif\ifplans \planstrue
+% \plansfalse   % <- uncomment to hide every plan box and see the real length
+\newcommand{\plan}[1]{\ifplans\par\noindent\fcolorbox{gray!50}{gray!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+  \scriptsize\sffamily\color{gray!70!black}\textbf{PLAN:} #1}}\par\smallskip\fi}
+\newcommand{\placeholder}[2]{\noindent\fbox{\parbox[c][#1][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+  \centering\scriptsize\sffamily\color{gray!70!black}#2}}}
+\DeclareRobustCommand{\capplan}[1]{\ifplans\textcolor{gray!70!black}{\sffamily [PLAN: #1]}\fi}
+\newcommand{\pending}[1]{\textcolor{red!70!black}{\textbf{[#1]}}}   % a number we do not have yet
+
+\icmltitlerunning{Masterless Muon: 4-bit Weights Without a Full-Precision Copy}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Masterless Muon: Training 4-bit Weights Without a Full-Precision Copy}
+
+  % The style hides authors in the blind version automatically.
+  \begin{icmlauthorlist}
+    \icmlauthor{Malcolm Frei}{ind}
+  \end{icmlauthorlist}
+  \icmlaffiliation{ind}{Independent researcher}
+  \icmlcorrespondingauthor{Malcolm Frei}{malcolmf830@gmail.com}
+  \icmlkeywords{low-precision training, quantization, Muon, error feedback, reinforcement learning}
+  \vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\input{sections/0_abstract}
+\input{sections/1_introduction}
+\input{sections/2_related_work}
+\input{sections/3_mechanism}
+\input{sections/4_method}
+\input{sections/5_results}
+\input{sections/6_discussion}
+% ------------------------------------------------ the 8-page limit ends here
+
+\input{sections/7_impact}
+
+\bibliography{refs}
+\bibliographystyle{icml2026}
+
+\newpage
+\appendix
+\onecolumn
+\input{sections/A_appendix}
+
+\end{document}

@@ -1,0 +1,30 @@
+2026-12-09T17:22:17Z +0s env: start
+2026-12-09T17:22:17Z +0s env: gpu 'NVIDIA RTX PRO 6000 Blackwell Workstation Edition' driver 595.91.07
+2026-12-09T17:23:25Z +68s env: packages installed
+2026-12-09T17:25:36Z +199s env: nvcc release 13.0, FlashInfer sampler built in 106 s
+2026-12-09T17:26:50Z +273s env: model downloaded in 74 s
+2026-12-09T17:26:50Z +273s train attempt 1 start (limit 18627s)
+2026-12-09T19:03:17Z +0s env: start
+2026-12-09T19:03:17Z +0s env: gpu 'NVIDIA RTX PRO 6000 Blackwell Workstation Edition' driver 595.91.07
+2026-12-09T19:03:24Z +7s env: packages installed
+2026-12-09T19:05:34Z +137s env: nvcc release 13.0, FlashInfer sampler built in 106 s
+2026-12-09T19:05:34Z +137s env: model downloaded in 0 s
+2026-12-09T19:05:34Z +137s train attempt 1 start (limit 18763s)
+2026-12-09T19:14:52Z +0s env: start
+2026-12-09T19:14:52Z +0s env: gpu 'NVIDIA RTX PRO 6000 Blackwell Workstation Edition' driver 595.91.07
+2026-12-09T19:14:59Z +7s env: packages installed
+2026-12-09T19:17:12Z +140s env: nvcc release 13.0, FlashInfer sampler built in 108 s
+2026-12-09T19:17:13Z +141s env: model downloaded in 1 s
+2026-12-09T19:17:13Z +141s train attempt 1 start (limit 18759s)
+2026-12-09T20:00:00Z +0s env: start
+2026-12-09T20:00:01Z +1s env: gpu 'NVIDIA RTX PRO 6000 Blackwell Workstation Edition' driver 595.91.07
+2026-12-09T20:00:08Z +8s env: packages installed
+2026-12-09T20:02:19Z +139s env: nvcc release 13.0, FlashInfer sampler built in 107 s
+2026-12-09T20:02:19Z +139s env: model downloaded in 0 s
+2026-12-09T20:02:19Z +139s train attempt 1 start (limit 18761s)
+2026-12-09T22:37:33Z +0s env: start
+2026-12-09T22:37:34Z +1s env: gpu 'NVIDIA RTX PRO 6000 Blackwell Workstation Edition' driver 595.91.07
+2026-12-09T22:37:41Z +8s env: packages installed
+2026-12-09T22:39:51Z +138s env: nvcc release 13.0, FlashInfer sampler built in 105 s
+2026-12-09T22:39:52Z +139s env: model downloaded in 1 s
+2026-12-09T22:39:52Z +139s train attempt 1 start (limit 18761s)

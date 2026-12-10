@@ -1,0 +1,2 @@
+p5 vs p5 exit 1
+p5 vs s2 exit 1

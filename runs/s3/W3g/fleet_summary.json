@@ -1,0 +1,96 @@
+{
+ "written": "2026-12-10T20:30:26+00:00",
+ "spend_usd": 16.66,
+ "reruns": 0,
+ "env_failures": 0,
+ "bad_hosts": [],
+ "smoke": null,
+ "runs": {
+  "ticker_s1": {
+   "attempts": [
+    {
+     "job_id": "jobW3gtickers1_20261210-162727",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3g_dl/ticker_s1_a1",
+     "max_usd": 10.83,
+     "max_hours": 6.0,
+     "offers": [
+      63896538,
+      62763787,
+      64767604
+     ],
+     "hosts": {
+      "63896538": 420778,
+      "62763787": 618916,
+      "64767604": 540159
+     },
+     "launched": 1796920049.4080048,
+     "settled": true,
+     "rc": 0,
+     "reason": "exit_code",
+     "cost": 6.0,
+     "destroyed": true
+    }
+   ],
+   "result": "done"
+  },
+  "ticker_s2": {
+   "attempts": [
+    {
+     "job_id": "jobW3gtickers2_20261210-162730",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3g_dl/ticker_s2_a1",
+     "max_usd": 11.07,
+     "max_hours": 6.0,
+     "offers": [
+      59687728,
+      64656705,
+      56348543
+     ],
+     "hosts": {
+      "59687728": 654869,
+      "64656705": 670771,
+      "56348543": 397138
+     },
+     "launched": 1796920051.596707,
+     "settled": true,
+     "rc": 7,
+     "reason": "exit_code",
+     "cost": 5.577,
+     "destroyed": true
+    }
+   ],
+   "result": "failed_rc7"
+  },
+  "ticker_s3": {
+   "attempts": [
+    {
+     "job_id": "jobW3gtickers3_20261210-164254",
+     "local_dir": "/home/ubuntu/masterless/runs/s3/W3g_dl/ticker_s3_a1",
+     "max_usd": 12.18,
+     "max_hours": 6.0,
+     "offers": [
+      56348543,
+      64722052,
+      60247346
+     ],
+     "hosts": {
+      "56348543": 397138,
+      "64722052": 598965,
+      "60247346": 568479
+     },
+     "launched": 1796920975.6638474,
+     "settled": true,
+     "rc": 0,
+     "reason": "exit_code",
+     "cost": 5.08,
+     "destroyed": true
+    }
+   ],
+   "result": "done"
+  }
+ },
+ "instances_after": {
+  "count": 0,
+  "total_hourly_burn_rate": 0,
+  "instances": []
+ }
+}

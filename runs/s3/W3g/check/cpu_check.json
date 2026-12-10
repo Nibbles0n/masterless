@@ -1,0 +1,117 @@
+{
+ "checks": {
+  "builder_hashes_equal": true,
+  "builder_on_grid_one_g": true,
+  "builder_all_matrices": true,
+  "trainer_ran_2_steps": true,
+  "trainer_start_values_moved_0": true,
+  "trainer_carry_violations_0": true,
+  "trainer_fused_g_equal": true,
+  "trainer_losses_finite": true,
+  "negative_hash_differs": true,
+  "negative_trainer_counts_moved": true,
+  "in_run_check_stops_on_missing_gap": true,
+  "in_run_check_passes_good_with_gap": true,
+  "in_run_check_stops_bad": true,
+  "all_pass": true
+ },
+ "all_pass": true,
+ "code_hash": "b910be71e759053d",
+ "code_files": [
+  "s3e_rl.py",
+  "s3d_rl.py",
+  "s3f_gptq_start.py",
+  "runs/s3/jobs/w3/w3g_run.sh",
+  "runs/s3/jobs/w3/w3g_check.py",
+  "runs/s3/jobs/w3/w3_env.sh",
+  "runs/s3/jobs/w3/w3_lock.txt",
+  "runs/s3/jobs/w3/w3_settings.sh",
+  "runs/s3/jobs/w3/jobW3g_ticker_s1.sh",
+  "runs/s3/jobs/w3/jobW3g_ticker_s2.sh",
+  "runs/s3/jobs/w3/jobW3g_ticker_s3.sh"
+ ],
+ "builder": {
+  "sha256": "c27f965b034034199d480e2d4a6672de68b67844f3795375b3d73fdbd5bffddf",
+  "matrices": 31,
+  "values": 707584,
+  "gptq_info": {
+   "values": 707584,
+   "moved_by_projection": 30632,
+   "scales_clamped": 9,
+   "matrices": 31,
+   "rel_change_mean": 0.12035186420525273,
+   "share_moved_by_projection": 0.043290973227206944
+  },
+  "wall_s": [
+   9.8,
+   9.1
+  ]
+ },
+ "trainer_good": {
+  "start_values_moved": 0,
+  "start_values": 707584,
+  "start_carry_violations": 0,
+  "start_carry_ties": 0.004725940665701881,
+  "start_leftover_trimmed": 0.11371653400868306,
+  "start_requant_codes_changed": 0.0025777858176555717,
+  "fused_g_equal": true,
+  "steps_done": 2,
+  "carry_violations": 0
+ },
+ "trainer_good_rows": [
+  {
+   "step": 1,
+   "loss": -0.026873,
+   "changed": 0.0023078532018813314,
+   "prob_gap_mean": null
+  },
+  {
+   "step": 2,
+   "loss": 0.023754,
+   "changed": 0.0017694012301013025,
+   "prob_gap_mean": null
+  }
+ ],
+ "trainer_bad": {
+  "start_values_moved": 1,
+  "start_values": 707584,
+  "start_carry_violations": 0
+ },
+ "bad_start": {
+  "matrix": "model.layers.0.mlp.down_proj.weight",
+  "moved_by": 0.0019609725568443537,
+  "good_sha": "c27f965b034034199d480e2d4a6672de68b67844f3795375b3d73fdbd5bffddf",
+  "bad_sha": "3352ffb77a399dc1b286fdee657b441fbc81cd535ec8d3fa411b9a954912e8f3"
+ },
+ "in_run_good_cpu_log": {
+  "rc": 1,
+  "ok": false,
+  "fail": {
+   "check": "step1",
+   "why": "generator vs trainer gap above 0.01",
+   "step": 1,
+   "prob_gap_mean": null,
+   "changed": 0.0023078532018813314
+  },
+  "out": "w3g_check: FAIL {\"check\": \"step1\", \"why\": \"generator vs trainer gap above 0.01\", \"step\": 1, \"prob_gap_mean\": null, \"changed\": 0.0023078532018813314}"
+ },
+ "in_run_good_with_gap": {
+  "rc": 0,
+  "ok": true,
+  "fail": null,
+  "out": "w3g_check: start and step 1 passed"
+ },
+ "in_run_bad": {
+  "rc": 1,
+  "ok": false,
+  "fail": {
+   "check": "start",
+   "why": "start not GPTQ's values exactly, or carry out of range",
+   "start_values_moved": 1,
+   "start": "gptq",
+   "start_file": "/tmp/claude-1000/-home-ubuntu-masterless/d4f4c849-2111-4aa4-a80e-b1ff45a7ceba/scratchpad/w3g/start_bad.pt"
+  },
+  "out": "w3g_check: FAIL {\"check\": \"start\", \"why\": \"start not GPTQ's values exactly, or carry out of range\", \"start_values_moved\": 1, \"start\": \"gptq\", \"start_file\": \"/tmp/claude-1000/-home-ubuntu-masterless/d4f4c849-2111-4aa4-a80e-b1ff45a7ceba/scratchpad/w3g/start_bad.pt\"}"
+ },
+ "note": "tiny random Qwen3.5 (logs/w3cpu/tiny), 4 layers, CPU, --gen hf; the 4B GPU path is not tested here"
+}

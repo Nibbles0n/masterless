@@ -1,0 +1,38 @@
+{
+ "job_id": "jobW3copy4s2_20261209-172241",
+ "job_script": "runs/s3/jobs/w3/jobW3_copy4_s2.sh",
+ "status": "failed",
+ "exit_code": null,
+ "finish_reason": "instance gone for this run: interrupted (outbid) and not running again within 60 min",
+ "error": null,
+ "gpu_name": "RTX PRO 6000 WS",
+ "offer_id": 29220889,
+ "contract_id": 64965358,
+ "image": "pytorch/pytorch:2.13.0-cuda13.0-cudnn9-devel",
+ "dph": 1.2335555555555555,
+ "created": "2026-12-09T17:22:46+00:00",
+ "launched": "2026-12-09T17:29:17+00:00",
+ "ended": "2026-12-09T20:11:36+00:00",
+ "instance_hours": 2.814,
+ "paused_hours": 1.14,
+ "relaunches": 2,
+ "relaunch_log": [
+  {
+   "t": "2026-12-09T18:25:40+00:00",
+   "why": "machine ran again after 4 min interrupted",
+   "job_s": 16662,
+   "used_s": 3137
+  },
+  {
+   "t": "2026-12-09T18:57:47+00:00",
+   "why": "machine ran again after 4 min interrupted",
+   "job_s": 14992,
+   "used_s": 4807
+  }
+ ],
+ "est_cost_usd": 2.064,
+ "max_usd": 8.4,
+ "max_hours": 5.5,
+ "destroy_confirmed": true,
+ "pulled": []
+}

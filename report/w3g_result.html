@@ -1,0 +1,137 @@
+<title>Wave 3g Results</title>
+<meta name="claude:search" content="A results report for one round of a machine-learning experiment: a 4-billion-parameter model trained with 4-bit weights from a GPTQ starting point, compared with earlier runs. Charts of exam accuracy over training, final scores per seed, and pass/fail lines, with plain-words captions and a cost table.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* VOICE work report, same look as the Wave 3 report
+   IDEA a lab result sheet: verdict first, then the curve that carries it
+   PICTURE exam score over training, the GPTQ-start ticker in blue against Wave 3's runs
+   COLOUR white surface, ink, blue for the new run, orange and green for the references, grey for the old ticker
+   TYPE Space Grotesk + Inter
+   LAYOUT one reading column, charts at full column width; on a phone charts scroll inside their box */
+:root { --bg:#f7f8fa; --surface:#ffffff; --fg:#1a1d23; --muted:#5d6470; --line:#dde1e7; --grid:#e8ebf0; --mut:#9aa1ad;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --bad:#c62f30; --badbg:#fbe9e9; --ok:#0f7a2a; --okbg:#e5f4e8;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14161a; --surface:#1c1f24; --fg:#eceef2; --muted:#9aa1ad;
+  --line:#2e333b; --grid:#262a31; --mut:#6b7280; --s1:#338ced; --s2:#e76624; --s3:#00a888; --bad:#f07272; --badbg:#3a1f22; --ok:#4cc46a; --okbg:#1c3324; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#14161a; --surface:#1c1f24; --fg:#eceef2; --muted:#9aa1ad; --line:#2e333b; --grid:#262a31; --mut:#6b7280;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --bad:#f07272; --badbg:#3a1f22; --ok:#4cc46a; --okbg:#1c3324; color-scheme:dark }
+body { background:var(--bg); color:var(--fg); font:15px/1.6 var(--body); }
+main { max-width:760px; margin:0 auto; padding-block:32px 64px; padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px)); display:flex; flex-direction:column; gap:28px; }
+h1,h2 { font-family:var(--display); text-wrap:balance; margin:0; letter-spacing:-0.01em; }
+h1 { font-size:2rem; line-height:1.15; } h2 { font-size:1.25rem; }
+p { margin:0; max-width:65ch; } .muted { color:var(--muted); }
+.eyebrow { font:500 13px/1.3 var(--body); color:var(--muted); }
+section { display:flex; flex-direction:column; gap:12px; min-width:0; }
+.verdict { background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--s1); border-radius:6px; padding:16px 18px;
+  display:flex; flex-direction:column; gap:8px; }
+.pills { display:flex; flex-wrap:wrap; gap:6px; }
+.pill { display:inline-block; font:600 11px/1 var(--mono); text-transform:uppercase; letter-spacing:.06em; padding:4px 7px; border-radius:4px; }
+.fail { color:var(--bad); background:var(--badbg); } .pass { color:var(--ok); background:var(--okbg); }
+.fig { background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:14px; overflow-x:auto; }
+.fig svg { width:100%; min-width:520px; height:auto; display:block; font-family:var(--body); }
+.legend { display:flex; flex-wrap:wrap; gap:14px; font-size:13px; color:var(--muted); }
+.legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+.grid { stroke:var(--grid); stroke-width:1; } .zero { stroke:var(--muted); stroke-width:1; }
+.tick { fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+.lab { fill:var(--fg); font-size:13px; font-weight:500; }
+.ln { fill:none; } .dot { stroke:var(--surface); stroke-width:2; cursor:default; }
+.err { stroke-width:2.5; stroke-linecap:round; } .mean { stroke-width:3; stroke-linecap:round; }
+.seed { fill:var(--muted); } .thr { stroke:var(--bad); stroke-width:2; stroke-dasharray:4 3; }
+.failzone { fill:var(--badbg); }
+.tbl { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums; }
+th,td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th { font-weight:600; color:var(--muted); font-size:13px; }
+ul { margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; max-width:65ch; }
+#tip { position:fixed; pointer-events:none; background:var(--fg); color:var(--bg); font-size:13px; padding:6px 9px; border-radius:5px;
+  max-width:280px; z-index:20; }
+</style>
+<main>
+<header style="display:flex;flex-direction:column;gap:10px">
+  <div class="eyebrow">Stage 2, Wave 3g: Qwen3.5-4B, RL on MATH, ticker from a GPTQ start, 3 seeds</div>
+  <h1>A GPTQ start halves the ticker's gap, but not enough to pass</h1>
+  <p class="muted">The same 200 steps of reinforcement learning on maths problems as Wave 3, with the same seeds and
+  questions. The only change: the ticker started from GPTQ's 4-bit values, with GPTQ's leftover in its carry, instead
+  of plain rounding. Every model took the same exam in 4 bits: 500 problems (MATH-500). Finished 2026-12-10, $16.86.</p>
+</header>
+
+<div class="verdict">
+  <div class="pills"><span class="pill pass">W3g-C pass</span><span class="pill fail">W3g-A fail</span><span class="pill fail">W3g-S fail</span></div>
+  <p>The ticker reached <b>83.2%</b> (Wave 3: 81.7%). Its gap to 16-bit RL then GPTQ
+  (84.7%) shrank from 3.0 to <b>1.5 points</b>. With only three seeds that is still too
+  wide for the line, and the gain over Wave 3's ticker is not clear of chance. The decision rule needed a mean of 83.7
+  to rerun the fp32 copy from the same start; at 83.2, <b>4B is reported as it is</b>.</p>
+</div>
+
+<section>
+  <h2>Ahead from the first exam, then level with Wave 3's gain</h2>
+  <p class="muted">Mean of 3 seeds. The square at step 200 is 16-bit RL after rounding to 4 bits with GPTQ. Hover a
+  point for its number.</p>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Ticker, GPTQ start (this wave)</span><span><i style="background:var(--mut)"></i>Ticker, Wave 3</span><span><i style="background:var(--s2)"></i>fp32 copy, Wave 3</span><span><i style="background:var(--s3)"></i>16-bit RL, Wave 3</span></div>
+  <div class="fig"><svg viewBox="0 0 680 330" role="img" aria-label="Exam accuracy over training, mean of three seeds"><line x1="48" x2="510" y1="290.0" y2="290.0" class="grid"/><text x="40" y="294.0" class="tick" text-anchor="end">66%</text><line x1="48" x2="510" y1="240.2" y2="240.2" class="grid"/><text x="40" y="244.2" class="tick" text-anchor="end">70%</text><line x1="48" x2="510" y1="190.4" y2="190.4" class="grid"/><text x="40" y="194.4" class="tick" text-anchor="end">74%</text><line x1="48" x2="510" y1="140.5" y2="140.5" class="grid"/><text x="40" y="144.5" class="tick" text-anchor="end">78%</text><line x1="48" x2="510" y1="90.7" y2="90.7" class="grid"/><text x="40" y="94.7" class="tick" text-anchor="end">82%</text><line x1="48" x2="510" y1="40.9" y2="40.9" class="grid"/><text x="40" y="44.9" class="tick" text-anchor="end">86%</text><text x="48.0" y="310" class="tick" text-anchor="middle">0</text><text x="163.5" y="310" class="tick" text-anchor="middle">50</text><text x="279.0" y="310" class="tick" text-anchor="middle">100</text><text x="394.5" y="310" class="tick" text-anchor="middle">150</text><text x="510.0" y="310" class="tick" text-anchor="middle">200</text><text x="279" y="326" class="tick" text-anchor="middle">training step</text><path d="M48.0,255.1 L163.5,133.9 L279.0,114.8 L394.5,105.7 L510.0,94.9" class="ln" style="stroke:var(--mut);stroke-width:2"/><circle cx="48.0" cy="255.1" r="4" class="dot" style="fill:var(--mut)" data-tip="Ticker, Wave 3, step 0: 68.8% (mean of 3 seeds)"/><circle cx="163.5" cy="133.9" r="4" class="dot" style="fill:var(--mut)" data-tip="Ticker, Wave 3, step 50: 78.5% (mean of 3 seeds)"/><circle cx="279.0" cy="114.8" r="4" class="dot" style="fill:var(--mut)" data-tip="Ticker, Wave 3, step 100: 80.1% (mean of 3 seeds)"/><circle cx="394.5" cy="105.7" r="4" class="dot" style="fill:var(--mut)" data-tip="Ticker, Wave 3, step 150: 80.8% (mean of 3 seeds)"/><circle cx="510.0" cy="94.9" r="4" class="dot" style="fill:var(--mut)" data-tip="Ticker, Wave 3, step 200: 81.7% (mean of 3 seeds)"/><path d="M48.0,255.1 L163.5,98.2 L279.0,89.9 L394.5,89.9 L510.0,67.5" class="ln" style="stroke:var(--s2);stroke-width:2"/><circle cx="48.0" cy="255.1" r="4" class="dot" style="fill:var(--s2)" data-tip="fp32 copy, Wave 3, step 0: 68.8% (mean of 3 seeds)"/><circle cx="163.5" cy="98.2" r="4" class="dot" style="fill:var(--s2)" data-tip="fp32 copy, Wave 3, step 50: 81.4% (mean of 3 seeds)"/><circle cx="279.0" cy="89.9" r="4" class="dot" style="fill:var(--s2)" data-tip="fp32 copy, Wave 3, step 100: 82.1% (mean of 3 seeds)"/><circle cx="394.5" cy="89.9" r="4" class="dot" style="fill:var(--s2)" data-tip="fp32 copy, Wave 3, step 150: 82.1% (mean of 3 seeds)"/><circle cx="510.0" cy="67.5" r="4" class="dot" style="fill:var(--s2)" data-tip="fp32 copy, Wave 3, step 200: 83.9% (mean of 3 seeds)"/><path d="M48.0,213.6 L163.5,94.0 L279.0,60.8 L394.5,60.0 L510.0,56.7" class="ln" style="stroke:var(--s3);stroke-width:2"/><circle cx="48.0" cy="213.6" r="4" class="dot" style="fill:var(--s3)" data-tip="16-bit RL, step 0: 72.1% (mean of 3 seeds)"/><circle cx="163.5" cy="94.0" r="4" class="dot" style="fill:var(--s3)" data-tip="16-bit RL, step 50: 81.7% (mean of 3 seeds)"/><circle cx="279.0" cy="60.8" r="4" class="dot" style="fill:var(--s3)" data-tip="16-bit RL, step 100: 84.4% (mean of 3 seeds)"/><circle cx="394.5" cy="60.0" r="4" class="dot" style="fill:var(--s3)" data-tip="16-bit RL, step 150: 84.5% (mean of 3 seeds)"/><circle cx="510.0" cy="56.7" r="4" class="dot" style="fill:var(--s3)" data-tip="16-bit RL, step 200: 84.7% (mean of 3 seeds)"/><path d="M48.0,236.0 L163.5,94.9 L279.0,92.4 L394.5,71.6 L510.0,75.8" class="ln" style="stroke:var(--s1);stroke-width:3"/><circle cx="48.0" cy="236.0" r="5" class="dot" style="fill:var(--s1)" data-tip="Ticker, GPTQ start, step 0: 70.3% (mean of 3 seeds)"/><circle cx="163.5" cy="94.9" r="5" class="dot" style="fill:var(--s1)" data-tip="Ticker, GPTQ start, step 50: 81.7% (mean of 3 seeds)"/><circle cx="279.0" cy="92.4" r="5" class="dot" style="fill:var(--s1)" data-tip="Ticker, GPTQ start, step 100: 81.9% (mean of 3 seeds)"/><circle cx="394.5" cy="71.6" r="5" class="dot" style="fill:var(--s1)" data-tip="Ticker, GPTQ start, step 150: 83.5% (mean of 3 seeds)"/><circle cx="510.0" cy="75.8" r="5" class="dot" style="fill:var(--s1)" data-tip="Ticker, GPTQ start, step 200: 83.2% (mean of 3 seeds)"/><rect x="505.0" y="52.5" width="10" height="10" class="dot" style="fill:var(--surface);stroke:var(--s3);stroke-width:2" data-tip="16-bit RL after GPTQ rounding to 4 bits: 84.7%"/><text x="522.0" y="60.7" class="lab">16-bit RL 84.7</text><text x="522.0" y="75.7" class="lab">fp32 copy, Wave 3 83.9</text><text x="522.0" y="90.7" class="lab">Ticker, GPTQ start 83.2</text><text x="522.0" y="105.7" class="lab">Ticker, Wave 3 81.7</text></svg></div>
+  <p>The GPTQ start scored <b>70.3%</b> before training against 68.8% for plain rounding (the prediction held).
+  Both tickers then gained about the same, <b>+12.9</b> and +12.9
+  points, so the head start is most of the difference at the end.</p>
+</section>
+
+<section>
+  <h2>Final 4-bit score, every seed</h2>
+  <p class="muted">Dots are the three seeds; the tall tick is the mean and the bar is one standard error each side.
+  Seed 1 (81.4) pulls the mean down; seeds 2 and 3 are within 2 points of 16-bit RL then GPTQ.</p>
+  <div class="fig"><svg viewBox="0 0 680 276" role="img" aria-label="Final 4-bit exam score per seed"><line x1="200.0" x2="200.0" y1="8" y2="246" class="grid"/><text x="200.0" y="264" class="tick" text-anchor="middle">78%</text><line x1="291.2" x2="291.2" y1="8" y2="246" class="grid"/><text x="291.2" y="264" class="tick" text-anchor="middle">80%</text><line x1="382.4" x2="382.4" y1="8" y2="246" class="grid"/><text x="382.4" y="264" class="tick" text-anchor="middle">82%</text><line x1="473.6" x2="473.6" y1="8" y2="246" class="grid"/><text x="473.6" y="264" class="tick" text-anchor="middle">84%</text><line x1="564.8" x2="564.8" y1="8" y2="246" class="grid"/><text x="564.8" y="264" class="tick" text-anchor="middle">86%</text><line x1="656.0" x2="656.0" y1="8" y2="246" class="grid"/><text x="656.0" y="264" class="tick" text-anchor="middle">88%</text><text x="0" y="35.0" class="lab">Ticker, GPTQ start</text><text x="0" y="51.0" class="tick">83.2 ± 0.9</text><line x1="394.0" x2="480.2" y1="37.0" y2="37.0" class="err" style="stroke:var(--s1)"/><line x1="437.1" x2="437.1" y1="24.0" y2="50.0" class="mean" style="stroke:var(--s1)" data-tip="Ticker, GPTQ start: mean 83.20%, standard error 0.95"/><circle cx="355.0" cy="37.0" r="5" class="dot" style="fill:var(--s1)" data-tip="Ticker, GPTQ start, seed 1: 81.4%"/><circle cx="455.4" cy="37.0" r="5" class="dot" style="fill:var(--s1)" data-tip="Ticker, GPTQ start, seed 2: 83.6%"/><circle cx="501.0" cy="37.0" r="5" class="dot" style="fill:var(--s1)" data-tip="Ticker, GPTQ start, seed 3: 84.6%"/><text x="0" y="93.0" class="lab">Ticker, Wave 3 start</text><text x="0" y="109.0" class="tick">81.7 ± 0.7</text><line x1="333.6" x2="401.1" y1="95.0" y2="95.0" class="err" style="stroke:var(--mut)"/><line x1="367.4" x2="367.4" y1="82.0" y2="108.0" class="mean" style="stroke:var(--mut)" data-tip="Ticker, Wave 3 start: mean 81.67%, standard error 0.74"/><circle cx="391.5" cy="95.0" r="5" class="dot" style="fill:var(--mut)" data-tip="Ticker, Wave 3 start, seed 1: 82.2%"/><circle cx="409.8" cy="95.0" r="5" class="dot" style="fill:var(--mut)" data-tip="Ticker, Wave 3 start, seed 2: 82.6%"/><circle cx="300.3" cy="95.0" r="5" class="dot" style="fill:var(--mut)" data-tip="Ticker, Wave 3 start, seed 3: 80.2%"/><text x="0" y="151.0" class="lab">fp32 copy, Wave 3 start</text><text x="0" y="167.0" class="tick">83.9 ± 0.7</text><line x1="434.4" x2="501.0" y1="153.0" y2="153.0" class="err" style="stroke:var(--s2)"/><line x1="467.7" x2="467.7" y1="140.0" y2="166.0" class="mean" style="stroke:var(--s2)" data-tip="fp32 copy, Wave 3 start: mean 83.87%, standard error 0.73"/><circle cx="501.0" cy="146.0" r="5" class="dot" style="fill:var(--s2)" data-tip="fp32 copy, Wave 3 start, seed 1: 84.6%"/><circle cx="400.6" cy="153.0" r="5" class="dot" style="fill:var(--s2)" data-tip="fp32 copy, Wave 3 start, seed 2: 82.4%"/><circle cx="501.0" cy="160.0" r="5" class="dot" style="fill:var(--s2)" data-tip="fp32 copy, Wave 3 start, seed 3: 84.6%"/><text x="0" y="209.0" class="lab">16-bit RL then GPTQ</text><text x="0" y="225.0" class="tick">84.7 ± 0.5</text><line x1="482.3" x2="526.0" y1="211.0" y2="211.0" class="err" style="stroke:var(--s3)"/><line x1="504.2" x2="504.2" y1="198.0" y2="224.0" class="mean" style="stroke:var(--s3)" data-tip="16-bit RL then GPTQ: mean 84.67%, standard error 0.48"/><circle cx="473.6" cy="211.0" r="5" class="dot" style="fill:var(--s3)" data-tip="16-bit RL then GPTQ, seed 1: 84.0%"/><circle cx="546.6" cy="211.0" r="5" class="dot" style="fill:var(--s3)" data-tip="16-bit RL then GPTQ, seed 2: 85.6%"/><circle cx="491.8" cy="211.0" r="5" class="dot" style="fill:var(--s3)" data-tip="16-bit RL then GPTQ, seed 3: 84.4%"/></svg></div>
+  <div class="tbl"><table><thead><tr><th>Method</th><th>Seed 1</th><th>Seed 2</th><th>Seed 3</th><th>Mean ± SE</th></tr></thead><tbody><tr><td><b>Ticker, GPTQ start</b></td><td>81.4</td><td>83.6</td><td>84.6</td><td><b>83.20 ± 0.95</b></td></tr><tr><td>Ticker, Wave 3 start</td><td>82.2</td><td>82.6</td><td>80.2</td><td><b>81.67 ± 0.74</b></td></tr><tr><td>fp32 copy, Wave 3 start</td><td>84.6</td><td>82.4</td><td>84.6</td><td><b>83.87 ± 0.73</b></td></tr><tr><td>16-bit RL then GPTQ</td><td>84.0</td><td>85.6</td><td>84.4</td><td><b>84.67 ± 0.48</b></td></tr><tr><td>16-bit RL, unrounded</td><td>84.0</td><td>85.6</td><td>84.6</td><td><b>84.73 ± 0.47</b></td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>The pass lines</h2>
+  <p class="muted">For each seed, the GPTQ-start ticker's score minus the other method's. A line passes if the mean
+  minus two standard errors (the left end of the bar) is right of the dashed red mark. Small grey dots are single seeds.</p>
+  <div class="fig"><svg viewBox="0 0 680 230" role="img" aria-label="Pass lines: differences with their ranges"><line x1="220.0" x2="220.0" y1="8" y2="200" class="grid"/><text x="220.0" y="218" class="tick" text-anchor="middle">-6</text><line x1="292.7" x2="292.7" y1="8" y2="200" class="grid"/><text x="292.7" y="218" class="tick" text-anchor="middle">-4</text><line x1="365.3" x2="365.3" y1="8" y2="200" class="grid"/><text x="365.3" y="218" class="tick" text-anchor="middle">-2</text><line x1="438.0" x2="438.0" y1="8" y2="200" class="zero"/><text x="438.0" y="218" class="tick" text-anchor="middle">0</text><line x1="510.7" x2="510.7" y1="8" y2="200" class="grid"/><text x="510.7" y="218" class="tick" text-anchor="middle">+2</text><line x1="583.3" x2="583.3" y1="8" y2="200" class="grid"/><text x="583.3" y="218" class="tick" text-anchor="middle">+4</text><line x1="656.0" x2="656.0" y1="8" y2="200" class="grid"/><text x="656.0" y="218" class="tick" text-anchor="middle">+6</text><text x="0" y="37.0" class="lab">W3g-A vs 16-bit RL then GPTQ</text><text x="0" y="53.0" class="tick">low end must be above -2</text><rect x="220.0" y="23.0" width="145.3" height="32" class="failzone"/><line x1="365.3" x2="365.3" y1="21.0" y2="57.0" class="thr"/><line x1="322.8" x2="446.4" y1="39.0" y2="39.0" class="err" style="stroke:var(--bad)"/><circle cx="384.6" cy="39.0" r="5.5" class="dot" style="fill:var(--bad)" data-tip="W3g-A: mean -1.47 points, standard error 0.85; low end -3.17, needed above -2: FAIL"/><circle cx="343.5" cy="29.0" r="3" class="seed" data-tip="W3g-A, seed 1: -2.6 points"/><circle cx="365.3" cy="29.0" r="3" class="seed" data-tip="W3g-A, seed 2: -2.0 points"/><circle cx="445.3" cy="29.0" r="3" class="seed" data-tip="W3g-A, seed 3: +0.2 points"/><text x="0" y="99.0" class="lab">W3g-C vs 16-bit RL, unrounded</text><text x="0" y="115.0" class="tick">low end must be above -4</text><rect x="220.0" y="85.0" width="72.7" height="32" class="failzone"/><line x1="292.7" x2="292.7" y1="83.0" y2="119.0" class="thr"/><line x1="325.0" x2="439.8" y1="101.0" y2="101.0" class="err" style="stroke:var(--ok)"/><circle cx="382.4" cy="101.0" r="5.5" class="dot" style="fill:var(--ok)" data-tip="W3g-C: mean -1.53 points, standard error 0.79; low end -3.11, needed above -4: PASS"/><circle cx="343.5" cy="91.0" r="3" class="seed" data-tip="W3g-C, seed 1: -2.6 points"/><circle cx="365.3" cy="91.0" r="3" class="seed" data-tip="W3g-C, seed 2: -2.0 points"/><circle cx="438.0" cy="91.0" r="3" class="seed" data-tip="W3g-C, seed 3: +0.0 points"/><text x="0" y="161.0" class="lab">W3g-S vs ticker, Wave 3 start</text><text x="0" y="177.0" class="tick">low end must be above 0</text><rect x="220.0" y="147.0" width="218.0" height="32" class="failzone"/><line x1="438.0" x2="438.0" y1="145.0" y2="181.0" class="thr"/><line x1="383.1" x2="604.0" y1="163.0" y2="163.0" class="err" style="stroke:var(--bad)"/><circle cx="493.6" cy="163.0" r="5.5" class="dot" style="fill:var(--bad)" data-tip="W3g-S: mean +1.53 points, standard error 1.52; low end -1.52, needed above 0: FAIL"/><circle cx="408.9" cy="153.0" r="3" class="seed" data-tip="W3g-S, seed 1: -0.8 points"/><circle cx="474.3" cy="153.0" r="3" class="seed" data-tip="W3g-S, seed 2: +1.0 points"/><circle cx="597.9" cy="153.0" r="3" class="seed" data-tip="W3g-S, seed 3: +4.4 points"/></svg></div>
+  <div class="tbl"><table><thead><tr><th>Line</th><th>Comparison</th><th>Per seed</th><th>Mean ± SE</th><th>Low end</th><th>Needed</th><th></th></tr></thead><tbody><tr><td>W3g-A</td><td>vs 16-bit RL then GPTQ</td><td>-2.6, -2.0, +0.2</td><td>-1.47 ± 0.85</td><td>-3.17</td><td>above -2</td><td><span class='pill fail'>fail</span></td></tr><tr><td>W3g-C</td><td>vs 16-bit RL, unrounded</td><td>-2.6, -2.0, +0.0</td><td>-1.53 ± 0.79</td><td>-3.11</td><td>above -4</td><td><span class='pill pass'>pass</span></td></tr><tr><td>W3g-S</td><td>vs ticker, Wave 3 start</td><td>-0.8, +1.0, +4.4</td><td>+1.53 ± 1.52</td><td>-1.52</td><td>above 0</td><td><span class='pill fail'>fail</span></td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Other things measured</h2>
+  <ul>
+    <li><b>Against the fp32 copy</b> from Wave 3 (plain-rounding start): -3.2, +1.2, +0.0, mean
+    -0.7 ± 1.3. The ticker from a GPTQ start lands about level with it, but the two started from different
+    values, so this is not a like-for-like test.</li>
+    <li><b>Same start everywhere:</b> each machine built the GPTQ start itself and all three fingerprints matched. All
+    three passed the start check (0 values moved) and the step-1 check.</li>
+    <li><b>How much the 4-bit weights move:</b> 0.09% of values per step, against 0.11% for Wave 3's ticker.</li>
+    <li><b>Seed 2 crashed after finishing.</b> It trained all 200 steps and took its final exam (83.6%), then the
+    trainer crashed while writing its summary file. Step 160 had nothing to learn (every question's answers all right
+    or all wrong), so it had no timing, and the average broke. The result counts. The scoring script was changed to say
+    so before seed 1 finished, following the plan's rule (only a run that stops before step 200 counts as not learning).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Money</h2>
+  <p>Wave 3g cost <b>$16.86</b> (Vast credit $27.72 → $10.86). My last projection was $16.70, so <b>$0.16 over</b>.
+  Spent on Vast in total: $64.35. No machine is running.</p>
+  <div class="tbl"><table><thead><tr><th>Run</th><th>Attempts</th><th>Cost</th><th>End</th></tr></thead><tbody><tr><td>Ticker, seed 1</td><td>1</td><td>$6.00</td><td>finished</td></tr><tr><td>Ticker, seed 2</td><td>1</td><td>$5.58</td><td>exit 7 after step 200 (summary file)</td></tr><tr><td>Ticker, seed 3</td><td>1</td><td>$5.08</td><td>finished</td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Not tested</h2>
+  <ul>
+    <li>The fp32 copy from the same GPTQ start, since the decision rule did not call for it.</li>
+    <li>Only 3 seeds: the standard error is itself rough, and one seed moved W3g-A by about a point.</li>
+    <li>One task, one model size, one learning rate, 200 steps. The comparison runs are Wave 3's, not rerun.</li>
+  </ul>
+</section>
+<p class="muted" style="font-size:13px">Numbers from <code>runs/s3/W3g/w3g_summary.json</code> (made by <code>report/w3g_analysis.py</code>) and <code>runs/s3/W3/w3_summary.json</code>; write-up in <code>runs/s3/W3g/RESULT.md</code>.</p>
+</main>
+<div id="tip" hidden></div>
+<script>
+{
+const tip = document.getElementById('tip');
+document.querySelectorAll('[data-tip]').forEach(el => {
+  el.addEventListener('pointerenter', () => { tip.textContent = el.dataset.tip; tip.hidden = false; });
+  el.addEventListener('pointermove', e => { tip.style.left = Math.min(e.clientX + 12, innerWidth - 290) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+  el.addEventListener('pointerleave', () => { tip.hidden = true; });
+});
+}
+</script>

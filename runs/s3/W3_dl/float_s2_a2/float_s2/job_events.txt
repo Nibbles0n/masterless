@@ -1,0 +1,10 @@
+2026-12-09T19:08:56Z +0s env: start
+2026-12-09T19:08:56Z +0s env: gpu 'NVIDIA RTX PRO 6000 Blackwell Workstation Edition' driver 595.99.02
+2026-12-09T19:09:29Z +33s env: packages installed
+2026-12-09T19:10:21Z +85s env: nvcc release 13.0, FlashInfer sampler built in 41 s
+2026-12-09T19:11:18Z +142s env: model downloaded in 57 s
+2026-12-09T19:11:18Z +142s train attempt 1 start (limit 18758s)
+2026-12-09T22:18:51Z +11395s train attempt 1 exit 0: done: acc 0.716 -> 0.856, 53.29 s/step, 11080.8 s total
+2026-12-09T22:18:51Z +11395s rounding start (RTN and GPTQ, MATH-500 exams with the 4-bit kernel)
+2026-12-09T22:23:42Z +11686s rounding exit 0: }
+2026-12-09T22:23:42Z +11686s ALL DONE exit 0, 194 min

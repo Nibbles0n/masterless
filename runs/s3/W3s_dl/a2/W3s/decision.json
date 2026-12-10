@@ -1,0 +1,95 @@
+{
+ "go": false,
+ "lines": {
+  "W3s-E": "PASS",
+  "W3s-A": "FAIL",
+  "W3s-C": "FAIL",
+  "W3s-F": "FAIL",
+  "W3s-M": "FAIL",
+  "W3s-T": "FAIL"
+ },
+ "detail": {
+  "W3s-E": {
+   "ok": true,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 595.91.07, 97887 MiB, 600.00 W",
+   "env_s": 406
+  },
+  "W3s-A": {
+   "ok": false,
+   "exit": 1,
+   "steps": null,
+   "gap_max": null,
+   "changed_mean_2_6": null,
+   "carry_violations": null,
+   "fused_g_equal": null,
+   "step_s": null,
+   "exams": null,
+   "peak_gpu_gb": 33.25
+  },
+  "W3s-C": {
+   "ok": false,
+   "rung": 0,
+   "exits": {
+    "C_r0": 1
+   },
+   "resumes": [],
+   "gap_max": null,
+   "step_s": null,
+   "peak_gpu_gb": null
+  },
+  "W3s-F": {
+   "ok": false,
+   "rung": 0,
+   "exits": {
+    "F_r0": 1
+   },
+   "gap_max": null,
+   "step_s": null,
+   "peak_gpu_gb": 33.58,
+   "round_exit": null,
+   "round_s": null,
+   "gptq_s": null,
+   "rtn_acc": null,
+   "gptq_acc": null
+  },
+  "W3s-M": {
+   "ok": false,
+   "peaks_gb": {
+    "A": 33.25,
+    "C": null,
+    "F": 33.58
+   },
+   "card_gb": 95.59,
+   "limit_gb": 90.81
+  },
+  "W3s-T": {
+   "ok": false,
+   "projected_run_hours": null,
+   "step_s_used": null,
+   "slower_arm_step_s": null,
+   "exam_full_s": null,
+   "setup_s": null,
+   "env_s": 406,
+   "round_full_s": null,
+   "line_hours": 6.5,
+   "line_round_s": 2700
+  }
+ },
+ "notes": {
+  "bucket": {
+   "chosen": 0,
+   "A_step_s": null,
+   "B_step_s": null,
+   "B_clean": false,
+   "B_gap_max": null
+  }
+ },
+ "settings": {
+  "EXPECT_GPU": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "BUCKET": 0,
+  "TICKER_OPTS": "--micro-tokens 16384 --vllm-mem 0.35",
+  "COPY4_OPTS": "--micro-tokens 16384 --vllm-mem 0.35",
+  "FLOAT_OPTS": "--micro-tokens 16384 --vllm-mem 0.35",
+  "RUN_HOURS": null
+ }
+}

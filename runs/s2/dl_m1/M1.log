@@ -1,0 +1,16 @@
+Tesla T4, 15360 MiB
+torch 2.14.1+cu130
+data ready
+14:57:26 done q4_t4_m8_hysx0.5 s1: final val CE 3.3218 +- 0.0225 at step 305, 1542.6 s
+14:58:04 done q4_float_copy s1: final val CE 3.3158 +- 0.0224 at step 305, 1570.5 s; rounded to 4 bits: 3.3159
+15:21:46 done q4_t4_m8_hysx0.5_caut s1: final val CE 3.3218 +- 0.0224 at step 305, 1428.0 s
+15:22:51 done q4_float_copy_caut s1: final val CE 3.3142 +- 0.0224 at step 305, 1446.6 s; rounded to 4 bits: 3.3142
+15:45:41 done q4_t4_m8_hysx0.5 s2: final val CE 3.3216 +- 0.0224 at step 305, 1401.0 s
+15:47:26 done q4_float_copy s2: final val CE 3.3156 +- 0.0224 at step 305, 1432.4 s; rounded to 4 bits: 3.3157
+16:09:43 done q4_t4_m8_hysx0.5_caut s2: final val CE 3.3229 +- 0.0224 at step 305, 1409.5 s
+16:12:07 done q4_float_copy_caut s2: final val CE 3.3147 +- 0.0224 at step 305, 1438.8 s; rounded to 4 bits: 3.3147
+16:33:42 done q4_t4_m8_hysx0.5 s3: final val CE 3.3206 +- 0.0225 at step 305, 1406.2 s
+16:36:42 done q4_float_copy s3: final val CE 3.3160 +- 0.0224 at step 305, 1432.8 s; rounded to 4 bits: 3.3160
+16:57:50 done q4_t4_m8_hysx0.5_caut s3: final val CE 3.3231 +- 0.0225 at step 305, 1415.1 s
+16:59:49 done q4_float_copy_caut s3: final val CE 3.3143 +- 0.0224 at step 305, 1351.2 s; rounded to 4 bits: 3.3143
+ALL DONE, 12 of 12 result files

@@ -1,0 +1,296 @@
+<title>Wave 2d Result</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; status strip, the scores, the pass lines as a chart, training charts, verdict table, notes. */
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --ink: #14171c; --ink-2: #4a5160; --ink-3: #737b8a; --rule: #dde1e8;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #8a5cd6; --band: #e7ebf1;
+  --pass: #1f7a3a; --pass-bg: #e5f3e9; --fail: #c62f2f; --fail-bg: #fbe9e9; --open: #7a5c00; --open-bg: #fbf2d9;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121418; --panel: #1a1d23; --ink: #eef0f3; --ink-2: #b9bfca; --ink-3: #8c93a1; --rule: #2d323b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #a07ee8; --band: #252a33;
+  --pass: #6fcf8a; --pass-bg: #1d3325; --fail: #ef7373; --fail-bg: #3a1f22; --open: #e8c25a; --open-bg: #3a3120; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121418; --panel: #1a1d23; --ink: #eef0f3; --ink-2: #b9bfca; --ink-3: #8c93a1; --rule: #2d323b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #a07ee8; --band: #252a33;
+  --pass: #6fcf8a; --pass-bg: #1d3325; --fail: #ef7373; --fail-bg: #3a1f22; --open: #e8c25a; --open-bg: #3a3120; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 1.1rem; margin: 0 0 4px; font-weight: 600; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.lede { color: var(--ink-2); }
+.head { display: flex; flex-direction: column; gap: 10px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--mono); letter-spacing: .04em;
+  border-radius: 999px; padding: 3px 10px; width: fit-content; }
+.pill.pass { color: var(--pass); background: var(--pass-bg); }
+.pill.fail { color: var(--fail); background: var(--fail-bg); }
+.pill.open { color: var(--open); background: var(--open-bg); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.stat { background: var(--panel); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat b { font: 500 1.45rem var(--mono); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12.5px; color: var(--ink-3); }
+.stat.bad b { color: var(--fail); }
+.stat.good b { color: var(--pass); }
+section { display: flex; flex-direction: column; gap: 10px; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; position: relative; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--mono); font-size: 11px; fill: var(--ink-3); }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend i.ring { background: transparent !important; border: 2px solid var(--ink-3); width: 8px; height: 8px; }
+.legend i.dash { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--ink-3); vertical-align: 3px; }
+.legend i.solid { width: 18px; height: 0; border-radius: 0; border-top: 2px solid var(--ink-3); vertical-align: 3px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font: 12px/1.4 var(--mono);
+  padding: 6px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); z-index: 2; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 720px; }
+th, td { text-align: right; padding: 7px 12px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 500; color: var(--ink-3); font-size: 12px; }
+tr:last-child td { border-bottom: 0; }
+td.m { font-family: var(--mono); white-space: nowrap; }
+td .pill { white-space: nowrap; }
+td .pill { font-size: 11px; padding: 1px 8px; }
+ul { margin: 0; padding-left: 20px; max-width: 68ch; display: flex; flex-direction: column; gap: 6px; }
+.note { color: var(--ink-2); font-size: 14px; }
+code { font-family: var(--mono); font-size: .9em; }
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } h1 { font-size: 1.45rem; } }
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div class="eyebrow">Stage 2 · Wave 2d · 2026-12-07</div>
+    <h1>4-bit RL from the GPTQ start now trains, and the ticker passes its lines</h1>
+    <div class="pills" role="status">
+      <span class="pill pass">✓ W2d-G PASS</span>
+      <span class="pill pass">✓ W2d-A PASS</span>
+      <span class="pill fail">✕ W2d-A+ FAIL</span>
+      <span class="pill pass">✓ W2d-B PASS</span>
+      <span class="pill pass">✓ W2d-C PASS</span>
+      <span class="pill pass">✓ W2d-D PASS</span>
+    </div>
+    <p class="lede">The fixed GPTQ start keeps GPTQ's rounding leftover in the ticker's carry (and in the master copy), so weights sit spread across the gap as in P5 and small RL steps change 4-bit values from step 1. With that, RL directly on the 4-bit model ends level with "train in 16 bits, then round with GPTQ", within a point of a full fp32 master copy, and 7.9 points above standard QAT from the original weights. 3 seeds per arm, one A100.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat good"><span>Ticker (c2d), GPTQ start</span><b>71.92%</b><span>± 1.02, 3 seeds · start 51.71</span></div>
+    <div class="stat good"><span>W2d-A: ticker − 16-bit then GPTQ</span><b>+1.31</b><span>± 1.23 · needed (diff − 2 SE) above −2</span></div>
+    <div class="stat good"><span>W2d-C: ticker − 16-bit RL</span><b>−0.76</b><span>± 1.08 · needed above −4</span></div>
+    <div class="stat good"><span>W2d-D: ticker − standard QAT</span><b>+7.86</b><span>± 1.86 · needed above 0</span></div>
+  </div>
+
+  <section>
+    <h2>Exam score after 200 RL steps</h2>
+    <p class="note">GSM8K test set, 1,319 questions, greedy decoding. Filled dots are seeds; the dark bar is the mean; the hollow ring is where the run started. All 4-bit rows are in the final format (4-bit values with 8-bit block scales), except P5's, which used full-precision scales.</p>
+    <div class="legend"><span><i style="background:var(--s1)"></i>16-bit RL and its GPTQ rounding</span><span><i style="background:var(--s2)"></i>ticker</span><span><i style="background:var(--s3)"></i>fp32 master copy</span><span><i style="background:var(--s4)"></i>standard QAT</span><span><i class="ring"></i>start</span></div>
+    <div class="panel" id="dots"></div>
+  </section>
+
+  <section>
+    <h2>The pass lines, drawn</h2>
+    <p class="note">Each row is one registered comparison: the dot is the difference in exam points, the bar reaches 2 standard errors either side. A line passes when the left end of its bar (difference − 2 SE) is right of its threshold, the dashed tick. W2d-A+ asked for more: the left end above 0, and it is at −1.15.</p>
+    <div class="panel" id="forest"></div>
+  </section>
+
+  <section>
+    <h2>Why it works now: 4-bit values change from step 1</h2>
+    <p class="note">4-bit values that changed per step, per million weights (10-step average over 3 seeds, log scale). Wave 2b started every weight exactly on a grid value, so almost nothing changed (about 0.5 in a million). Wave 2d keeps GPTQ's leftover, and both GPTQ-start arms change values at P5's rate: about 1,000 in a million for the ticker, about 300 for the master copy.</p>
+    <div class="legend"><span><i style="background:var(--s2)"></i>ticker</span><span><i style="background:var(--s3)"></i>fp32 master copy</span><span><i style="background:var(--s4)"></i>standard QAT</span><span><i class="solid"></i>Wave 2d</span><span><i class="dash"></i>P5 (nearest start)</span><span>thin: Wave 2b (frozen)</span></div>
+    <div class="panel" id="changed"></div>
+  </section>
+
+  <section>
+    <h2>Training reward</h2>
+    <p class="note">Share of training answers that were correct (10-step average over 3 seeds). All three 4-bit arms climb like 16-bit RL. Standard QAT starts lower, because its 4-bit model starts at round-to-nearest (46.3%) rather than GPTQ (51.7%).</p>
+    <div class="legend"><span><i style="background:var(--s1)"></i>16-bit RL (a2b)</span><span><i style="background:var(--s2)"></i>ticker (c2d)</span><span><i style="background:var(--s3)"></i>fp32 master copy (d2d)</span><span><i style="background:var(--s4)"></i>standard QAT (e2d)</span></div>
+    <div class="panel" id="reward"></div>
+  </section>
+
+  <section>
+    <h2>Pass lines</h2>
+    <p class="note">The registered rule: a line passes if (difference − 2 × standard error over seeds) is above the threshold. The question-paired 95% interval (P5's method) is shown beside it; it does not decide.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>line</th><th>difference</th><th>− 2 SE</th><th>needed</th><th>paired 95%</th><th>verdict</th></tr></thead>
+      <tbody>
+        <tr><td>W2d-G: versions, GPTQ start 682 / 1,319, 10-step change rate within 3× of P5</td><td class="m">ok</td><td class="m">—</td><td class="m">all</td><td class="m">—</td><td><span class="pill pass">PASS</span></td></tr>
+        <tr><td>W2d-A: ticker − (16-bit RL, then GPTQ)</td><td class="m">+1.31</td><td class="m">−1.15</td><td class="m">&gt; −2</td><td class="m">[−0.05, +2.68]</td><td><span class="pill pass">PASS</span></td></tr>
+        <tr><td>W2d-A+ (stretch)</td><td class="m">+1.31</td><td class="m">−1.15</td><td class="m">&gt; 0</td><td class="m">same</td><td><span class="pill fail">FAIL</span></td></tr>
+        <tr><td>W2d-B: ticker − fp32 master copy</td><td class="m">+1.69</td><td class="m">−2.37</td><td class="m">&gt; −3</td><td class="m">[+0.27, +3.12]</td><td><span class="pill pass">PASS</span></td></tr>
+        <tr><td>W2d-C: ticker − 16-bit RL (6 seeds)</td><td class="m">−0.76</td><td class="m">−2.92</td><td class="m">&gt; −4</td><td class="m">[−1.98, +0.46]</td><td><span class="pill pass">PASS</span></td></tr>
+        <tr><td>W2d-D: ticker − standard QAT</td><td class="m">+7.86</td><td class="m">+4.14</td><td class="m">&gt; 0</td><td class="m">[+6.27, +9.45]</td><td><span class="pill pass">PASS</span></td></tr>
+        <tr><td>Prediction: ticker gains about +20, ends near 70</td><td class="m">+20.22</td><td class="m">—</td><td class="m">≈ +20</td><td class="m">[+17.75, +22.69]</td><td><span class="pill pass">right</span></td></tr>
+        <tr><td>Prediction: ticker and master copy within 2 points</td><td class="m">1.69</td><td class="m">—</td><td class="m">&lt; 2</td><td class="m">—</td><td><span class="pill pass">right</span></td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Also measured</h2>
+    <ul>
+      <li><b>Where the lead over standard QAT comes from.</b> From the same GPTQ start, the ticker and the master copy gain about the same (+20.2 and +18.5 points). Standard QAT gains about as much (+17.7) but starts 5.4 points lower. So the lead is mostly the better start, which the ticker keeps in 8 bits per weight instead of a 32-bit copy.</li>
+      <li><b>Memory:</b> peak 29.9 GB for the ticker, 31.3 GB for both master-copy arms. Optimizer and weight state per trained weight: 2.6 bytes against 8.6. The carry never left its range.</li>
+      <li><b>Speed:</b> 15.6–16.7 s per step for the ticker, 15.6–16.4 for the master copy, 16.8–20.3 for standard QAT.</li>
+      <li><b>One standard-QAT run drifted into very long answers.</b> Seed 3's cut-off training answers rose from 27% to 75%, and 99% of its exam answers hit the 1,024-token limit. It still scored 63.15 (between its other seeds) and is kept as registered.</li>
+      <li><b>Against P5</b> (full-precision scales, round-to-nearest start): the ticker is +3.34 ± 1.17 higher here. That mixes the better start with the different scale format.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Not tested, and what it cost</h2>
+    <p class="note">Not tested: a larger model, a task other than GSM8K, the GPTQ start with full-precision scales, and whether standard QAT's long-answer drift recurs (one run in three). Runs do not repeat bit-for-bit on this GPU, so the seed spread includes GPU noise. Spend: 104.1 of the 115-unit cap, one A100 for about 9.4 hours, stopped by its watcher. Numbers: <code>runs/s2/W2d/RESULT.md</code>.</p>
+  </section>
+</div>
+
+<script>
+const D = {"rows":[["16-bit RL","P5 (a) + Wave 2b (a2b), 6 seeds",[72.93,71.11,72.86,73.69,72.63,72.86],"--s1",54.66],["16-bit RL, then GPTQ","Wave 2b (a2b-GPTQ)",[71.95,69.67,70.2],"--s1",null],["Ticker","Wave 2d (c2d), GPTQ start",[70.36,71.57,73.84],"--s2",51.71],["Ticker","Wave 2b (c2b), GPTQ start, frozen",[55.57],"--s2",51.71],["Ticker","P5 (c), nearest start",[69.67,67.7,68.39],"--s2",48.14],["fp32 master copy","Wave 2d (d2d), GPTQ start",[70.81,72.93,66.94],"--s3",51.71],["fp32 master copy","Wave 2b (d2b), GPTQ start, frozen",[54.66],"--s3",51.71],["fp32 master copy","P5 (d), nearest start",[68.08,67.32,64.29],"--s3",48.14],["Standard QAT","Wave 2d (e2d), master = original weights",[67.1,61.94,63.15],"--s4",46.32]],"barA":68.61,"lines":[["W2d-A: ticker \u2212 (16-bit, then GPTQ)",1.314,1.231,-2,true],["W2d-A+ (stretch)",1.314,1.231,0,false],["W2d-B: ticker \u2212 fp32 master copy",1.693,2.029,-3,true],["W2d-C: ticker \u2212 16-bit RL",-0.758,1.079,-4,true],["W2d-D: ticker \u2212 standard QAT",7.859,1.862,0,true]],"reward":{"a2b":[0.40757,0.37632,0.37674,0.37924,0.37891,0.38456,0.39081,0.396,0.40437,0.40808,0.41498,0.42161,0.43125,0.43671,0.44687,0.45911,0.4625,0.46471,0.47083,0.4849,0.48945,0.50248,0.50391,0.51797,0.51823,0.51601,0.52435,0.54479,0.55247,0.55338,0.55768,0.56015,0.57539,0.58203,0.60104,0.61224,0.62435,0.61992,0.62865,0.63464,0.64167,0.64362,0.64674,0.64544,0.64023,0.64388,0.65118,0.65547,0.65586,0.65912,0.66355,0.67227,0.678,0.67827,0.68152,0.68647,0.681,0.68061,0.67097,0.67462,0.67683,0.68152,0.6767,0.67995,0.68138,0.6832,0.68437,0.6927,0.69752,0.68788,0.69296,0.69856,0.70468,0.70911,0.71705,0.71523,0.71887,0.72004,0.72616,0.73385,0.72434,0.71471,0.70728,0.71171,0.70129,0.69505,0.69596,0.69127,0.69543,0.69661,0.70156,0.70716,0.71718,0.71081,0.71862,0.72734,0.72552,0.72591,0.71888,0.71159,0.71732,0.71263,0.71042,0.70937,0.70976,0.70612,0.70416,0.70768,0.71249,0.71666,0.70169,0.70598,0.69908,0.70182,0.69661,0.69609,0.69414,0.69571,0.6935,0.69728,0.70834,0.706,0.71094,0.71575,0.71823,0.72018,0.72096,0.71471,0.71561,0.7121,0.7134,0.70976,0.70625,0.69205,0.69153,0.68672,0.68724,0.69245,0.69609,0.6987,0.6944,0.69739,0.70038,0.71341,0.7194,0.72005,0.71875,0.71041,0.7043,0.70326,0.70052,0.70274,0.69974,0.697,0.69245,0.69089,0.69636,0.69792,0.70377,0.71067,0.71809,0.71654,0.72213,0.72799,0.72929,0.73463,0.73476,0.74245,0.73854,0.73203,0.73021,0.72904,0.72552,0.72266,0.72266,0.72878,0.72878,0.725,0.72122,0.72461,0.72305,0.72539,0.7263,0.72148,0.71875,0.71771,0.72252,0.72317,0.72226,0.72057,0.71875,0.72188,0.72266,0.72683,0.7379,0.7362,0.72774,0.72644,0.74154,0.74415],"c2d":[0.39713,0.35742,0.35503,0.36003,0.36615,0.37217,0.38095,0.38704,0.40133,0.40364,0.41744,0.42708,0.44179,0.44895,0.45611,0.46953,0.47278,0.47838,0.48268,0.49804,0.49557,0.50846,0.5026,0.51302,0.51471,0.5082,0.5164,0.53047,0.53203,0.53046,0.53385,0.53893,0.55612,0.56732,0.58216,0.59205,0.60299,0.60481,0.61393,0.62408,0.63125,0.62617,0.63085,0.62526,0.622,0.63268,0.63724,0.63646,0.63607,0.63802,0.64075,0.65351,0.6582,0.66094,0.66263,0.6668,0.66355,0.6638,0.65977,0.65859,0.65885,0.66015,0.65807,0.66119,0.66809,0.66796,0.6677,0.67044,0.67252,0.66679,0.67604,0.68164,0.68698,0.68907,0.68699,0.68438,0.69063,0.69675,0.70235,0.7086,0.69987,0.68659,0.67657,0.67474,0.67031,0.66758,0.66536,0.66172,0.66302,0.66549,0.66914,0.67943,0.69049,0.69961,0.7082,0.71602,0.71641,0.71432,0.71263,0.70612,0.7121,0.71262,0.70612,0.69674,0.69752,0.69036,0.68854,0.69244,0.69609,0.69674,0.69024,0.69075,0.69492,0.69922,0.69648,0.70026,0.70247,0.70859,0.71041,0.71835,0.72109,0.72005,0.72252,0.72695,0.73073,0.73398,0.73333,0.72838,0.72669,0.72435,0.7289,0.72253,0.71758,0.70898,0.7099,0.70586,0.70612,0.70782,0.7112,0.71003,0.70535,0.70873,0.70912,0.7211,0.71615,0.71055,0.71029,0.69962,0.69102,0.68711,0.68555,0.68958,0.69062,0.68151,0.67943,0.68242,0.68359,0.68893,0.69401,0.70286,0.70598,0.70351,0.7043,0.7082,0.7099,0.71419,0.71406,0.71875,0.71536,0.71615,0.71719,0.71251,0.71029,0.71225,0.71668,0.72384,0.72761,0.72488,0.72046,0.71486,0.71369,0.72058,0.72592,0.71797,0.71329,0.70847,0.70912,0.71446,0.71849,0.71914,0.72253,0.72774,0.72018,0.72084,0.72969,0.72761,0.71706,0.70938,0.71654,0.71575],"d2d":[0.39713,0.36328,0.34939,0.34342,0.34557,0.34505,0.35417,0.36393,0.37486,0.37917,0.38646,0.39557,0.4082,0.41563,0.4237,0.4401,0.44088,0.44244,0.44466,0.45755,0.4595,0.46757,0.46549,0.47955,0.48138,0.475,0.48203,0.49688,0.50495,0.50651,0.50963,0.51055,0.52565,0.53203,0.54883,0.55847,0.57006,0.57149,0.57839,0.58491,0.59298,0.59545,0.60052,0.59804,0.59322,0.60364,0.60937,0.61106,0.61054,0.60988,0.61197,0.61848,0.62435,0.6263,0.62969,0.63229,0.62852,0.62669,0.62513,0.62969,0.63021,0.63802,0.63268,0.63958,0.644,0.64414,0.64596,0.65247,0.65377,0.64687,0.65143,0.65559,0.66067,0.66067,0.66042,0.65677,0.66041,0.66328,0.66732,0.67161,0.6681,0.6599,0.65873,0.65769,0.65286,0.65169,0.65573,0.64857,0.64961,0.65274,0.65703,0.66263,0.66471,0.66705,0.67096,0.67578,0.6707,0.67213,0.67161,0.66419,0.67083,0.66966,0.67097,0.66563,0.67084,0.66954,0.67136,0.67722,0.68373,0.69062,0.68073,0.68216,0.6806,0.6858,0.68333,0.68646,0.68529,0.69167,0.69141,0.69506,0.70117,0.70313,0.70625,0.71185,0.71328,0.71263,0.70755,0.69531,0.68737,0.68581,0.68646,0.67969,0.67526,0.66497,0.66693,0.66185,0.66888,0.67734,0.68593,0.6845,0.6819,0.68646,0.69101,0.70404,0.69909,0.70156,0.69948,0.69062,0.68437,0.6819,0.67956,0.67916,0.67487,0.66966,0.67005,0.66914,0.67174,0.6733,0.67604,0.68255,0.68333,0.68268,0.68451,0.68659,0.68763,0.69258,0.69141,0.69779,0.6961,0.69766,0.69923,0.69936,0.69831,0.6957,0.69623,0.6987,0.70716,0.7039,0.70169,0.69596,0.69556,0.69452,0.69986,0.697,0.69635,0.69583,0.69479,0.70039,0.69896,0.69675,0.69805,0.71029,0.70742,0.71068,0.71927,0.7194,0.7082,0.70325,0.71106,0.71861],"e2d":[0.26697,0.24873,0.24654,0.25554,0.26433,0.27236,0.28553,0.29769,0.30831,0.31277,0.32917,0.34154,0.3582,0.36875,0.37969,0.39583,0.39961,0.40599,0.41614,0.43202,0.43723,0.45325,0.45286,0.47018,0.47304,0.47539,0.48568,0.49909,0.50261,0.50339,0.50508,0.50521,0.52357,0.52904,0.54844,0.55169,0.55951,0.55807,0.56979,0.58151,0.59219,0.59323,0.59466,0.59023,0.58476,0.594,0.59869,0.6039,0.60064,0.60051,0.60064,0.60963,0.61588,0.62004,0.62408,0.62864,0.62851,0.62734,0.62213,0.62539,0.62721,0.63112,0.62799,0.63099,0.63294,0.6306,0.63216,0.6362,0.6405,0.63125,0.63412,0.6405,0.64454,0.64337,0.64336,0.64284,0.64558,0.65105,0.65482,0.65859,0.65013,0.63698,0.63177,0.63685,0.63268,0.63099,0.63295,0.62526,0.62565,0.62852,0.63815,0.64258,0.64883,0.64635,0.65391,0.65534,0.65221,0.65468,0.6552,0.6509,0.65403,0.65859,0.65716,0.65039,0.64778,0.64479,0.64219,0.64531,0.64675,0.64765,0.63919,0.63932,0.63893,0.64465,0.63749,0.64452,0.64335,0.64673,0.64452,0.6509,0.6552,0.65546,0.65533,0.65872,0.66549,0.66588,0.66419,0.65768,0.65521,0.65274,0.65691,0.64988,0.64818,0.63751,0.64584,0.64024,0.64649,0.65131,0.65781,0.6612,0.66028,0.66341,0.66484,0.68112,0.67448,0.67682,0.67421,0.6638,0.65703,0.65287,0.64779,0.64779,0.64583,0.63763,0.6349,0.63073,0.63516,0.6392,0.6444,0.64505,0.64675,0.64714,0.65105,0.65495,0.65912,0.66615,0.66576,0.6694,0.67266,0.67552,0.67773,0.67682,0.67604,0.67318,0.66588,0.66849,0.66888,0.66393,0.65157,0.64675,0.64051,0.63777,0.63881,0.63633,0.63881,0.63347,0.6366,0.64376,0.65143,0.64922,0.65208,0.66146,0.65586,0.66094,0.67226,0.67291,0.66431,0.66002,0.66015,0.66132]},"changed":{"c2d":[1722.41913,1583.89466,1510.90726,1461.45073,1423.02814,1389.87133,1362.88538,1340.03797,1320.00118,1302.95101,1242.9615,1207.97474,1180.26636,1156.87746,1137.79516,1122.6741,1110.40772,1098.07984,1087.45878,1076.84066,1068.83514,1064.24986,1058.16624,1052.70097,1047.48134,1042.46146,1035.12633,1031.63575,1024.86445,1021.58916,1018.78431,1016.68959,1015.38905,1013.43151,1010.39502,1008.52376,1010.91223,1010.25134,1011.93819,1011.78794,1011.43411,1009.00198,1008.47373,1008.72265,1009.69401,1011.14293,1008.1128,1008.12774,1010.00985,1010.95624,1010.81818,1011.34362,1012.59592,1014.0719,1013.20382,1012.35859,1012.91143,1013.95822,1012.21584,1010.97827,1011.1649,1011.79463,1011.08076,1010.21838,1011.60238,1011.10193,1012.3178,1010.87451,1010.49169,1012.45043,1012.31545,1011.42634,1009.01263,1008.56309,1006.73202,1006.73564,1006.04052,1005.33971,1004.9893,999.22159,996.11564,995.88461,997.40271,997.4618,998.02093,998.65462,996.75462,995.88883,995.89365,999.96253,1002.93196,1002.94234,1001.80585,1000.79912,1003.58427,1004.60842,1005.38894,1004.94697,1004.03355,1004.34182,1002.35661,1002.24756,1003.29616,1005.81792,1002.72564,1001.18583,1001.67469,1003.09326,1005.07833,1004.11889,1005.43041,1005.55172,1006.95301,1005.02534,1005.10787,1004.25788,1004.4007,1001.30091,1001.64602,1002.15914,1003.12762,1002.20234,1001.32469,999.83425,1000.63058,1000.43933,996.63733,997.0363,996.18598,995.71513,995.89901,996.49673,995.33123,997.16116,995.31804,995.42595,999.60623,1002.97563,1003.09761,1004.2203,1002.98347,1003.75147,1004.22727,1005.09715,1008.09023,1007.42955,1005.51334,1002.53091,1003.31177,1002.63434,996.70539,990.56141,987.9176,986.20925,985.27064,986.41785,988.91268,990.34766,991.1255,991.35627,996.1626,1004.29278,1008.35657,1011.83878,1014.66499,1015.18943,1014.51294,1017.60884,1016.88753,1019.04107,1020.4581,1019.04984,1018.25405,1016.84895,1016.10781,1014.62641,1014.8332,1012.30139,1010.29039,1007.79073,1010.05587,1011.5084,1012.122,1011.84916,1010.77953,1012.68823,1012.57683,1013.74434,1015.93224,1015.90899,1012.71422,1009.41642,1008.1404,1006.13008,1006.20752,1005.89188,1007.59982,1007.1399,1006.55383,1005.709],"d2d":[285.60576,290.3159,292.01969,293.22762,293.88539,294.1465,294.28909,294.4286,294.57633,294.81677,295.94488,296.07611,296.14751,296.06304,296.01314,296.00235,296.00832,296.11141,296.15977,296.20445,296.18804,296.22549,296.27171,296.33749,296.3395,296.53114,296.77136,296.87713,296.94673,296.9622,297.05216,297.13322,297.25031,297.30189,297.50285,297.49997,297.38971,297.4017,297.43901,297.43298,297.36686,297.3386,297.21018,297.17435,297.06368,297.07963,297.12478,296.99516,296.93139,296.84008,296.78703,296.72272,296.71422,296.73786,296.69848,296.5509,296.5085,296.49537,296.51808,296.54729,296.55553,296.59532,296.60242,296.47488,296.49678,296.5917,296.61019,296.62352,296.64207,296.66592,296.68903,296.78348,296.87612,296.89407,296.9267,296.90633,296.99851,297.19015,297.31535,297.37664,297.43867,297.41529,297.39888,297.74781,297.86363,298.01161,298.08784,298.09186,298.06948,298.18436,298.26133,298.26475,298.31746,298.20855,298.11095,298.12709,298.21792,298.17344,298.21149,298.07303,298.19347,298.23728,298.27473,298.21859,298.29228,298.41593,298.29261,298.35712,298.35511,298.42444,298.32691,298.23902,298.17532,298.25209,298.18115,297.97851,297.91367,297.81721,297.74065,297.8213,297.81112,297.87629,297.97115,297.91736,298.04986,298.14725,298.12495,298.21176,298.24412,298.17793,298.17545,298.18276,298.11892,298.23454,298.20473,298.20674,298.35062,298.35993,298.39651,298.42906,298.44474,298.46725,298.45291,298.34848,298.31974,298.33361,298.31157,298.24679,298.12454,297.97014,297.89425,297.83697,297.81225,297.83027,297.86296,297.8643,297.75197,297.84809,297.93739,298.02822,298.15442,298.29911,298.32175,298.31117,298.32832,298.31445,298.39798,298.30166,298.27928,298.37172,298.29449,298.1232,298.22255,298.27647,298.23902,298.18644,298.21471,298.28042,298.35906,298.31854,298.4505,298.59258,298.61703,298.67276,298.73218,298.93052,299.03522,299.11869,299.05786,299.14662,299.14012,299.199,299.2761,299.39286,299.47827,299.46561,299.43714,299.48825,299.61117,299.65813],"e2d":[1611.50135,1180.57972,988.17188,873.25536,797.56061,742.0939,700.18993,667.1727,640.4344,618.45154,498.70752,464.69802,445.00856,432.60539,423.21808,416.72028,411.66724,407.83141,404.73009,402.30994,400.3524,398.74547,397.24485,396.0123,395.09311,394.314,393.58425,392.92102,392.4984,391.91274,391.56944,391.26184,391.25333,391.02002,390.85094,390.55004,390.38017,390.32919,390.13051,389.99077,389.71044,389.50198,389.28943,389.18828,389.03763,388.93621,388.76332,388.58715,388.59853,388.57703,388.63732,388.60342,388.55881,388.6061,388.65494,388.72447,388.7027,388.5848,388.34251,388.18597,388.01053,388.14189,388.02553,387.92974,387.68531,387.62007,387.63835,387.73193,387.77608,387.68243,387.65838,387.56078,387.57666,387.48315,387.58496,387.53171,387.44878,387.40002,387.36786,387.50297,387.67071,387.64626,387.61618,387.73501,387.85097,387.96746,388.21912,388.34606,388.59324,388.74791,388.76272,388.91719,389.05297,389.0803,389.1639,389.2913,389.32239,389.31046,389.3045,389.28494,389.21929,389.08499,389.18091,389.14842,389.09215,389.0174,389.03133,389.04178,389.03924,389.15827,389.27998,389.38676,389.30484,389.45998,389.55309,389.4654,389.23283,389.22238,389.14574,389.01378,388.94566,388.94271,388.90721,388.80204,388.74383,388.88289,389.10602,389.09035,389.11774,389.02222,389.08726,389.01546,388.87197,388.89126,388.86427,388.90051,388.92328,388.85181,388.79467,388.82629,388.77611,388.90459,389.31609,389.3388,389.27268,389.20683,389.25734,389.23832,389.1576,389.36506,389.54934,389.50044,389.20871,389.17984,389.26773,389.18888,389.07407,389.21668,389.33277,389.22023,389.06529,389.1158,389.31683,389.3542,389.37256,389.5356,389.57318,389.5149,389.58772,389.58765,389.60654,389.46466,389.34295,389.29861,389.34074,389.26498,389.22037,389.21983,389.08525,389.02704,388.9474,389.07809,389.06556,389.10964,388.96126,388.86728,388.88276,388.91565,389.06831,389.12391,389.23684,389.17274,389.21574,389.15532,389.16544,389.30865,389.1935,389.23946,389.12525,389.02189],"c2b":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0002,0.0002,0.0002,0.0002,0.0006,0.0008,0.001,0.00121,0.00161,0.00221,0.00221,0.00241,0.00281,0.00382,0.00522,0.00643,0.00703,0.00784,0.00985,0.01025,0.01166,0.01387,0.01608,0.01829,0.01748,0.01889,0.0219,0.02452,0.02592,0.02874,0.03095,0.03316,0.03456,0.03657,0.041,0.04481,0.04863,0.05386,0.05908,0.0625,0.06571,0.07034,0.07496,0.07777,0.08079,0.08621,0.08742,0.08782,0.09083,0.09405,0.09787,0.10229,0.10912,0.11455,0.11696,0.12238,0.13103,0.13464,0.13846,0.14369,0.15373,0.16117,0.16559,0.17282,0.18126,0.18408,0.19071,0.20056,0.20679,0.21422,0.21824,0.22648,0.23331,0.24015,0.24758,0.25582,0.25883,0.27089,0.27953,0.28476,0.29219,0.29742,0.30586,0.31289,0.32374,0.33098,0.33841,0.33922,0.34886,0.3571,0.36233,0.37398,0.38423,0.39408,0.39991,0.40895,0.42121,0.43769,0.44874,0.46401,0.47024,0.47848,0.48391,0.49315,0.50441,0.51204,0.53194,0.53395,0.54058,0.54922,0.56791,0.58298,0.59504,0.61996,0.63845,0.65613,0.66738,0.69552,0.71401,0.73249,0.74777,0.75962,0.77329,0.77068,0.78796,0.7976,0.797,0.79278,0.81067,0.81871,0.82614,0.84684,0.86473,0.88321,0.88944,0.9005,0.93406,0.95596,0.96541,0.97807,0.99716,1.00741,1.02589,1.04257,1.05765,1.07955,1.08136,1.10166,1.12899,1.15089,1.16496,1.1746,1.19128,1.20475,1.22524,1.24373,1.26021,1.27388,1.28091,1.2994,1.31829,1.33557,1.34964,1.37034,1.37777,1.40611,1.42741,1.4463,1.45795,1.48267,1.51161,1.54175,1.55562,1.57873,1.60265,1.61691,1.64766,1.66836,1.68825,1.71478,1.72965,1.74553,1.77688,1.79757,1.83013,1.85525,1.86771],"d2b":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0002,0.0004,0.0004,0.0004,0.0004,0.0006,0.0008,0.001,0.00141,0.00181,0.00281,0.00301,0.00422,0.00462,0.00563,0.00764,0.00844,0.00945,0.01085,0.01306,0.01367,0.01628,0.01809,0.0209,0.02331,0.02653,0.02914,0.03276,0.03557,0.03778,0.0412,0.042,0.04401,0.04622,0.04642,0.04481,0.04763,0.04964,0.05185,0.05265,0.05546,0.0631,0.06692,0.06953,0.07596,0.08099,0.08521,0.08762,0.09043,0.09726,0.10068,0.10289,0.1045,0.11314,0.11676,0.12339,0.12902,0.14007,0.14549,0.1477,0.15333,0.15614,0.16639,0.168,0.17383,0.17905,0.18006,0.17503,0.18528,0.19031,0.19714,0.20478,0.20779,0.21342,0.22186,0.22588,0.23593,0.24256,0.2514,0.25944,0.26667,0.27531,0.28255,0.28737,0.29501,0.30023,0.30606,0.31932,0.31651,0.32776,0.33239,0.34042,0.34866,0.36635,0.36956,0.38041,0.38705,0.39046,0.40393,0.40855,0.42603,0.43829,0.44331,0.45135,0.46321,0.47587,0.48672,0.5022,0.51727,0.53455,0.53817,0.55022,0.56972,0.56992,0.57635,0.58378,0.58881,0.60448,0.60589,0.6079,0.61795,0.61976,0.61212,0.62599,0.63664,0.63965,0.65432,0.66055,0.67482,0.68507,0.69914,0.70476,0.7333,0.7546,0.77248,0.796,0.81167,0.81147,0.82433,0.84543,0.8605,0.88482,0.89005,0.89949,0.9214,0.93164,0.95234,0.97565,0.99274,0.99796,1.01042,1.01585,1.03152,1.03936,1.03775,1.04981,1.048,1.06669,1.07754,1.10025,1.1103,1.132,1.14767,1.16978,1.18988,1.20997,1.24052,1.26343,1.27307,1.28352,1.29859,1.30703,1.32412,1.33899,1.3629,1.37255,1.37536,1.38682,1.40711,1.41837,1.44228,1.46619,1.48368,1.48991,1.49835,1.51643],"P5c":[2258.6672,2014.75466,1900.91528,1813.88662,1744.78033,1696.69162,1650.85001,1615.94337,1584.81151,1557.67539,1459.52779,1408.51183,1364.57852,1331.56591,1307.11011,1281.65977,1264.17885,1242.87831,1225.38305,1211.50043,1200.2032,1189.75858,1181.86144,1172.74374,1160.83741,1151.14739,1140.1711,1135.96577,1130.36036,1122.27928,1117.30086,1112.37195,1108.37254,1106.80788,1106.81772,1107.23089,1110.46814,1108.83729,1106.59017,1106.46712,1105.16531,1103.71492,1101.54892,1098.98449,1097.80935,1096.41121,1093.0341,1090.89108,1092.35996,1092.00352,1088.85852,1087.30029,1086.14993,1087.34088,1085.64747,1086.32751,1083.05952,1085.65698,1083.73896,1084.44232,1087.0444,1087.60347,1088.10432,1087.70776,1085.77561,1083.58664,1085.35186,1082.92227,1081.94206,1081.57973,1083.08357,1084.51962,1084.56839,1082.5578,1086.67551,1087.02618,1088.67792,1090.8531,1092.90985,1091.42871,1086.52485,1086.57362,1086.64463,1087.80375,1085.5557,1086.877,1087.57279,1082.44137,1081.97287,1082.85669,1085.7178,1084.86406,1084.20726,1084.04395,1083.86289,1081.94367,1080.47131,1084.21557,1084.37285,1084.27016,1083.25961,1082.1104,1081.99719,1082.43702,1082.88255,1083.48911,1083.49641,1081.75557,1080.56429,1078.97631,1073.08883,1073.32703,1074.13535,1072.76167,1073.82373,1075.63765,1077.94365,1076.49863,1077.71443,1078.40371,1085.61987,1085.86142,1085.54732,1087.50948,1086.26106,1084.57274,1082.66156,1087.19257,1088.0238,1090.02448,1088.2318,1088.88726,1088.50242,1086.7155,1088.4278,1088.08684,1087.60367,1084.95155,1083.45313,1081.77319,1080.96098,1079.97528,1080.67414,1079.94915,1079.38245,1081.12007,1080.43869,1081.384,1080.57547,1080.37425,1078.128,1076.03582,1075.11415,1075.95992,1074.19149,1071.17115,1068.77699,1067.85821,1068.65796,1069.8134,1072.6843,1074.68658,1075.12688,1074.72282,1078.06001,1078.39521,1080.90578,1080.1339,1077.79092,1077.95343,1079.25296,1077.7086,1075.96441,1077.43288,1075.96126,1076.3392,1075.69298,1076.83108,1081.11666,1081.17346,1081.40563,1084.8437,1086.74899,1085.52408,1082.73002,1079.95672,1078.76986,1079.43925,1077.16179,1076.5482,1072.85304,1070.9251,1071.05425,1072.33195,1074.66896,1078.00434,1078.92373,1079.60283,1079.28867,1075.40621],"P5d":[1597.20448,1127.21884,918.25882,794.81467,713.10975,654.97253,611.39157,577.50303,550.56101,528.61539,401.74143,368.70102,351.1438,341.1731,335.05692,331.02355,328.32836,326.54847,325.29301,324.39513,323.71649,323.21182,322.9432,322.64773,322.28178,322.14037,322.0908,322.16214,322.09275,321.9853,322.02797,321.9569,321.92495,321.93942,321.97465,321.89574,321.70644,321.56858,321.65479,321.74341,321.69726,321.77128,321.75815,321.73544,321.79473,321.73397,321.94611,321.98276,321.88964,321.94779,321.96447,321.89085,321.98999,322.02603,322.01303,322.1318,322.08618,322.00111,321.95415,321.86962,321.84376,321.88777,321.75085,321.68969,321.54976,321.52678,321.48431,321.59899,321.7544,321.71521,321.75051,321.80946,321.70034,321.66926,321.67703,321.5791,321.58881,321.5109,321.40661,321.35442,321.30258,321.26064,321.42128,321.51921,321.62572,321.65982,321.68098,321.72908,321.77798,321.90867,322.00198,322.08792,322.13093,322.14781,322.16248,322.285,322.24842,322.25988,322.18003,322.19162,322.25097,322.23462,322.27709,322.35761,322.41964,322.38963,322.59963,322.60834,322.70467,322.78425,322.74888,322.83127,322.72228,322.67546,322.63641,322.68417,322.5167,322.60412,322.63091,322.55783,322.5019,322.45253,322.55482,322.57511,322.56125,322.56353,322.69643,322.55488,322.50478,322.59963,322.71907,322.72469,322.73314,322.70152,322.75444,322.76154,322.70788,322.78324,322.81693,322.76281,322.7259,322.67131,322.70246,322.71833,322.64284,322.55421,322.47604,322.48509,322.54638,322.57753,322.51717,322.65664,322.62582,322.64103,322.74446,322.81138,322.82477,322.82182,322.78659,322.83482,322.91286,322.88446,322.81988,322.82169,322.78331,322.81707,322.96075,323.00389,323.0398,323.02064,322.97087,322.97516,323.05742,322.98942,322.99472,323.03471,323.02881,323.0051,322.96792,322.88854,322.98038,322.985,323.01119,323.06498,323.03886,323.01113,323.02238,323.08039,323.06874,323.20224,323.16104,323.15046,323.19246,323.35919,323.5081,323.57522,323.62305,323.62492,323.77738,323.74007]}};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+function tip(panel) { const t = document.createElement("div"); t.className = "tip"; t.hidden = true; panel.appendChild(t); return t; }
+function place(panel, svg, t, x, y, html) {
+  const r = svg.getBoundingClientRect(), pr = panel.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+  t.innerHTML = html; t.hidden = false;
+  let left = r.left - pr.left + x * r.width / vb.width;
+  left = Math.max(70, Math.min(pr.width - 70, left));
+  t.style.left = left + "px"; t.style.top = (r.top - pr.top + y * r.height / vb.height) + "px";
+}
+
+function dots() {
+  const panel = document.getElementById("dots"); panel.innerHTML = "";
+  const W = Math.max(300, panel.clientWidth - 32), RH = 46, T = 26, B = 30, L = 4, R = 12, H = T + B + RH * D.rows.length;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Exam score per arm and seed; values in the pass-line table and RESULT.md" }, panel);
+  const x0 = 44, x1 = 76, X = v => L + (v - x0) / (x1 - x0) * (W - L - R);
+  for (let v = x0; v <= x1; v += (W < 500 ? 8 : 4)) {
+    if (v > x0) el("line", { x1: X(v), x2: X(v), y1: T, y2: H - B, stroke: css("--rule"), "stroke-width": 1 }, svg);
+    el("text", { x: X(v), y: H - B + 18, "text-anchor": v > x0 ? "middle" : "start" }, svg).textContent = v + "%";
+  }
+  el("line", { x1: X(D.barA), x2: X(D.barA), y1: T - 6, y2: H - B, stroke: css("--ink-2"), "stroke-width": 1.5, "stroke-dasharray": "4 3" }, svg);
+  el("text", { x: X(D.barA), y: T - 12, "text-anchor": "middle" }, svg).textContent = "W2d-A bar " + D.barA.toFixed(1);
+  const t = tip(panel);
+  D.rows.forEach(([grp, name, vals, col, start], k) => {
+    const y = T + RH * k + 30;
+    if (k) el("line", { x1: L, x2: W - R, y1: y - 30, y2: y - 30, stroke: css("--rule"), "stroke-width": 1, "stroke-dasharray": k % 2 ? "2 3" : "" }, svg);
+    const lab = el("text", { x: L, y: y - 15 }, svg);
+    const g1 = el("tspan", {}, lab); g1.textContent = grp + " · "; g1.style.fill = css("--ink-3");
+    const g2 = el("tspan", {}, lab); g2.textContent = name; g2.style.fill = css("--ink");
+    lab.style.paintOrder = "stroke"; lab.style.stroke = css("--panel"); lab.style.strokeWidth = "4px"; lab.style.strokeLinejoin = "round";
+    lab.style.fontFamily = "var(--sans)"; lab.style.fontSize = W < 500 ? "11.5px" : "12.5px";
+    const m = vals.reduce((a, b) => a + b) / vals.length;
+    if (start !== null) {
+      el("line", { x1: X(start), x2: X(m), y1: y, y2: y, stroke: css("--ink-3"), "stroke-width": 1 }, svg);
+      const ring = el("circle", { cx: X(start), cy: y, r: 5, fill: css("--panel"), stroke: css("--ink-3"), "stroke-width": 2 }, svg);
+      const h = el("circle", { cx: X(start), cy: y, r: 11, fill: "transparent" }, svg);
+      h.addEventListener("pointerenter", () => { ring.setAttribute("r", 7); place(panel, svg, t, X(start), y, `${name}<br>start ${start.toFixed(2)}%`); });
+      h.addEventListener("pointerleave", () => { ring.setAttribute("r", 5); t.hidden = true; });
+    }
+    if (vals.length > 1) el("rect", { x: X(m) - 1.5, y: y - 11, width: 3, height: 22, rx: 1.5, fill: css("--ink") }, svg);
+    vals.forEach((v, i) => {
+      const c = el("circle", { cx: X(v), cy: y, r: 6, fill: css(col), stroke: css("--panel"), "stroke-width": 2 }, svg);
+      const hit = el("circle", { cx: X(v), cy: y, r: 11, fill: "transparent" }, svg);
+      hit.addEventListener("pointerenter", () => { c.setAttribute("r", 8); place(panel, svg, t, X(v), y, `${grp} · ${name}<br>seed ${i + 1}: ${v.toFixed(2)}%${vals.length > 1 ? "<br>mean " + m.toFixed(2) + "%" : ""}`); });
+      hit.addEventListener("pointerleave", () => { c.setAttribute("r", 6); t.hidden = true; });
+    });
+  });
+}
+
+function lines(id, series, opts) {
+  const panel = document.getElementById(id); panel.innerHTML = "";
+  const W = Math.max(300, panel.clientWidth - 32), H = W < 500 ? 230 : 280, L = opts.L, R = W < 500 ? 12 : 96, T = 12, B = 32;
+  const n = series[0].v.length;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opts.aria }, panel);
+  const X = i => L + i / (n - 1) * (W - L - R), Y = v => T + (1 - opts.fy(v)) * (H - T - B);
+  for (const [v, lab] of opts.ticks) {
+    el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: css("--rule"), "stroke-width": 1 }, svg);
+    el("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = lab;
+  }
+  for (let s = 0; s <= 200; s += (W < 500 ? 100 : 50)) el("text", { x: X(Math.min(s, n - 1)), y: H - B + 18, "text-anchor": "middle" }, svg).textContent = s === 0 ? "step 0" : s;
+  const path = a => a.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+  const ends = [];
+  for (const s of series) {
+    el("path", { d: path(s.v), fill: "none", stroke: css(s.col), "stroke-width": s.thin ? 1 : 2, "stroke-opacity": s.thin ? 0.6 : 1, "stroke-linejoin": "round", "stroke-dasharray": s.dash ? "5 4" : "" }, svg);
+    ends.push({ s, y: Y(s.v[n - 1]) });
+  }
+  if (W >= 500) {  // direct labels at the right end, nudged apart
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
+    for (const e of ends) { const tx = el("text", { x: W - R + 8, y: e.y + 4 }, svg); tx.textContent = e.s.short; tx.style.fill = css("--ink-2"); }
+  }
+  const cross = el("line", { y1: T, y2: H - B, stroke: css("--ink-3"), "stroke-width": 1, visibility: "hidden" }, svg);
+  const marks = series.map(s => el("circle", { r: 4, fill: css(s.col), stroke: css("--panel"), "stroke-width": 2, visibility: "hidden" }, svg));
+  const t = tip(panel);
+  const hit = el("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent" }, svg);
+  hit.addEventListener("pointermove", ev => {
+    const r = svg.getBoundingClientRect(), vx = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((vx - L) / (W - L - R) * (n - 1))));
+    cross.setAttribute("visibility", "visible"); cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i));
+    series.forEach((s, k) => { marks[k].setAttribute("visibility", "visible"); marks[k].setAttribute("cx", X(i)); marks[k].setAttribute("cy", Y(s.v[i])); });
+    place(panel, svg, t, X(i), T + 10, `step ${i + 1}<br>` + series.map(s => `${s.name} ${opts.fmt(s.v[i])}`).join("<br>"));
+    t.style.transform = "translate(-50%, 0)";
+  });
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); marks.forEach(m => m.setAttribute("visibility", "hidden")); t.hidden = true; });
+}
+
+function forest() {
+  const panel = document.getElementById("forest"); panel.innerHTML = "";
+  const W = Math.max(300, panel.clientWidth - 32), RH = 46, T = 10, B = 30, L = 4, R = 12, H = T + B + RH * D.lines.length;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Each pass line: difference with a 2-standard-error bar and its threshold; values in the pass-line table" }, panel);
+  const x0 = -6, x1 = 12, X = v => L + (v - x0) / (x1 - x0) * (W - L - R);
+  for (let v = x0; v <= x1; v += 2) {
+    el("line", { x1: X(v), x2: X(v), y1: T, y2: H - B, stroke: v === 0 ? css("--ink-3") : css("--rule"), "stroke-width": 1 }, svg);
+    el("text", { x: X(v), y: H - B + 18, "text-anchor": "middle" }, svg).textContent = (v > 0 ? "+" : "") + v;
+  }
+  const t = tip(panel);
+  D.lines.forEach(([name, d, se, thr, ok], k) => {
+    const y = T + RH * k + 30, col = ok ? css("--pass") : css("--fail");
+    const lab = el("text", { x: L, y: y - 14 }, svg); lab.textContent = name;
+    lab.style.fill = css("--ink"); lab.style.fontFamily = "var(--sans)"; lab.style.fontSize = W < 500 ? "11.5px" : "12.5px";
+    lab.style.paintOrder = "stroke"; lab.style.stroke = css("--panel"); lab.style.strokeWidth = "4px";
+    el("line", { x1: X(thr), x2: X(thr), y1: y - 9, y2: y + 9, stroke: css("--ink-2"), "stroke-width": 2, "stroke-dasharray": "3 2" }, svg);
+    el("line", { x1: X(d - 2 * se), x2: X(d + 2 * se), y1: y, y2: y, stroke: col, "stroke-width": 3, "stroke-linecap": "round" }, svg);
+    const c = el("circle", { cx: X(d), cy: y, r: 6, fill: col, stroke: css("--panel"), "stroke-width": 2 }, svg);
+    const hit = el("rect", { x: X(d - 2 * se) - 6, y: y - 12, width: X(d + 2 * se) - X(d - 2 * se) + 12, height: 24, fill: "transparent" }, svg);
+    hit.addEventListener("pointerenter", () => { c.setAttribute("r", 8); place(panel, svg, t, X(d), y, `${name}<br>difference ${d.toFixed(2)} ± ${se.toFixed(2)}<br>diff − 2 SE ${(d - 2 * se).toFixed(2)}, needed above ${thr}`); });
+    hit.addEventListener("pointerleave", () => { c.setAttribute("r", 6); t.hidden = true; });
+  });
+}
+
+function changed() {
+  const lo = -1, hi = 4, floor = 10 ** lo;  // per million, log10 axis 0.1 .. 10,000; zero drawn at the floor
+  const c = v => Math.max(v, floor);
+  const S = [{ v: D.changed.c2d.map(c), col: "--s2", name: "ticker (c2d)", short: "c2d" },
+             { v: D.changed.d2d.map(c), col: "--s3", name: "master (d2d)", short: "d2d" },
+             { v: D.changed.e2d.map(c), col: "--s4", name: "std QAT (e2d)", short: "e2d" },
+             { v: D.changed.P5c.map(c), col: "--s2", dash: 1, name: "P5 ticker", short: "P5 ticker" },
+             { v: D.changed.P5d.map(c), col: "--s3", dash: 1, name: "P5 master", short: "P5 master" },
+             { v: D.changed.c2b.map(c), col: "--s2", thin: 1, name: "ticker (c2b)", short: "c2b" },
+             { v: D.changed.d2b.map(c), col: "--s3", thin: 1, name: "master (d2b)", short: "d2b" }];
+  lines("changed", S, { L: 58, aria: "4-bit values changed per step per million weights: Wave 2d about 300 to 1,000 like P5, Wave 2b under 2",
+    fy: v => (Math.log10(v) - lo) / (hi - lo),
+    ticks: [[0.1, "0"], [1, "1"], [10, "10"], [100, "100"], [1000, "1,000"], [10000, "10,000"]],
+    fmt: v => v <= floor ? "0" : v >= 10 ? Math.round(v).toLocaleString("en") : v.toPrecision(2) });
+}
+
+function reward() {
+  const S = [{ v: D.reward.a2b, col: "--s1", name: "16-bit (a2b)", short: "16-bit" },
+             { v: D.reward.c2d, col: "--s2", name: "ticker (c2d)", short: "c2d" },
+             { v: D.reward.d2d, col: "--s3", name: "master (d2d)", short: "d2d" },
+             { v: D.reward.e2d, col: "--s4", name: "std QAT (e2d)", short: "e2d" }];
+  const y0 = 0.2, y1 = 0.8;
+  lines("reward", S, { L: 40, aria: "Training reward over 200 steps; all arms climb to about 0.65 to 0.73",
+    fy: v => (v - y0) / (y1 - y0), ticks: [[0.2, "0.2"], [0.3, "0.3"], [0.4, "0.4"], [0.5, "0.5"], [0.6, "0.6"], [0.7, "0.7"], [0.8, "0.8"]], fmt: v => v.toFixed(3) });
+}
+function draw() { dots(); forest(); changed(); reward(); }
+draw();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>

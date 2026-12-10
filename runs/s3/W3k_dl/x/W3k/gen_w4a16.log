@@ -1,0 +1,418 @@
+(MainProcess pid=4443) INFO 12-08 05:58:12 [api_utils.py:286] non-default args: {'dtype': 'bfloat16', 'seed': 1, 'max_model_len': 3072, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.8, 'max_num_seqs': 256, 'disable_log_stats': True, 'language_model_only': True, 'generation_config': 'vllm', 'model': '/content/fp4t/w4a16'}
+(MainProcess pid=4443) WARNING 12-08 05:58:12 [arg_utils.py:1945] The global random seed is set to 1. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+(MainProcess pid=4443) INFO 12-08 05:58:12 [model.py:733] Resolved architecture: Qwen3_5ForConditionalGeneration
+(MainProcess pid=4443) INFO 12-08 05:58:12 [model.py:2152] Using max model len 3072
+(MainProcess pid=4443) INFO 12-08 05:58:14 [model.py:951] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(MainProcess pid=4443) INFO 12-08 05:58:14 [model.py:1008] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(MainProcess pid=4443) INFO 12-08 05:58:14 [scheduler.py:307] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(MainProcess pid=4443) INFO 12-08 05:58:14 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=4443) INFO 12-08 05:58:14 [compilation.py:317] Enabled custom fusions: act_quant
+(MainProcess pid=4443) INFO 12-08 05:58:16 [core.py:133] Initializing a V1 LLM engine (v0.32.0) with config: model='/content/fp4t/w4a16', speculative_config=None, tokenizer='/content/fp4t/w4a16', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=3072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=modelopt_fp4, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=1, served_model_name=/content/fp4t/w4a16, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(MainProcess pid=4443) INFO 12-08 05:58:16 [parallel_state.py:1906] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_c0414b7e1d3b43fd927ad1e7e2934a75 backend=nccl
+(MainProcess pid=4443) INFO 12-08 05:58:16 [parallel_state.py:2350] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(MainProcess pid=4443) INFO 12-08 05:58:16 [gpu_worker.py:518] Using V2 Model Runner
+(MainProcess pid=4443) WARNING 12-08 05:58:16 [flashinfer.py:143] FlashInfer's precompiled kernels are missing or do not match flashinfer-python 0.7.0.post1 (flashinfer-cubin not installed, flashinfer-jit-cache not installed). FlashInfer then downloads and compiles kernels at startup, which can take several minutes, or fails to import mismatched ones. Run `vllm download-kernels` in this Python environment to install them.
+(MainProcess pid=4443) INFO 12-08 05:58:17 [model_runner.py:392] Loading model from scratch...
+(MainProcess pid=4443) INFO 12-08 05:58:17 [cuda.py:565] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(MainProcess pid=4443) INFO 12-08 05:58:17 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(MainProcess pid=4443) INFO 12-08 05:58:17 [__init__.py:1196] Using MarlinNvFp4LinearKernel for NVFP4 GEMM
+(MainProcess pid=4443) INFO 12-08 05:58:17 [qwen_gdn_linear_attn.py:221] Using FlashInfer GDN prefill kernel (requested=auto, head_k_dim=128).
+(MainProcess pid=4443) INFO 12-08 05:58:17 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(MainProcess pid=4443) INFO 12-08 05:58:17 [flash_attn.py:1117] Using FlashAttention version 2
+(MainProcess pid=4443) INFO 12-08 05:58:17 [base_loader.py:82] Initializing model took 0.609397 seconds
+(MainProcess pid=4443) INFO 12-08 05:58:17 [weight_utils.py:1108] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 3.90 GiB. Available RAM: 172.16 GiB.
+(MainProcess pid=4443) INFO 12-08 05:58:17 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  5.64it/s]
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.0.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.1.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.10.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.12.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.13.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.14.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.16.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.17.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.18.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.2.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.20.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.21.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.22.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.24.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.25.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.26.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.28.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.29.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.30.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.4.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.5.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.6.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.8.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [utils.py:333] Attempted to load weight layers.9.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  6.59it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  6.43it/s]
+
+(MainProcess pid=4443) INFO 12-08 05:58:18 [default_loader.py:501] Loading weights took 0.32 seconds
+(MainProcess pid=4443) WARNING 12-08 05:58:18 [marlin.py:34] Your GPU does not have native support for FP4 computation but FP4 quantization is being used. Weight-only FP4 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads.
+(MainProcess pid=4443) INFO 12-08 05:58:20 [model_runner.py:424] Model loading took 3.09 GiB memory and 3.309878 seconds
+(MainProcess pid=4443) INFO 12-08 05:58:20 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(MainProcess pid=4443) INFO 12-08 05:58:20 [torch_utils.py:295] Reducing Torch threads from 24 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(MainProcess pid=4443) INFO 12-08 05:58:20 [interface.py:1096] Setting attention block size to 528 tokens to ensure that attention page size is >= mamba page size.
+(MainProcess pid=4443) INFO 12-08 05:58:20 [interface.py:1120] Padding mamba page size by 0.76% to ensure that mamba page size and attention page size are exactly equal.
+(MainProcess pid=4443) INFO 12-08 05:58:20 [utils.py:347] Using LBNHC KV cache layout.
+(MainProcess pid=4443) INFO 12-08 05:58:21 [monitor.py:40] [backbone] Starting torch.compile
+(MainProcess pid=4443) INFO 12-08 05:58:25 [backends.py:1104] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/54a144dc83/rank_0_0/backbone for vLLM's torch.compile
+(MainProcess pid=4443) INFO 12-08 05:58:25 [backends.py:1166] [backbone] Dynamo bytecode transform time: 4.13 s
+(MainProcess pid=4443) INFO 12-08 05:58:34 [backends.py:398] [backbone] Compiling a graph for compile range (1, 16384) takes 8.22 s
+(MainProcess pid=4443) INFO 12-08 05:58:36 [backends.py:927] collected artifacts: 33 entries, 12 artifacts, 26364933 bytes total
+(MainProcess pid=4443) INFO 12-08 05:58:36 [decorators.py:743] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/0d33d5873906c3f98044e5d4d35e01890d21f7a9117f38afe4d5e336365793dd/rank_0_0/model
+(MainProcess pid=4443) INFO 12-08 05:58:36 [monitor.py:62] [backbone] torch.compile took 15.60 s in total
+(MainProcess pid=4443) INFO 12-08 05:58:44 [monitor.py:91] [backbone] Initial profiling/warmup run took 8.22 s
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:03<03:19,  4.00s/it]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:04<01:33,  1.90s/it]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:04<00:55,  1.15s/it]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:04<00:36,  1.28it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:05<00:26,  1.73it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:05<00:20,  2.22it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:05<00:16,  2.75it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:05<00:13,  3.30it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:05<00:10,  3.88it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:05<00:09,  4.48it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:06<00:07,  5.13it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:06<00:06,  5.87it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:06<00:04,  7.46it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:06<00:03,  9.43it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:07<00:05,  5.92it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:07<00:02, 10.34it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:07<00:01, 14.96it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:07<00:01, 19.40it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:07<00:00, 23.51it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:07<00:00, 27.18it/s]Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:07<00:00, 31.34it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:07<00:00, 34.72it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:08<00:00,  6.37it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 45.78it/s]
+(MainProcess pid=4443) INFO 12-08 05:58:56 [model_runner.py:1127] Graph capturing finished in 9 secs, took 0.35 GiB
+(MainProcess pid=4443) INFO 12-08 05:58:56 [gpu_worker.py:759] Available KV cache memory: 70.34 GiB
+(MainProcess pid=4443) INFO 12-08 05:58:56 [gpu_worker.py:774] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.8000 is equivalent to --gpu-memory-utilization=0.7956 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.8044. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(MainProcess pid=4443) INFO 12-08 05:58:56 [kv_cache_utils.py:2327] GPU KV cache size: 1,489,920 tokens, Maximum concurrency for 3,072 tokens per request: 485.00x
+(MainProcess pid=4443) INFO 12-08 05:58:56 [kv_cache_utils.py:853] kv cache group sizes (3072, 3072, 3072, 528)
+(MainProcess pid=4443) INFO 12-08 05:58:56 [kv_cache_utils.py:854] kv lcm block sizes 33792
+(MainProcess pid=4443) INFO 12-08 05:58:57 [kernel_warmup.py:176] JIT kernel warmup starting.
+(MainProcess pid=4443) INFO 12-08 05:58:57 [kernel_warmup.py:189] JIT kernel warmup finished in 0.00s.
+(MainProcess pid=4443) INFO 12-08 05:58:57 [qwen_triton_warmup.py:296] Warming up Qwen GDN Triton kernels for model_type=qwen3_5_text.
+(MainProcess pid=4443) INFO 12-08 05:58:57 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(MainProcess pid=4443) INFO 12-08 05:58:57 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=4443) INFO 12-08 05:58:57 [kernel_warmup.py:460] Using FlashInfer autotune cache file: /root/.cache/vllm/flashinfer_autotune_cache/0.7.0.post1/120f/3842f2887fecbb5f31d3ba9de466c7d18ea23ea719f3c32b7227bc466dc99c35/autotune_configs_dp0_rank0.json
+2026-12-08 05:58:57,564 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(MainProcess pid=4443) INFO 12-08 05:58:57 [kernel_warmup.py:367] Running FlashInfer autotune with 16384 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384).
+2026-12-08 05:58:57,679 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:13,  3.60it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:13,  3.70it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:12,  3.84it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:01<00:11,  4.01it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:01<00:10,  4.19it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:01<00:10,  4.40it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:01<00:09,  4.65it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:01<00:08,  4.96it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:01<00:07,  5.28it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:02<00:07,  5.65it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:02<00:06,  6.11it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:02<00:05,  6.68it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:02<00:05,  7.42it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:02<00:03,  9.14it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:02<00:02, 13.61it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:02<00:01, 19.53it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:02<00:01, 24.40it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:03<00:00, 28.19it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:03<00:00, 31.23it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:03<00:00, 34.30it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:03<00:00, 37.01it/s]Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:03<00:00, 39.12it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:03<00:00, 14.30it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  14%|█▍        | 5/35 [00:00<00:00, 46.38it/s]Capturing CUDA graphs (FULL):  29%|██▊       | 10/35 [00:00<00:00, 48.00it/s]Capturing CUDA graphs (FULL):  46%|████▌     | 16/35 [00:00<00:00, 49.52it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 22/35 [00:00<00:00, 51.16it/s]Capturing CUDA graphs (FULL):  80%|████████  | 28/35 [00:00<00:00, 53.38it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:00<00:00, 55.85it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:00<00:00, 53.11it/s]
+(MainProcess pid=4443) INFO 12-08 05:59:04 [model_runner.py:1127] Graph capturing finished in 5 secs, took 0.16 GiB
+(MainProcess pid=4443) INFO 12-08 05:59:04 [gpu_worker.py:971] CUDA graph pool memory: 0.16 GiB (actual), 0.42 GiB (estimated), difference: 0.26 GiB (159.8%).
+(MainProcess pid=4443) INFO 12-08 05:59:04 [gpu_worker.py:1034] Free memory on device (94.43/94.97 GiB) on startup. Desired GPU memory utilization is (0.8, 75.98 GiB). Actual usage is 3.76 GiB for consumed memory (weights + non-torch), 1.88 GiB for peak activation, and 0.16 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=75193431757` (70.03 GiB) to fit into requested memory, or `--kv-cache-memory=95002946048` (88.48 GiB) to fully utilize gpu memory. Current kv cache memory in use is 70.34 GiB.
+(MainProcess pid=4443) INFO 12-08 05:59:05 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(MainProcess pid=4443) INFO 12-08 05:59:05 [core.py:395] init engine (profile, create kv cache, warmup model) took 45.58 s (compilation: 15.60 s)
+(MainProcess pid=4443) INFO 12-08 05:59:06 [hf.py:648] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(MainProcess pid=4443) WARNING 12-08 05:59:07 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topk_log_softmax_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+vs trainer A {'mean_abs': 0.023544, 'p99_abs': 0.24007, 'max_abs': 1.48555, 'n': 4357}
+step {'s': 37.42, 'answers': 256, 'tokens': 265124, 'tok_per_s': 7086, 'mean_len': 1035.6, 'truncated': 0.332, 'reward': 0.6523}
+fixed {'s': 32.17, 'tokens': 262144, 'tok_per_s': 8148}
+exam {'acc': 0.81, 'se': 0.0392, 'n': 100, 's': 20.1, 'correct': '1111011110100111110111011010111111111111111011111111111111110011011111101111111101011111011111010110', 'mean_len': 960.1}
+(MainProcess pid=4443) INFO 12-08 06:01:10 [inplace.py:91] Reloading weights inplace...
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:208] Allocating 10.6 MB of device memory to buffers to load ['MergedColumnParallelLinear', 'MergedColumnParallelLinear'] layers. This extra memory usage can be avoided by ordering weights by their parent layer when reloading.
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] VocabParallelEmbedding: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [modelopt.py:2512] Dropping input_scale from a weight-only W4A16 NVFP4 checkpoint (deprecated).
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=4443) INFO 12-08 06:01:10 [inplace.py:113] Reloading and processing weights took 0.21 seconds
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] VocabParallelEmbedding: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] QwenGatedDeltaNetAttention: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ColumnParallelLinear: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] RMSNormGated: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] GemmaRMSNorm: Failed to load weights
+(MainProcess pid=4443) WARNING 12-08 06:01:10 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=4443) INFO 12-08 06:01:10 [inplace.py:113] Reloading and processing weights took 0.18 seconds
+refresh {'to_B_s': 0.208, 'vs_trainer_B': {'mean_abs': 0.021446, 'p99_abs': 0.2066, 'max_abs': 1.57296, 'n': 4357}, 'B_vs_A_moved': {'mean_abs': 0.078467, 'p99_abs': 0.85402, 'max_abs': 4.05346, 'n': 4357}, 'back_to_A_s': 0.183, 'back_to_A_vs_first_A': {'mean_abs': 0.0, 'p99_abs': 0.0, 'max_abs': 0.0, 'n': 4357}}
+DONE w4a16

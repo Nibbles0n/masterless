@@ -1,0 +1,205 @@
+{
+ "checks": {
+  "same_as_w3": true,
+  "stopped": true,
+  "high": true,
+  "missing": true,
+  "all_pass": true
+ },
+ "results": {
+  "same_as_w3": {
+   "score": {
+    "1": 0.822,
+    "2": 0.826,
+    "3": 0.802
+   },
+   "scored_as": {
+    "1": "final exam",
+    "2": "final exam",
+    "3": "final exam"
+   },
+   "lines": {
+    "W3g-A": {
+     "vs": "16-bit RL then GPTQ",
+     "diffs": [
+      -1.8,
+      -3.0,
+      -4.2
+     ],
+     "mean": -3.0,
+     "se": 0.69,
+     "mean_minus_2se": -4.39,
+     "threshold": -2,
+     "passed": false,
+     "stretch": {
+      "threshold": 0,
+      "passed": false
+     }
+    },
+    "W3g-C": {
+     "vs": "16-bit RL, unrounded",
+     "diffs": [
+      -1.8,
+      -3.0,
+      -4.4
+     ],
+     "mean": -3.07,
+     "se": 0.75,
+     "mean_minus_2se": -4.57,
+     "threshold": -4,
+     "passed": false,
+     "stretch": null
+    },
+    "W3g-S": {
+     "vs": "ticker from round to nearest (Wave 3)",
+     "diffs": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "se": 0.0,
+     "mean_minus_2se": 0.0,
+     "threshold": 0,
+     "passed": false,
+     "stretch": null
+    }
+   },
+   "decision": "report 4B as it is; the fp32 copy is not rerun"
+  },
+  "stopped": {
+   "score": {
+    "1": 0.86,
+    "2": 0.72,
+    "3": 0.73
+   },
+   "scored_as": {
+    "1": "final exam",
+    "2": "not learning: its step-0 exam",
+    "3": "not learning: seed 1's step-0 exam (same start by hash)"
+   },
+   "lines": {
+    "W3g-A": {
+     "vs": "16-bit RL then GPTQ",
+     "diffs": [
+      2.0,
+      -13.6,
+      -11.4
+     ],
+     "mean": -7.67,
+     "se": 4.87,
+     "mean_minus_2se": -17.42,
+     "threshold": -2,
+     "passed": false,
+     "stretch": {
+      "threshold": 0,
+      "passed": false
+     }
+    },
+    "W3g-C": {
+     "vs": "16-bit RL, unrounded",
+     "diffs": [
+      2.0,
+      -13.6,
+      -11.6
+     ],
+     "mean": -7.73,
+     "se": 4.9,
+     "mean_minus_2se": -17.53,
+     "threshold": -4,
+     "passed": false,
+     "stretch": null
+    },
+    "W3g-S": {
+     "vs": "ticker from round to nearest (Wave 3)",
+     "diffs": [
+      3.8,
+      -10.6,
+      -7.2
+     ],
+     "mean": -4.67,
+     "se": 4.35,
+     "mean_minus_2se": -13.36,
+     "threshold": 0,
+     "passed": false,
+     "stretch": null
+    }
+   },
+   "decision": "report 4B as it is; the fp32 copy is not rerun"
+  },
+  "high": {
+   "score": {
+    "1": 0.86,
+    "2": 0.86,
+    "3": 0.86
+   },
+   "scored_as": {
+    "1": "final exam",
+    "2": "final exam",
+    "3": "final exam"
+   },
+   "lines": {
+    "W3g-A": {
+     "vs": "16-bit RL then GPTQ",
+     "diffs": [
+      2.0,
+      0.4,
+      1.6
+     ],
+     "mean": 1.33,
+     "se": 0.48,
+     "mean_minus_2se": 0.37,
+     "threshold": -2,
+     "passed": true,
+     "stretch": {
+      "threshold": 0,
+      "passed": true
+     }
+    },
+    "W3g-C": {
+     "vs": "16-bit RL, unrounded",
+     "diffs": [
+      2.0,
+      0.4,
+      1.4
+     ],
+     "mean": 1.27,
+     "se": 0.47,
+     "mean_minus_2se": 0.33,
+     "threshold": -4,
+     "passed": true,
+     "stretch": null
+    },
+    "W3g-S": {
+     "vs": "ticker from round to nearest (Wave 3)",
+     "diffs": [
+      3.8,
+      3.4,
+      5.8
+     ],
+     "mean": 4.33,
+     "se": 0.74,
+     "mean_minus_2se": 2.85,
+     "threshold": 0,
+     "passed": true,
+     "stretch": null
+    }
+   },
+   "decision": "propose the fp32 copy from the same GPTQ start"
+  },
+  "missing": {
+   "score": {
+    "1": 0.86,
+    "2": 0.86,
+    "3": null
+   },
+   "scored_as": {
+    "1": "final exam",
+    "2": "final exam",
+    "3": "missing"
+   },
+   "lines": {},
+   "decision": "not judged: a seed is missing"
+  }
+ }
+}

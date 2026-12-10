@@ -1,0 +1,30 @@
+NVIDIA A100-SXM4-40GB, 40960 MiB
+env ok: torch 2.13.0+cu130 vllm 0.32.0 transformers 5.19.0
+GPTQ script exit 0
+  ok   versions and GPU as Wave 2b (gate_versions.json)
+  ok   GPTQ start exam 682 / 1319 (want 682, as Wave 2b)
+  info leftovers: {"outside_half_gap": 377, "share_outside_half_gap": 7.57614049329975e-07, "beyond_6": 17207922, "max_gaps": 6.342498779296875, "mean_abs_gaps": 0.2380545421390764, "requant_codes_changed": 15882745, "share_requant_codes_changed": 0.031917747357892344, "share_requant_codes_changed_clipped": 0.012610927960091738, "share_trimmed_ticker": 0.11612062668998173, "share_trimmed_copy4": 0.10941940984847784, "trim_requant_ticker": 0, "trim_requant_copy4": 0}
+GATE W2d-G start: PASS
+c2d smoke exit 0
+d2d smoke exit 0
+  ok   c2d: step 0 values moved from the GPTQ start 0 of 497614848 (want 0)
+  ok   c2d: 10 steps logged, tripped False (want 10 steps, not tripped)
+  ok   c2d: step 5 share changed 0.0012698756930982894 (tripwire: want >= 0.0001480, a tenth of P5's 0.00147955; None = no update at step 5, not checked)
+  ok   c2d: mean share changed over steps 6-10 0.0011703 (5 steps with an update; P5 0.00137124; want 0.0004571 .. 0.0041137)
+  info c2d: per step [0.0017176698071517352, 0.0013859232753440668, 0.0013629255692949097, 0.001303578465568616, 0.0012698756930982894, 0.001211913194358702, 0.0012060271159754462, 0.0011601743845071118, 0.0011547002713230936, 0.0011184473337901685]; start: re-rounded share 0.0015222154303562903, carry ties 0.0034385087319580947, carry violations 0, leftover trimmed 0.10924364338903328
+  ok   d2d: step 0 values moved from the GPTQ start 0 of 497614848 (want 0)
+  ok   d2d: 10 steps logged, tripped False (want 10 steps, not tripped)
+  ok   d2d: step 5 share changed 0.00029546947923869026 (tripwire: want >= 0.0000383, a tenth of P5's 0.00038321; None = no update at step 5, not checked)
+  ok   d2d: mean share changed over steps 6-10 0.0002948 (5 steps with an update; P5 0.0003431; want 0.0001144 .. 0.0010293)
+  info d2d: per step [0.0002843102463051906, 0.0002955639297965643, 0.00029691638140186684, 0.0002962873808781526, 0.00029546947923869026, 0.00029417530563718227, 0.0002945269832462877, 0.0002955679489692398, 0.0002951579933563397, 0.000294816363678923]; start: re-rounded share 0.0, carry ties None, carry violations None, leftover trimmed 0.10941940984847784
+GATE W2d-G smoke: PASS
+19:36:17 done c2d_s1 (exit 0): done: acc 0.51706 -> 0.70356, 16.71 s/step, 3456.9 s total
+20:31:26 done d2d_s1 (exit 0): done: acc 0.51706 -> 0.70811, 15.64 s/step, 3244.9 s total
+21:31:40 done e2d_s1 (exit 0): done: acc 0.46323 -> 0.67096, 17.18 s/step, 3551.0 s total
+22:27:00 done c2d_s2 (exit 0): done: acc 0.51706 -> 0.71569, 15.62 s/step, 3252.0 s total
+23:24:35 done d2d_s2 (exit 0): done: acc 0.51706 -> 0.72934, 16.35 s/step, 3389.6 s total
+00:23:40 done e2d_s2 (exit 0): done: acc 0.46323 -> 0.61941, 16.77 s/step, 3480.4 s total
+01:19:53 done c2d_s3 (exit 0): done: acc 0.51706 -> 0.73844, 15.95 s/step, 3306.7 s total
+02:15:54 done d2d_s3 (exit 0): done: acc 0.51706 -> 0.66945, 15.89 s/step, 3296.6 s total
+03:26:53 done e2d_s3 (exit 0): done: acc 0.46323 -> 0.63154, 20.32 s/step, 4198.7 s total
+ALL DONE

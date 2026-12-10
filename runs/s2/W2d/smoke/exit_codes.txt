@@ -1,0 +1,2 @@
+c2d smoke exit 0
+d2d smoke exit 0

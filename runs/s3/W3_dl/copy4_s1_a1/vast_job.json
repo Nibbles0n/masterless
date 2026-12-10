@@ -1,0 +1,61 @@
+{
+ "job_id": "jobW3copy4s1_20261209-171431",
+ "job_script": "runs/s3/jobs/w3/jobW3_copy4_s1.sh",
+ "status": "succeeded",
+ "exit_code": 0,
+ "finish_reason": "exit_code",
+ "error": null,
+ "gpu_name": "RTX PRO 6000 WS",
+ "offer_id": 60504566,
+ "contract_id": 64964324,
+ "image": "pytorch/pytorch:2.13.0-cuda13.0-cudnn9-devel",
+ "dph": 1.1316666666666668,
+ "created": "2026-12-09T17:14:35+00:00",
+ "launched": "2026-12-09T17:22:27+00:00",
+ "ended": "2026-12-09T23:09:56+00:00",
+ "instance_hours": 5.923,
+ "paused_hours": 0.933,
+ "relaunches": 2,
+ "relaunch_log": [
+  {
+   "t": "2026-12-09T19:03:12+00:00",
+   "why": "machine ran again after 5 min interrupted",
+   "job_s": 14060,
+   "used_s": 5739
+  },
+  {
+   "t": "2026-12-09T19:14:47+00:00",
+   "why": "machine ran again after 5 min interrupted",
+   "job_s": 13685,
+   "used_s": 6114
+  },
+  {
+   "t": "2026-12-09T19:59:56+00:00",
+   "why": "machine ran again after 42 min interrupted",
+   "job_s": 13494,
+   "used_s": 6305
+  },
+  {
+   "t": "2026-12-09T22:37:30+00:00",
+   "why": "machine ran again after 4 min interrupted",
+   "job_s": 4300,
+   "used_s": 15499
+  }
+ ],
+ "est_cost_usd": 5.646,
+ "max_usd": 8.41,
+ "max_hours": 5.5,
+ "destroy_confirmed": true,
+ "pulled": [
+  {
+   "remote": "/content/ml/.vastjob",
+   "status": "ok",
+   "bytes": 10240
+  },
+  {
+   "remote": "/content/ml/runs/s3/W3/copy4_s1",
+   "status": "ok",
+   "bytes": 706560
+  }
+ ]
+}

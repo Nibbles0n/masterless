@@ -1,0 +1,4 @@
+17:00:16 +1s pip start
+17:02:11 +116s pip done
+17:02:21 +126s run start
+17:20:22 +1207s run exit 0: done: acc None -> None, 81.21 s/step, 818.8 s total

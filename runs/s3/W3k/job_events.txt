@@ -1,0 +1,10 @@
+05:49:00 +0s pip start
+05:50:58 +118s pip done
+05:51:08 +128s prep start
+05:53:05 +245s prep exit 0: PREP {"model": "Qwen/Qwen3.5-4B", "matrices": 248, "groups": 152, "weights": 3569090560, "load_s": 37.6, "quant_s": 0.6, "floored_blocks": 0, "fused_groups_shared_g": 88, "b_values_moved": 35693675, "b_values_moved_share": 0.01, "b_scales_moved": 1114575, "modelopt_readback_max_err": 0.0, "hf_logpro
+05:53:05 +245s gen bf16 start
+05:58:07 +547s gen bf16 exit 0: DONE bf16
+05:58:07 +547s gen w4a16 start
+06:01:16 +736s gen w4a16 exit 0: DONE w4a16
+06:01:16 +736s gen w4a4 start
+06:05:22 +982s gen w4a4 exit 0: DONE w4a4

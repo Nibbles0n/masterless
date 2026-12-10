@@ -1,0 +1,5 @@
+W1a t6_0.001 --arm q4_t6_m8 --muon-lr 0.001 --steps 305
+W1a t6odd_0.001 --arm q4_t6_m8_odd --muon-lr 0.001 --steps 305
+W1a t6hys_0.001 --arm q4_t6_m8_hys --muon-lr 0.001 --steps 305
+W1a t8odd_0.001 --arm q4_t8_m8_odd --muon-lr 0.001 --steps 305
+W1a t8hys_0.001 --arm q4_t8_m8_hys --muon-lr 0.001 --steps 305

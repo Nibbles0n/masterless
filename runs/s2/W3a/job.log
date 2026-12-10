@@ -1,0 +1,19 @@
+NVIDIA A100-SXM4-40GB, 40960 MiB
+torch 2.14.1+cu130
+data ready
+22:31:08 done q4_bf16copy_m8: final val CE 3.4899 +- 0.0673 at step 20, 75.8 s; rounded to 4 bits: 3.4945
+22:31:43 done q4_bf16copy_sr_m8: final val CE 3.4779 +- 0.0676 at step 20, 23.6 s; rounded to 4 bits: 3.4821
+22:32:19 done q4_fp8copy_sr_m8: final val CE 3.4829 +- 0.0674 at step 20, 24.5 s; rounded to 4 bits: 3.4842
+22:32:51 done q4_float_copy_m8_f8: final val CE 3.4761 +- 0.0675 at step 20, 20.5 s; rounded to 4 bits: 3.4808
+23:28:37 done q4_float_copy_m8_f8_s1: final val CE 3.2880 +- 0.0220 at step 3050, 3330.5 s; rounded to 4 bits: 3.3105
+23:28:42 done q4_bf16copy_sr_m8_s1: final val CE 3.2923 +- 0.0220 at step 3050, 3334.8 s; rounded to 4 bits: 3.3096
+23:28:43 done q4_fp8copy_sr_m8_s1: final val CE 3.3319 +- 0.0222 at step 3050, 3335.6 s; rounded to 4 bits: 3.3512
+23:28:43 done q4_bf16copy_m8_s1: final val CE 3.3000 +- 0.0223 at step 3050, 3335.9 s; rounded to 4 bits: 3.3265
+00:23:55 done q4_float_copy_m8_f8_s2: final val CE 3.2904 +- 0.0220 at step 3050, 3302.4 s; rounded to 4 bits: 3.3120
+00:24:08 done q4_bf16copy_sr_m8_s2: final val CE 3.2949 +- 0.0221 at step 3050, 3311.4 s; rounded to 4 bits: 3.3136
+00:24:12 done q4_bf16copy_m8_s2: final val CE 3.3005 +- 0.0223 at step 3050, 3314.2 s; rounded to 4 bits: 3.3258
+00:24:12 done q4_fp8copy_sr_m8_s2: final val CE 3.3337 +- 0.0222 at step 3050, 3315.4 s; rounded to 4 bits: 3.3523
+01:19:07 done q4_fp8copy_sr_m8_s3: final val CE 3.3334 +- 0.0221 at step 3050, 3295.0 s; rounded to 4 bits: 3.3538
+01:19:24 done q4_float_copy_f8_s2: final val CE 3.2897 +- 0.0220 at step 3050, 3297.6 s; rounded to 4 bits: 3.3120
+01:19:28 done q4_bf16copy_m8_s3: final val CE 3.3005 +- 0.0223 at step 3050, 3307.0 s; rounded to 4 bits: 3.3260
+01:19:32 done q4_bf16copy_sr_m8_s3: final val CE 3.2930 +- 0.0220 at step 3050, 3307.1 s; rounded to 4 bits: 3.3111

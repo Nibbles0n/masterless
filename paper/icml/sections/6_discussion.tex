@@ -1,0 +1,23 @@
+% 6. DISCUSSION, LIMITATIONS, FUTURE WORK, CONCLUSION. Budget: about 1 page together (Algoverse: discussion 1 page,
+% the other three one paragraph each; here discussion is about half a page so the results get their space).
+% Old draft: ../main.tex lines 741-768 (discussion), 829-858 (limitations), 859-885 (conclusion).
+\section{Discussion}\label{sec:discussion}
+\plan{2-3 paragraphs, ideas not numbers. (1) When to use the ticker and when not: if a 16-bit model is acceptable at
+the end, bf16-SR + GPTQ is a strong, simple choice; if the trained model must be 4-bit throughout (RL on 4-bit
+hardware, no 16-bit adapters or master copy), the ticker is the method that works with Muon. (2) Why it works: about
+12 bits of position per weight during the update, error kept out of the orthogonalisation. (3) What the failed noise
+model taught us (the boundary effect) and what the carry width means for memory.}
+
+\section{Limitations}\label{sec:limitations}
+\plan{One paragraph, honest and specific: scale (largest models 124M and 0.8B;
+\pending{4B after Wave 3}); one RL task; the GPT-2 accuracy runs simulate 4-bit storage inside fp32
+tensors (the 4B runs store packed 4-bit weights) (the packed kernel is measured for memory only, and is slower unfused, +35\% on a T4);
+at 0.8B the vLLM generator holds a 16-bit copy of the 4-bit values
+(at 4B it runs the trainer's own 4-bit weights with 4-bit kernels, probability gap to the trainer at most 0.0023, W3t); from scratch only at 45M; the gap to bf16 RL.}
+
+\section{Future work}\label{sec:future}
+\plan{One paragraph: a fused kernel; billion-parameter models; native 4-bit inference in RL (done at 4B, W3t); lower-bit grids (the 2-bit
+results in the Appendix); combining with GPTQ-style starts.}
+
+\section{Conclusion}\label{sec:conclusion}
+\plan{One paragraph, 3-4 sentences. Restate the mechanism, the fix and the strongest result in words. No new numbers.}

@@ -1,0 +1,260 @@
+<title>Wave 2b Result</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; status strip, the scores, why the 4-bit arms froze (two charts), verdict table, notes. */
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --ink: #14171c; --ink-2: #4a5160; --ink-3: #737b8a; --rule: #dde1e8;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --band: #e7ebf1;
+  --pass: #1f7a3a; --pass-bg: #e5f3e9; --fail: #c62f2f; --fail-bg: #fbe9e9; --open: #7a5c00; --open-bg: #fbf2d9;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121418; --panel: #1a1d23; --ink: #eef0f3; --ink-2: #b9bfca; --ink-3: #8c93a1; --rule: #2d323b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --band: #252a33;
+  --pass: #6fcf8a; --pass-bg: #1d3325; --fail: #ef7373; --fail-bg: #3a1f22; --open: #e8c25a; --open-bg: #3a3120; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121418; --panel: #1a1d23; --ink: #eef0f3; --ink-2: #b9bfca; --ink-3: #8c93a1; --rule: #2d323b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --band: #252a33;
+  --pass: #6fcf8a; --pass-bg: #1d3325; --fail: #ef7373; --fail-bg: #3a1f22; --open: #e8c25a; --open-bg: #3a3120; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 1.1rem; margin: 0 0 4px; font-weight: 600; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.lede { color: var(--ink-2); }
+.head { display: flex; flex-direction: column; gap: 10px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--mono); letter-spacing: .04em;
+  border-radius: 999px; padding: 3px 10px; width: fit-content; }
+.pill.pass { color: var(--pass); background: var(--pass-bg); }
+.pill.fail { color: var(--fail); background: var(--fail-bg); }
+.pill.open { color: var(--open); background: var(--open-bg); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.stat { background: var(--panel); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat b { font: 500 1.45rem var(--mono); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12.5px; color: var(--ink-3); }
+.stat.bad b { color: var(--fail); }
+.stat.good b { color: var(--pass); }
+section { display: flex; flex-direction: column; gap: 10px; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; position: relative; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--mono); font-size: 11px; fill: var(--ink-3); }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend i.ring { background: transparent !important; border: 2px solid var(--ink-3); width: 8px; height: 8px; }
+.legend i.dash { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--ink-3); vertical-align: 3px; }
+.legend i.solid { width: 18px; height: 0; border-radius: 0; border-top: 2px solid var(--ink-3); vertical-align: 3px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font: 12px/1.4 var(--mono);
+  padding: 6px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); z-index: 2; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 720px; }
+th, td { text-align: right; padding: 7px 12px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 500; color: var(--ink-3); font-size: 12px; }
+tr:last-child td { border-bottom: 0; }
+td.m { font-family: var(--mono); white-space: nowrap; }
+td .pill { white-space: nowrap; }
+td .pill { font-size: 11px; padding: 1px 8px; }
+ul { margin: 0; padding-left: 20px; max-width: 68ch; display: flex; flex-direction: column; gap: 6px; }
+.note { color: var(--ink-2); font-size: 14px; }
+code { font-family: var(--mono); font-size: .9em; }
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } h1 { font-size: 1.45rem; } }
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div class="eyebrow">Stage 2 · Wave 2b · 2026-12-04</div>
+    <h1>16-bit RL reproduced; 4-bit RL from the GPTQ start froze</h1>
+    <div class="pills" role="status">
+      <span class="pill pass">✓ W2b-G PASS</span>
+      <span class="pill fail">✕ W2b-A FAIL as run</span>
+      <span class="pill fail">✕ W2b-C FAIL as run</span>
+      <span class="pill open">○ W2b-B not decided</span>
+    </div>
+    <p class="lede">With every package pinned to P5's versions, 16-bit RL landed on P5's score again. The ticker and the fp32 master copy, both started from a GPTQ-rounded 4-bit model, barely trained: almost no 4-bit value changed in 200 steps. The owner stopped the run after one seed of each, so those two arms have one seed, not three.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat good"><span>16-bit RL (a2b)</span><b>{{a2b}}%</b><span>± {{a2bse}}, 3 seeds · P5 72.30</span></div>
+    <div class="stat"><span>(a2b) − P5 (a)</span><b>+{{vsP5}}</b><span>± {{vsP5se}}: same as P5</span></div>
+    <div class="stat bad"><span>W2b-A: ticker − GPTQ-rounded 16-bit</span><b>{{A}}</b><span>needed above −2</span></div>
+    <div class="stat bad"><span>W2b-C: ticker − 16-bit RL</span><b>{{C}}</b><span>needed above −4</span></div>
+  </div>
+
+  <section>
+    <h2>Exam score after 200 RL steps</h2>
+    <p class="note">GSM8K test set, 1,319 questions, greedy decoding. Filled dots are seeds; the dark bar is the mean; the hollow ring is where the run started. The dashed line is what W2b-A needed from the ticker: the GPTQ-rounded 16-bit model minus 2 points.</p>
+    <div class="legend"><span><i style="background:var(--s1)"></i>16-bit RL and its roundings</span><span><i style="background:var(--s2)"></i>ticker</span><span><i style="background:var(--s3)"></i>fp32 master copy</span><span><i class="ring"></i>start</span></div>
+    <div class="panel" id="dots"></div>
+  </section>
+
+  <section>
+    <h2>Why: from the GPTQ start, almost no 4-bit value changed</h2>
+    <p class="note">4-bit values that changed per step, per million weights (10-step average, log scale, seed 1). In P5, about 1,000 in a million changed every step. From the GPTQ start it was about 1 in a million or fewer, and none at all for the first 40 or so steps. A 4-bit value only changes when a weight crosses the halfway point to the next grid value. The GPTQ start put every weight exactly on a grid value, half a gap from either boundary, and an RL step moves a weight about a thousandth of a gap.</p>
+    <div class="legend"><span><i style="background:var(--s2)"></i>ticker</span><span><i style="background:var(--s3)"></i>fp32 master copy</span><span><i class="dash"></i>P5, nearest start</span><span><i class="solid"></i>Wave 2b, GPTQ start</span></div>
+    <div class="panel" id="changed"></div>
+  </section>
+
+  <section>
+    <h2>So the training reward hardly rose</h2>
+    <p class="note">Share of training answers that were correct (10-step average). 16-bit RL and P5's 4-bit arms climb to 0.67–0.73. From the GPTQ start, both 4-bit arms only reach about 0.5.</p>
+    <div class="legend"><span><i style="background:var(--s1)"></i>16-bit RL (a2b, 3 seeds)</span><span><i style="background:var(--s2)"></i>ticker</span><span><i style="background:var(--s3)"></i>fp32 master copy</span><span><i class="dash"></i>P5 (3 seeds)</span><span><i class="solid"></i>Wave 2b</span></div>
+    <div class="panel" id="reward"></div>
+  </section>
+
+  <section>
+    <h2>Pass lines</h2>
+    <p class="note">The registered rule: a line passes if (difference − 2 × standard error over seeds) is above the threshold. With one ticker seed the full spread is unknown, so the standard error here counts only the 3-seed arms; the full one could only be larger. "FAIL as run" means even this best case fails.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>line</th><th>difference</th><th>− 2 SE (at most)</th><th>needed</th><th>paired 95%</th><th>verdict</th></tr></thead>
+      <tbody>
+        <tr><td>W2b-G: versions and 16-bit start exam (721 / 1,319)</td><td class="m">exact</td><td class="m">—</td><td class="m">exact</td><td class="m">—</td><td><span class="pill pass">PASS, both runtimes</span></td></tr>
+        <tr><td>W2b-A: ticker − (a2b) GPTQ-rounded</td><td class="m">−15.04</td><td class="m">−16.41</td><td class="m">&gt; −2</td><td class="m">[−17.34, −12.74]</td><td><span class="pill fail">FAIL as run</span></td></tr>
+        <tr><td>W2b-A+ (stretch)</td><td class="m">−15.04</td><td class="m">−16.41</td><td class="m">&gt; 0</td><td class="m">same</td><td><span class="pill fail">FAIL as run</span></td></tr>
+        <tr><td>W2b-B: ticker − fp32 master copy</td><td class="m">+0.91</td><td class="m">—</td><td class="m">&gt; −3</td><td class="m">[−1.35, +3.17]</td><td><span class="pill open">not decided</span></td></tr>
+        <tr><td>W2b-C: ticker − 16-bit RL (6 seeds)</td><td class="m">−17.11</td><td class="m">−17.80</td><td class="m">&gt; −4</td><td class="m">[−19.34, −14.88]</td><td><span class="pill fail">FAIL as run</span></td></tr>
+        <tr><td>Prediction: gap to 16-bit about −2 (P5: −3.72)</td><td class="m">−17.11</td><td class="m">—</td><td class="m">≈ −2</td><td class="m">—</td><td><span class="pill fail">wrong</span></td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Also measured</h2>
+    <ul>
+      <li><b>Wave 2's gap is gone.</b> With flash-linear-attention back at 0.6.0 (P5's version, Wave 2 had 0.6.1), 16-bit RL is +0.76 ± 0.68 points from P5. That fits the package being the cause, but does not prove it.</li>
+      <li><b>Rounding a trained 16-bit model:</b> GPTQ keeps 70.61 ± 0.69% (2.45 points lost); nearest rounding keeps 63.66 ± 1.01%. GPTQ is 6.95 ± 1.22 points better.</li>
+      <li><b>The GPTQ start before RL:</b> 51.71%, against 54.66% unrounded and 46.32% for nearest rounding in the same format. GPTQ moved 22.9% of weights off their nearest grid value, 3.8% by more than one gap.</li>
+      <li><b>Runs do not repeat exactly on this GPU.</b> <code>p5_rl.py</code> run twice for 3 short steps gave different weights in all 320 of 320 tensors. Wave 2's skipped check is now measured.</li>
+      <li><b>Speed and memory:</b> 16-bit RL 15.1–15.5 s per step, 29.3 GB; ticker 20.1 s, 29.9 GB; master copy 19.0 s, 31.3 GB.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Not run, and what it cost</h2>
+    <p class="note">Ticker and master-copy seeds 2–3 were not run after the owner stopped the wave, so W2b-B is open. Spend: 56.4 of the 110-unit cap (runtime A 3.4 h, runtime B 2.8 h). The proposed fix, starting the carry from GPTQ's own rounding leftover so weights sit spread across the gap as in P5, is written up in <code>runs/s2/W2b/POSTMORTEM.md</code>. Numbers: <code>runs/s2/W2b/RESULT.md</code>.</p>
+  </section>
+</div>
+
+<script>
+const D = /*DATA*/null;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+function tip(panel) { const t = document.createElement("div"); t.className = "tip"; t.hidden = true; panel.appendChild(t); return t; }
+function place(panel, svg, t, x, y, html) {
+  const r = svg.getBoundingClientRect(), pr = panel.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+  t.innerHTML = html; t.hidden = false;
+  let left = r.left - pr.left + x * r.width / vb.width;
+  left = Math.max(70, Math.min(pr.width - 70, left));
+  t.style.left = left + "px"; t.style.top = (r.top - pr.top + y * r.height / vb.height) + "px";
+}
+
+function dots() {
+  const panel = document.getElementById("dots"); panel.innerHTML = "";
+  const W = Math.max(300, panel.clientWidth - 32), RH = 46, T = 26, B = 30, L = 4, R = 12, H = T + B + RH * D.rows.length;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Exam score per arm and seed; values in the pass-line table and RESULT.md" }, panel);
+  const x0 = 44, x1 = 76, X = v => L + (v - x0) / (x1 - x0) * (W - L - R);
+  for (let v = x0; v <= x1; v += (W < 500 ? 8 : 4)) {
+    if (v > x0) el("line", { x1: X(v), x2: X(v), y1: T, y2: H - B, stroke: css("--rule"), "stroke-width": 1 }, svg);
+    el("text", { x: X(v), y: H - B + 18, "text-anchor": v > x0 ? "middle" : "start" }, svg).textContent = v + "%";
+  }
+  el("line", { x1: X(D.barA), x2: X(D.barA), y1: T - 6, y2: H - B, stroke: css("--ink-2"), "stroke-width": 1.5, "stroke-dasharray": "4 3" }, svg);
+  el("text", { x: X(D.barA), y: T - 12, "text-anchor": "middle" }, svg).textContent = "W2b-A bar " + D.barA.toFixed(1);
+  const t = tip(panel);
+  D.rows.forEach(([grp, name, vals, col, start], k) => {
+    const y = T + RH * k + 30;
+    if (k) el("line", { x1: L, x2: W - R, y1: y - 30, y2: y - 30, stroke: css("--rule"), "stroke-width": 1, "stroke-dasharray": k % 2 ? "2 3" : "" }, svg);
+    const lab = el("text", { x: L, y: y - 15 }, svg);
+    const g1 = el("tspan", {}, lab); g1.textContent = grp + " · "; g1.style.fill = css("--ink-3");
+    const g2 = el("tspan", {}, lab); g2.textContent = name; g2.style.fill = css("--ink");
+    lab.style.paintOrder = "stroke"; lab.style.stroke = css("--panel"); lab.style.strokeWidth = "4px"; lab.style.strokeLinejoin = "round";
+    lab.style.fontFamily = "var(--sans)"; lab.style.fontSize = W < 500 ? "11.5px" : "12.5px";
+    const m = vals.reduce((a, b) => a + b) / vals.length;
+    if (start !== null) {
+      el("line", { x1: X(start), x2: X(m), y1: y, y2: y, stroke: css("--ink-3"), "stroke-width": 1 }, svg);
+      const ring = el("circle", { cx: X(start), cy: y, r: 5, fill: css("--panel"), stroke: css("--ink-3"), "stroke-width": 2 }, svg);
+      const h = el("circle", { cx: X(start), cy: y, r: 11, fill: "transparent" }, svg);
+      h.addEventListener("pointerenter", () => { ring.setAttribute("r", 7); place(panel, svg, t, X(start), y, `${name}<br>start ${start.toFixed(2)}%`); });
+      h.addEventListener("pointerleave", () => { ring.setAttribute("r", 5); t.hidden = true; });
+    }
+    if (vals.length > 1) el("rect", { x: X(m) - 1.5, y: y - 11, width: 3, height: 22, rx: 1.5, fill: css("--ink") }, svg);
+    vals.forEach((v, i) => {
+      const c = el("circle", { cx: X(v), cy: y, r: 6, fill: css(col), stroke: css("--panel"), "stroke-width": 2 }, svg);
+      const hit = el("circle", { cx: X(v), cy: y, r: 11, fill: "transparent" }, svg);
+      hit.addEventListener("pointerenter", () => { c.setAttribute("r", 8); place(panel, svg, t, X(v), y, `${grp} · ${name}<br>seed ${i + 1}: ${v.toFixed(2)}%${vals.length > 1 ? "<br>mean " + m.toFixed(2) + "%" : ""}`); });
+      hit.addEventListener("pointerleave", () => { c.setAttribute("r", 6); t.hidden = true; });
+    });
+  });
+}
+
+function lines(id, series, opts) {
+  const panel = document.getElementById(id); panel.innerHTML = "";
+  const W = Math.max(300, panel.clientWidth - 32), H = W < 500 ? 230 : 280, L = opts.L, R = W < 500 ? 12 : 96, T = 12, B = 32;
+  const n = series[0].v.length;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opts.aria }, panel);
+  const X = i => L + i / (n - 1) * (W - L - R), Y = v => T + (1 - opts.fy(v)) * (H - T - B);
+  for (const [v, lab] of opts.ticks) {
+    el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: css("--rule"), "stroke-width": 1 }, svg);
+    el("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = lab;
+  }
+  for (let s = 0; s <= 200; s += (W < 500 ? 100 : 50)) el("text", { x: X(Math.min(s, n - 1)), y: H - B + 18, "text-anchor": "middle" }, svg).textContent = s === 0 ? "step 0" : s;
+  const path = a => a.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+  const ends = [];
+  for (const s of series) {
+    el("path", { d: path(s.v), fill: "none", stroke: css(s.col), "stroke-width": 2, "stroke-linejoin": "round", "stroke-dasharray": s.dash ? "5 4" : "" }, svg);
+    ends.push({ s, y: Y(s.v[n - 1]) });
+  }
+  if (W >= 500) {  // direct labels at the right end, nudged apart
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
+    for (const e of ends) { const tx = el("text", { x: W - R + 8, y: e.y + 4 }, svg); tx.textContent = e.s.short; tx.style.fill = css("--ink-2"); }
+  }
+  const cross = el("line", { y1: T, y2: H - B, stroke: css("--ink-3"), "stroke-width": 1, visibility: "hidden" }, svg);
+  const marks = series.map(s => el("circle", { r: 4, fill: css(s.col), stroke: css("--panel"), "stroke-width": 2, visibility: "hidden" }, svg));
+  const t = tip(panel);
+  const hit = el("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent" }, svg);
+  hit.addEventListener("pointermove", ev => {
+    const r = svg.getBoundingClientRect(), vx = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((vx - L) / (W - L - R) * (n - 1))));
+    cross.setAttribute("visibility", "visible"); cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i));
+    series.forEach((s, k) => { marks[k].setAttribute("visibility", "visible"); marks[k].setAttribute("cx", X(i)); marks[k].setAttribute("cy", Y(s.v[i])); });
+    place(panel, svg, t, X(i), T + 10, `step ${i + 1}<br>` + series.map(s => `${s.name} ${opts.fmt(s.v[i])}`).join("<br>"));
+    t.style.transform = "translate(-50%, 0)";
+  });
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); marks.forEach(m => m.setAttribute("visibility", "hidden")); t.hidden = true; });
+}
+
+function changed() {
+  const lo = -2, hi = 4, floor = 10 ** lo;  // per million, log10 axis 0.01 .. 10,000; zero drawn at the floor
+  const c = v => Math.max(v, floor);
+  const S = [{ v: D.changed.P5c.map(c), col: "--s2", dash: 1, name: "P5 ticker", short: "P5 ticker" },
+             { v: D.changed.P5d.map(c), col: "--s3", dash: 1, name: "P5 master", short: "P5 master" },
+             { v: D.changed.c2b.map(c), col: "--s2", name: "ticker (c2b)", short: "c2b" },
+             { v: D.changed.d2b.map(c), col: "--s3", name: "master (d2b)", short: "d2b" }];
+  lines("changed", S, { L: 58, aria: "4-bit values changed per step per million weights: P5 about 300 to 1,100, Wave 2b under 2",
+    fy: v => (Math.log10(v) - lo) / (hi - lo),
+    ticks: [[0.01, "0"], [0.1, "0.1"], [1, "1"], [10, "10"], [100, "100"], [1000, "1,000"], [10000, "10,000"]],
+    fmt: v => v <= floor ? "0" : v >= 10 ? Math.round(v).toLocaleString("en") : v.toPrecision(2) });
+}
+
+function reward() {
+  const S = [{ v: D.reward.a2b, col: "--s1", name: "16-bit (a2b)", short: "16-bit" },
+             { v: D.reward.P5c, col: "--s2", dash: 1, name: "P5 ticker", short: "P5 ticker" },
+             { v: D.reward.P5d, col: "--s3", dash: 1, name: "P5 master", short: "P5 master" },
+             { v: D.reward.c2b, col: "--s2", name: "ticker (c2b)", short: "c2b" },
+             { v: D.reward.d2b, col: "--s3", name: "master (d2b)", short: "d2b" }];
+  const y0 = 0.2, y1 = 0.8;
+  lines("reward", S, { L: 40, aria: "Training reward over 200 steps; 16-bit and P5 climb to about 0.7, Wave 2b 4-bit arms stay below 0.5",
+    fy: v => (v - y0) / (y1 - y0), ticks: [[0.2, "0.2"], [0.3, "0.3"], [0.4, "0.4"], [0.5, "0.5"], [0.6, "0.6"], [0.7, "0.7"], [0.8, "0.8"]], fmt: v => v.toFixed(3) });
+}
+function draw() { dots(); changed(); reward(); }
+draw();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>

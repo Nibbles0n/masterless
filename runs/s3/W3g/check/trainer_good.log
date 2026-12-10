@@ -1,0 +1,34 @@
+Loading weights:   0%|          | 0/55 [00:00<?, ?it/s]Loading weights: 100%|██████████| 55/55 [00:00<00:00, 621.01it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+warm-up 990.2 s, 8 shapes
+question order 6d3104fb7d1f7ae2
+{"study": "W3", "script": "s3e_rl.py", "offload": false, "bucket": 64, "micro_tokens": 600, "weight_cache": true, "spec_mtp": null, "storage": "packed", "scales": "fp8", "start": "gptq", "start_file": "/tmp/claude-1000/-home-ubuntu-masterless/d4f4c849-2111-4aa4-a80e-b1ff45a7ceba/scratchpad/w3g/start1.pt", "start_fp8_floored": 0, "start_requant_codes_changed": 0.0025777858176555717, "start_carry_violations": 0, "start_carry_ties": 0.004725940665701881, "leftover": "trim", "start_leftover_trimmed": 0.11371653400868306, "start_values_moved": 0, "start_values": 707584, "start_leftover_max": 4.76837158203125e-07, "arm": "ticker", "opt": "muon", "model": "logs/w3cpu/tiny", "gen": "hf", "carry_bits": 8, "lr": 4e-05, "muon_lr": 4e-05, "lora_lr": null, "lora_rank": 32, "lora_alpha": 32, "weight_decay": 0.0, "clip": 1.0, "seed": 1, "steps": 2, "questions": 2, "answers": 4, "temperature": 1.0, "max_new_tokens": 16, "eval_max_new_tokens": 1024, "eval_n": 500, "task": "math", "instruction": "Please reason step by step, and put your final answer within \\boxed{}.", "dtype": "bf16", "device": "cpu", "gpu": null, "torch": "2.14.1+cu130", "transformers": "5.19.0", "vllm": null, "decoder_matrix_weights": 707584, "trainable_params": 32498488, "state_bytes_per_weight": 2.59375, "state_bytes_held": 1.56268, "grad_bytes_held": 4.0, "state_bytes_on_gpu": 1.56268, "setup_peak_mem_gb": null, "fused_groups": 11, "start_gen_check": null, "profile_step": null, "warmup_s": 990.2, "warm_shapes": [[9, 64], [4, 128], [3, 192], [2, 256], [1, 320], [1, 384], [1, 448], [1, 512]], "fla": null}
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+{"step": 1, "reward": 0.5, "solved_any": 1.0, "zero_var": 0.0, "loss": -0.026873, "grad_norm": 1.9937, "mean_len": 16.0, "truncated": 1.0, "trained_seqs": 8, "changed": 0.0023078532018813314, "update_rms": 2.9930791799416446e-06, "gen_s": 2.62, "train_s": 61.92, "opt_sync_s": 0.56, "refresh_s": null, "train_tokens": 684, "profiled": null, "micro_batches": 2, "pad_tokens": 340, "step_s": 65.11, "mem_gb": null, "carry_violations": 0, "fp8_floored": 0}
+{"step": 2, "reward": 0.375, "solved_any": 1.0, "zero_var": 0.0, "loss": 0.023754, "grad_norm": 1.991, "mean_len": 16.0, "truncated": 1.0, "trained_seqs": 8, "changed": 0.0017694012301013025, "update_rms": 3.0393620126409807e-06, "gen_s": 2.84, "train_s": 60.88, "opt_sync_s": 0.48, "refresh_s": null, "train_tokens": 844, "profiled": null, "micro_batches": 2, "pad_tokens": 180, "step_s": 64.19, "mem_gb": null, "carry_violations": 0, "fp8_floored": 0}
+done: acc None -> None, 64.19 s/step, 129.3 s total
+	Command being timed: "/home/ubuntu/.venvs/masterless/bin/python s3e_rl.py --arm ticker --model logs/w3cpu/tiny --task math --gen hf --opt muon --questions 2 --answers 4 --max-new-tokens 16 --no-eval --fake-reward --threads 2 --muon-lr 4e-5 --lr 4e-5 --micro-tokens 600 --max-model-len 512 --bucket 64 --steps 2 --start gptq --start-file /tmp/claude-1000/-home-ubuntu-masterless/d4f4c849-2111-4aa4-a80e-b1ff45a7ceba/scratchpad/w3g/start1.pt --leftover trim --tripwire5 0.000143 --out /tmp/claude-1000/-home-ubuntu-masterless/d4f4c849-2111-4aa4-a80e-b1ff45a7ceba/scratchpad/w3g/t_good"
+	User time (seconds): 1159.97
+	System time (seconds): 24.05
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:51.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2423192
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2896
+	Minor (reclaiming a frame) page faults: 7464943
+	Voluntary context switches: 6189
+	Involuntary context switches: 33721
+	Swaps: 0
+	File system inputs: 2310464
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,605 @@
+<title>Wave 1 Readout</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column of lab notes; charts sit in paired panels (lr 1e-3 | lr 1e-4) that stack on phones. */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --ink: #14171c; --ink-2: #4d5563; --muted: #6f7785; --rule: #dde1e8; --grid: #eceff3;
+  --accent: #2a78d6;
+  --s-cur: #2a78d6; --s-odd: #eb6834; --s-hys: #1baf7a; --ref: #8a919c;
+  --zoneL: #f8f3ea; --zoneR: #eef1f6; --good: #0f7b3a; --good-bg: #e3f3e8; --bad: #b3261e; --bad-bg: #fbe7e5; --wait: #8a5a00; --wait-bg: #fbf0d9; --run-bg: #e4eefb; --run: #1c5cab;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121418; --surface: #1a1d22; --ink: #eceef2; --ink-2: #b8bfca; --muted: #939aa6; --rule: #2c3139; --grid: #23272e;
+  --accent: #3987e5; --s-cur: #3987e5; --s-odd: #d95926; --s-hys: #199e70; --ref: #7d8490;
+  --zoneL: #211c15; --zoneR: #1b1f26; --good: #6fd08f; --good-bg: #173322; --bad: #f2867d; --bad-bg: #3a1d1b; --wait: #e9be6a; --wait-bg: #352a14; --run-bg: #182a40; --run: #8dbbf0;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121418; --surface: #1a1d22; --ink: #eceef2; --ink-2: #b8bfca; --muted: #939aa6; --rule: #2c3139; --grid: #23272e;
+  --accent: #3987e5; --s-cur: #3987e5; --s-odd: #d95926; --s-hys: #199e70; --ref: #7d8490;
+  --zoneL: #211c15; --zoneR: #1b1f26; --good: #6fd08f; --good-bg: #173322; --bad: #f2867d; --bad-bg: #3a1d1b; --wait: #e9be6a; --wait-bg: #352a14; --run-bg: #182a40; --run: #8dbbf0;
+  color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body); }
+.wrap { max-width: 1000px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 30px; font-weight: 600; }
+h2 { font-size: 21px; font-weight: 600; }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+section { display: grid; gap: 14px; min-width: 0; }
+.lede { color: var(--ink-2); font-size: 16px; }
+.mono, td.num, .num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.status { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.st { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+.st .what { font-weight: 600; }
+.st .detail { color: var(--ink-2); font-size: 13.5px; line-height: 1.5; }
+.pill { justify-self: start; font: 500 11.5px/1 var(--f-mono); letter-spacing: .04em; padding: 5px 8px; border-radius: 99px; }
+.pill.pass { color: var(--good); background: var(--good-bg); }
+.pill.fail { color: var(--bad); background: var(--bad-bg); }
+.pill.wait { color: var(--wait); background: var(--wait-bg); }
+.pill.run { color: var(--run); background: var(--run-bg); }
+.panelrow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .panelrow { grid-template-columns: 1fr; } }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 8px 4px; min-width: 0; position: relative; }
+.panel h3 { font: 600 13px/1.3 var(--f-mono); color: var(--ink-2); padding: 0 6px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--f-mono); fill: var(--muted); font-size: 11px; }
+svg .lbl { fill: var(--ink-2); font-size: 11px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink-2); align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.seg button { font: 500 12.5px var(--f-body); background: var(--surface); color: var(--ink-2); border: 0; padding: 6px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cap { color: var(--ink-2); font-size: 13.5px; max-width: 80ch; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { font: 500 11.5px var(--f-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--surface); }
+td.num, th.num { text-align: right; }
+tr:last-child td { border-bottom: 0; }
+.sw { width: 10px; height: 10px; display: inline-block; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+.find { display: grid; gap: 12px; }
+.fact { display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px; align-items: start; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; }
+.fact .n { font: 600 18px/1.3 var(--f-display); color: var(--accent); }
+.fact h3 { grid-column: 2; }
+.fact p { grid-column: 2; color: var(--ink-2); font-size: 14.5px; }
+.note { border-left: 3px solid var(--rule); padding: 4px 0 4px 14px; color: var(--ink-2); font-size: 14px; max-width: 80ch; }
+.prog { display: grid; gap: 10px; }
+.prow { display: grid; grid-template-columns: 190px 1fr; gap: 6px 14px; align-items: center; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }
+@media (max-width: 640px) { .prow { grid-template-columns: 1fr; } }
+.prow .nm { font-weight: 600; font-size: 14px; }
+.prow .nm small { display: block; font-weight: 400; color: var(--ink-2); font-size: 12.5px; }
+.blocks { display: flex; flex-wrap: wrap; gap: 3px; min-width: 0; }
+.blk { height: 16px; border-radius: 3px; flex: none; }
+.blk.done { background: var(--accent); }
+.blk.run { background: var(--run-bg); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.blk.todo { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
+.blk.maybe { background: transparent; box-shadow: inset 0 0 0 1.5px var(--rule); background-image: repeating-linear-gradient(135deg, var(--grid) 0 3px, transparent 3px 7px); }
+.blk.crash { background: var(--accent); box-shadow: inset 0 0 0 2px var(--bad); }
+.lines { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 640px) { .lines { grid-column: 1; } }
+.knobwrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 4px; position: relative; }
+.knobwrap svg { min-width: 720px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font: 12px/1.45 var(--f-mono); padding: 7px 9px; border-radius: 6px; max-width: 260px; z-index: 5; }
+.hit { fill: transparent; cursor: default; }
+@media (prefers-reduced-motion: no-preference) { .seg button { transition: background .15s; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <div class="eyebrow">Stage 2 · Wave 1 · done 2026-12-03 · 44 Colab units</div>
+    <h1>Wave 1 readout</h1>
+    <p class="lede">The ticker stores each weight as a 4-bit code plus a small integer carry that remembers how far the true value sits from the code. Wave 1 asked three things: does fixing the carry's boundary let it shrink (W1a, W1d), is ECO's big gap to the ticker only its random rounding (W1b), and what does the final format cost at full length with FP8 block scales (W1c)? Pretrained GPT-2 small on FineWeb; the full-length runs are 100M tokens, 3 seeds, on an A100, compared with P1's A100 runs seed for seed.</p>
+  </header>
+
+  <section>
+    <div class="eyebrow">Where things stand</div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section>
+    <h2>How far through wave 1</h2>
+    <p class="cap">One block per run, its width in proportion to its training tokens (a 10M-token run is a short block, a 100M-token run a long one), so the picture shows compute, not just run counts. Pass lines are listed beside each step.</p>
+    <div class="legend" id="legP"></div>
+    <div class="prog" id="prog"></div>
+    <p class="cap" id="progsum"></p>
+  </section>
+
+  <section>
+    <h2>What a weight costs</h2>
+    <p class="cap">Memory per hidden weight during training (bytes, log scale) against the loss gap to the 4-bit float copy after 100M tokens (lower is better; 0 = no cost from dropping the float copy). Mean of 3 seeds, whiskers ±2 standard errors over seeds. The dashed line is W1d's tight line (0.010). All ticker formats here use FP8 block scales except P1's.</p>
+    <div class="legend" id="legF"></div>
+    <div class="panel" id="cF"></div>
+    <div class="tablewrap"><table id="tF"></table></div>
+  </section>
+
+  <section>
+    <h2>Was ECO's gap just rounding?</h2>
+    <p class="cap">Final loss, mean of 3 seeds, 100M tokens (lower is better). P1 compared the ticker with ECO-AdamW, which rounds its weights at random. Rounding to nearest instead closes most of the distance; the ticker still wins by about 18 standard errors in every seed.</p>
+    <div class="panel" id="cE"></div>
+  </section>
+
+  <section>
+    <h2>Tuning the hysteresis band</h2>
+    <p class="cap">Gap to the float copy after 10M tokens, seed 1, on the A100, for each band setting at both learning rates (whiskers ±2 paired standard errors). Band 1 is W1a's hysteresis, band 0 the plain carry, "soft" lets a weight use the plain line on that share of steps. The script picked the setting with the lowest average of the two gaps (highlighted). Left off the scale: the frozen control (+0.040 and +0.016).</p>
+    <div class="legend" id="legS"></div>
+    <div class="panelrow" id="cS"></div>
+  </section>
+
+  <section>
+    <h2>Short runs understate narrow carries</h2>
+    <p class="cap">Gap to the float copy at Muon lr 1e-3 for the chosen setting at each carry width: after the 10M-token tuning run (seed 1) and after 100M tokens (mean of 3 seeds; these include FP8 scales, which cost about 0.001 on their own). The narrower the carry, the more the gap grows with training.</p>
+    <div class="panel" id="cL"></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Below: the W1a carry grid (Tesla T4, 10M tokens, seed 1), as read after it ran, with notes on what W1d later found</div>
+  </section>
+  <section>
+    <h2>W1a: gap to the float copy</h2>
+    <p class="cap">Gap = final validation loss minus the float copy's at the same learning rate (in nats; lower is better, 0 means no cost from 4-bit storage). Whiskers are ±2 paired standard errors over the 256 validation windows. The dashed line is the pre-registered selection line (0.002): a cell must sit at or under it at both rates.</p>
+    <div class="controls">
+      <div class="legend" id="leg1"></div>
+      <div class="seg" role="group" aria-label="Vertical range">
+        <button id="zoomIn" aria-pressed="true">Zoom to small gaps</button>
+        <button id="zoomOut" aria-pressed="false">Full range</button>
+      </div>
+    </div>
+    <div class="panelrow" id="c1"></div>
+    <div class="tablewrap"><table id="t1"></table></div>
+  </section>
+
+  <section>
+    <h2>Why the W1a numbers look like this</h2>
+    <p class="lede">Our reading after W1a, kept as written. The green notes say what the W1d sweep later showed.</p>
+    <div class="find" id="facts"></div>
+  </section>
+
+  <section>
+    <h2>How often weights change code</h2>
+    <p class="cap">Share of 4-bit codes that change in one step (averaged over the run, log scale) against the gap. The grey dashed line is the float copy's rate. Far right: weights flipping on noise. Far left: weights that hardly move. Each marker is labelled with its carry width.</p>
+    <div class="legend" id="leg2"></div>
+    <div class="panelrow" id="c2"></div>
+  </section>
+
+  <section>
+    <h2>The hysteresis knob, as proposed after W1a</h2>
+    <p class="cap">The same cells on one line: how often codes change per step (log scale). The float copy's rate is the target, because it changes a code exactly when its full-precision weight crosses a rounding line. Left of it, real moves are being blocked; right of it, weights flip on noise. Each label gives the cell's gap. The band δ is the knob: a band of 0 is the current carry (right), a wider band pushes a weight left. Whole-level bands can only move left from where hysteresis sits now; reaching the space between hysteresis and the float copy needs a softer band, which is new.</p>
+    <div class="knobwrap" id="knob"></div>
+  </section>
+
+  <section>
+    <h2>The gap during training</h2>
+    <p class="cap">Gap to the float copy at each evaluation (steps 0, 100, 200, 300, 305). Line style shows carry width: dotted 4 bits, solid 6 bits, dashed 8 bits. Left out to keep the scale readable: the 4-bit current carry (0.03 to 0.07) and the odd carries (flat lines, see the table above).</p>
+    <div class="legend" id="leg3"></div>
+    <div class="panelrow" id="c3"></div>
+  </section>
+
+  <section>
+    <h2>The odd carry freezes slow weights</h2>
+    <p class="cap">A steady push on every weight through the real update function (<span class="mono">ticker_update_v2</span>, 300 steps, CPU). "Distance" is how far the true weight travelled as a share of how far it was pushed. The odd carry's end level stops short of the rounding line, and the clamp throws the extra away every step, so a slowly pushed weight never ticks.</p>
+    <div class="tablewrap"><table id="t2"></table></div>
+  </section>
+
+  <section>
+    <h2>The tests of this reading, and what they showed</h2>
+    <p class="cap">Proposed after W1a, pre-registered as W1d and run on the A100 (10M tokens, seed 1). The "same band, fine carry" test was dropped for the 6-bit settings when the plan was written.</p>
+    <div class="tablewrap"><table id="t3"></table></div>
+  </section>
+
+  <section>
+    <h2>What these numbers can and cannot carry</h2>
+    <div class="note">Full-length numbers (W1b, W1c, W1d) are 3 seeds; their ± is the standard error over seeds unless a row says "paired". The sweep and the W1a grid are one seed each, with the noise of the 256 validation windows only; seed-to-seed noise is about 0.001 to 0.002, so smaller differences there are not readable. W1a ran on a T4 and everything else on an A100 (P1’s own script reproduces P1 there within 0.0001). Not tested: other model sizes, band settings tuned at full length, a 6-bit carry stored one byte per value.</div>
+  </section>
+</div>
+
+<script>
+const DATA = {"cells": [{"bits": 4, "var": "cur", "lr": 0.001, "done": true, "gap": 0.047534, "se": 0.001188, "final": 3.36336, "flips": 0.017006981618119858, "viol": 0, "curve": [[0, 2.2e-05], [100, 0.062597], [200, 0.039582], [300, 0.042703], [305, 0.047534]]}, {"bits": 4, "var": "odd", "lr": 0.001, "done": true, "gap": 0.029727, "se": 0.001161, "final": 3.34555, "flips": 8.834242330166537e-06, "viol": 0, "curve": [[0, 2.2e-05], [100, 0.027885], [200, 0.027184], [300, 0.029193], [305, 0.029727]]}, {"bits": 4, "var": "hys", "lr": 0.001, "done": true, "gap": 0.007187, "se": 0.000536, "final": 3.32301, "flips": 0.0002875775466730565, "viol": 0, "curve": [[0, 2.2e-05], [100, 0.006313], [200, 0.005304], [300, 0.006647], [305, 0.007187]]}, {"bits": 6, "var": "cur", "lr": 0.001, "done": true, "gap": 0.004497, "se": 0.000519, "final": 3.32032, "flips": 0.004078339941707658, "viol": 0, "curve": [[0, 2.2e-05], [100, -0.000248], [200, 0.002931], [300, 0.00403], [305, 0.004497]]}, {"bits": 6, "var": "odd", "lr": 0.001, "done": true, "gap": 0.022578, "se": 0.001007, "final": 3.33841, "flips": 3.4602679342889985e-05, "viol": 0, "curve": [[0, 2.2e-05], [100, 0.018722], [200, 0.019372], [300, 0.02209], [305, 0.022579]]}, {"bits": 6, "var": "hys", "lr": 0.001, "done": true, "gap": 0.003716, "se": 0.000401, "final": 3.31954, "flips": 0.00034515239574291087, "viol": 0, "curve": [[0, 2.2e-05], [100, 0.00506], [200, 0.002795], [300, 0.003409], [305, 0.003716]]}, {"bits": 8, "var": "cur", "lr": 0.001, "done": true, "gap": 9.9e-05, "se": 0.000318, "final": 3.31593, "flips": 0.001287250754273968, "viol": 0, "curve": [[0, 2.2e-05], [100, 8.8e-05], [200, 2.7e-05], [300, -0.000203], [305, 9.9e-05]]}, {"bits": 8, "var": "odd", "lr": 0.001, "done": true, "gap": 0.006057, "se": 0.000506, "final": 3.32188, "flips": 0.0002159048009801794, "viol": 0, "curve": [[0, 2.2e-05], [100, 0.001977], [200, 0.002724], [300, 0.00551], [305, 0.006057]]}, {"bits": 8, "var": "hys", "lr": 0.001, "done": true, "gap": 0.001485, "se": 0.000354, "final": 3.31731, "flips": 0.0003924440454553675, "viol": 0, "curve": [[0, 2.2e-05], [100, 0.002503], [200, 0.001686], [300, 0.001016], [305, 0.001485]]}, {"bits": 4, "var": "cur", "lr": 0.0001, "done": true, "gap": 0.052916, "se": 0.001642, "final": 3.39312, "flips": 0.015672635050958075, "viol": 0, "curve": [[0, 2.2e-05], [100, 0.032268], [200, 0.035006], [300, 0.068435], [305, 0.052916]]}, {"bits": 4, "var": "odd", "lr": 0.0001, "done": true, "gap": 0.014786, "se": 0.000423, "final": 3.35499, "flips": 9.929201730484824e-08, "viol": 0, "curve": [[0, 2.2e-05], [100, 0.01201], [200, 0.014449], [300, 0.014742], [305, 0.014785]]}, {"bits": 4, "var": "hys", "lr": 0.0001, "done": true, "gap": 0.005358, "se": 0.000283, "final": 3.34556, "flips": 2.5790807151009518e-05, "viol": 0, "curve": [[0, 2.2e-05], [100, 0.004891], [200, 0.00539], [300, 0.005317], [305, 0.005358]]}, {"bits": 6, "var": "cur", "lr": 0.0001, "done": true, "gap": -0.000869, "se": 0.000357, "final": 3.33933, "flips": 0.003542800008514781, "viol": 0, "curve": [[0, 2.2e-05], [100, -0.00559], [200, -0.002429], [300, -0.000971], [305, -0.000869]]}, {"bits": 6, "var": "odd", "lr": 0.0001, "done": true, "gap": 0.014761, "se": 0.000419, "final": 3.35496, "flips": 5.204000590760031e-07, "viol": 0, "curve": [[0, 2.2e-05], [100, 0.011993], [200, 0.014427], [300, 0.014724], [305, 0.014761]]}, {"bits": 6, "var": "hys", "lr": 0.0001, "done": true, "gap": 0.003383, "se": 0.000225, "final": 3.34358, "flips": 2.8413215291843493e-05, "viol": 0, "curve": [[0, 2.2e-05], [100, 0.003668], [200, 0.003576], [300, 0.003292], [305, 0.003383]]}, {"bits": 8, "var": "cur", "lr": 0.0001, "done": true, "gap": -0.000673, "se": 0.000191, "final": 3.33953, "flips": 0.0008995491781352479, "viol": 0, "curve": [[0, 2.2e-05], [100, -0.001936], [200, -0.000699], [300, -0.000469], [305, -0.000673]]}, {"bits": 8, "var": "odd", "lr": 0.0001, "done": true, "gap": 0.014423, "se": 0.000413, "final": 3.35462, "flips": 1.66598661446277e-06, "viol": 0, "curve": [[0, 2.2e-05], [100, 0.011656], [200, 0.01409], [300, 0.014373], [305, 0.014423]]}, {"bits": 8, "var": "hys", "lr": 0.0001, "done": true, "gap": 0.001573, "se": 0.000192, "final": 3.34177, "flips": 3.263842421794624e-05, "viol": 0, "curve": [[0, 2.2e-05], [100, 0.002053], [200, 0.001769], [300, 0.001434], [305, 0.001573]]}], "fc": {"0.001": {"final": 3.31583, "flips": 0.0006865246305740419, "curve": [[0, 3.461986066773534], [100, 3.337048601359129], [200, 3.3228064384311438], [300, 3.316416815854609], [305, 3.3158269748091698]]}, "0.0001": {"final": 3.3402, "flips": 6.915198432074654e-05, "curve": [[0, 3.461986066773534], [100, 3.3614208763465285], [200, 3.344977365806699], [300, 3.340335979126394], [305, 3.3402013340964913]]}}, "asof": "2026-12-03 02:58 UTC", "gpu": "Tesla T4", "torch": "2.14.1+cu130", "gate": {"s2": 3.31593}, "w1": {"W1b": {"rows": [{"seed": 1, "final": 3.30999, "minus_ticker": 0.021579531250000002, "se": 0.0011834982556280368, "ok": true, "minus_adamw_float_copy": 0.02601546875, "se_adamw": 0.0009262694235988846, "sr_eco_minus_rtn_eco": 0.057864531250000004, "se_sr": 0.0013241105849022183}, {"seed": 2, "final": 3.30999, "minus_ticker": 0.02077550781250001, "se": 0.001175425717713067, "ok": true, "minus_adamw_float_copy": 0.024113281250000018, "se_adamw": 0.0009586655224860871, "sr_eco_minus_rtn_eco": 0.059306679687499975, "se_sr": 0.0012346464914749365}, {"seed": 3, "final": 3.30942, "minus_ticker": 0.02051453125000001, "se": 0.0011922655302937183, "ok": true, "minus_adamw_float_copy": 0.02477910156250001, "se_adamw": 0.0009355635809781651, "sr_eco_minus_rtn_eco": 0.05923281249999998, "se_sr": 0.0012245122526826663}], "pass_": true, "lr": 0.0003, "gap_to_ticker": [0.02095652343750001, 0.00032048465505158535], "gap_to_adamw_float_copy": [0.024969283854166677, 0.0005572869695637769], "rounding_share": [0.05880134114583332, 0.0004688900638905]}, "W1c": {"name": "8-bit carry + FP8", "rows": [{"seed": 1, "arm": "q4_t8_m8_f8", "final": 3.28938, "gap_fc": 0.002051367187499995, "se": 0.0006098061913554057, "ok_p": true, "gap_ticker": 0.0009766796875000042, "se_ticker": 0.0006034241305564799, "viol": 0, "floored": 0, "bytes": 2.5938, "wall_s": 1671.5}, {"seed": 2, "arm": "q4_t8_m8_f8", "final": 3.2909, "gap_fc": 0.0022962890624999965, "se": 0.000606599002215222, "ok_p": true, "gap_ticker": 0.0016853125000000028, "se_ticker": 0.0005997426834749552, "viol": 0, "floored": 0, "bytes": 2.5938, "wall_s": 1647.7}, {"seed": 3, "arm": "q4_t8_m8_f8", "final": 3.29072, "gap_fc": 0.004106093750000012, "se": 0.0005733909991931593, "ok_p": true, "gap_ticker": 0.0018165234375000106, "se_ticker": 0.000578126887991875, "viol": 0, "floored": 0, "bytes": 2.5938, "wall_s": 1645.4}], "pass_p": true, "gap_fc": [0.002817916666666668, 0.0006479575165426305], "gap_ticker": [0.0014928385416666725, 0.00026084417416080284], "pass_t": true, "float_copy_f8": {"final": 3.28855, "minus_p1_fc": [0.0012210937500000095, 0.000536670707920642], "rounded_final": 3.3102}}, "W1d": {"4": {"name": "4-bit carry, tuned hysteresis + FP8", "rows": [{"seed": 1, "arm": "q4_t4_m8_hysx0.5_f8", "final": 3.30713, "gap_fc": 0.01979804687499999, "se": 0.0008622240325007038, "ok_p": true, "gap_ticker": 0.018723359374999998, "se_ticker": 0.0008519086226419849, "viol": 0, "floored": 0, "bytes": 2.0938, "wall_s": 1670.2}, {"seed": 2, "arm": "q4_t4_m8_hysx0.5_f8", "final": 3.30876, "gap_fc": 0.02016156249999999, "se": 0.0008660123352545927, "ok_p": true, "gap_ticker": 0.019550585937499997, "se_ticker": 0.0008439938229052181, "viol": 0, "floored": 0, "bytes": 2.0938, "wall_s": 1668.4}, {"seed": 3, "arm": "q4_t4_m8_hysx0.5_f8", "final": 3.30866, "gap_fc": 0.022044843750000015, "se": 0.0008144347608517653, "ok_p": true, "gap_ticker": 0.019755273437500012, "se_ticker": 0.0007808945620944954, "viol": 0, "floored": 0, "bytes": 2.0938, "wall_s": 1668.4}], "pass_p": true, "gap_fc": [0.020668151041666666, 0.0006962992681044664], "gap_ticker": [0.01934307291666667, 0.00031544037918326736], "pass_t": false}, "6": {"name": "6-bit carry, tuned hysteresis + FP8", "rows": [{"seed": 1, "arm": "q4_t6_m8_hysx1_soft50_f8", "final": 3.29397, "gap_fc": 0.0066378906249999915, "se": 0.0006927437462671915, "ok_p": true, "gap_ticker": 0.005563203125000001, "se_ticker": 0.0006477351470095857, "viol": 0, "floored": 0, "bytes": 2.3438, "wall_s": 1666.4}, {"seed": 2, "arm": "q4_t6_m8_hysx1_soft50_f8", "final": 3.2974, "gap_fc": 0.008802421874999978, "se": 0.0006961127766615523, "ok_p": true, "gap_ticker": 0.008191445312499985, "se_ticker": 0.0006914946643257389, "viol": 0, "floored": 0, "bytes": 2.3438, "wall_s": 1663.1}, {"seed": 3, "arm": "q4_t6_m8_hysx1_soft50_f8", "final": 3.29621, "gap_fc": 0.009594960937500004, "se": 0.0007653900349699306, "ok_p": true, "gap_ticker": 0.007305390625000003, "se_ticker": 0.0007340698141516749, "viol": 0, "floored": 0, "bytes": 2.3438, "wall_s": 1663.9}], "pass_p": true, "gap_fc": [0.008345091145833325, 0.0008837287960958965], "gap_ticker": [0.007020013020833329, 0.0007720091821039885], "pass_t": true}}, "check": {"final": 3.28829, "p1": 3.28841, "diff": [-0.00011699218750001183, 0.000509322848346508], "torch": "2.14.1+cu130"}, "sweep": {"cells": [{"bits": 4, "setting": "hysx0.5", "lr": 0.001, "gap": 0.005146445312499996, "se": 0.0005636626799852238, "final": 3.32167, "flips": 0.00046930744814774626, "viol": 0}, {"bits": 4, "setting": "hysx0.5", "lr": 0.0001, "gap": 0.0009001562500000077, "se": 0.00029658736049309106, "final": 3.34142, "flips": 5.244541560671457e-05, "viol": 0}, {"bits": 4, "setting": "hysx1", "lr": 0.001, "gap": 0.007112421874999995, "se": 0.000503836067345249, "final": 3.32363, "flips": 0.0002885579081719795, "viol": 0}, {"bits": 4, "setting": "hysx1", "lr": 0.0001, "gap": 0.00561140625000001, "se": 0.00027257387056816966, "final": 3.34613, "flips": 2.5733900658878277e-05, "viol": 0}, {"bits": 4, "setting": "hysx2", "lr": 0.001, "gap": 0.009581328125, "se": 0.0005971209385577214, "final": 3.3261, "flips": 0.0001396069310820152, "viol": 0}, {"bits": 4, "setting": "hysx2", "lr": 0.0001, "gap": 0.011689492187499997, "se": 0.00034277454365150284, "final": 3.3522, "flips": 4.536036110709234e-06, "viol": 0}, {"bits": 4, "setting": "hysx3", "lr": 0.001, "gap": 0.012752773437499991, "se": 0.0007290137640546003, "final": 3.32927, "flips": 8.082605683754502e-05, "viol": 0}, {"bits": 4, "setting": "hysx3", "lr": 0.0001, "gap": 0.013488710937500007, "se": 0.00038118133170187085, "final": 3.354, "flips": 1.3610463083526234e-06, "viol": 0}, {"bits": 4, "setting": "hysx1_soft25", "lr": 0.001, "gap": 0.012305546875000004, "se": 0.0007033981563465161, "final": 3.32883, "flips": 0.006042365085931472, "viol": 0}, {"bits": 4, "setting": "hysx1_soft25", "lr": 0.0001, "gap": -0.002475937500000013, "se": 0.0006665543162262021, "final": 3.33804, "flips": 0.005566025172732004, "viol": 0}, {"bits": 4, "setting": "hysx1_soft50", "lr": 0.001, "gap": 0.018461914062499994, "se": 0.0007615272178088474, "final": 3.33498, "flips": 0.010677385526429477, "viol": 0}, {"bits": 4, "setting": "hysx1_soft50", "lr": 0.0001, "gap": 0.005308437500000006, "se": 0.0008008305218581424, "final": 3.34582, "flips": 0.010052199030118714, "viol": 0}, {"bits": 6, "setting": "hysx0", "lr": 0.001, "gap": 0.003583671874999984, "se": 0.00045151063416497077, "final": 3.32011, "flips": 0.004074467945491335, "viol": 0}, {"bits": 6, "setting": "hysx0", "lr": 0.0001, "gap": -0.0016062109374999911, "se": 0.00032828426864342183, "final": 3.33891, "flips": 0.0035420009628735452, "viol": 0}, {"bits": 6, "setting": "hysx0.5", "lr": 0.001, "gap": 0.0023522265625000142, "se": 0.00042353860680357673, "final": 3.31887, "flips": 0.00047853689625430005, "viol": 0}, {"bits": 6, "setting": "hysx0.5", "lr": 0.0001, "gap": 0.0003374218750000074, "se": 0.00023670526533091452, "final": 3.34085, "flips": 5.0069863904160236e-05, "viol": 0}, {"bits": 6, "setting": "hysx1", "lr": 0.001, "gap": 0.003428085937500004, "se": 0.0004142283156168635, "final": 3.31995, "flips": 0.0003442740734712577, "viol": 0}, {"bits": 6, "setting": "hysx1", "lr": 0.0001, "gap": 0.003274062500000006, "se": 0.0002072313764057799, "final": 3.34379, "flips": 2.8227582389925733e-05, "viol": 0}, {"bits": 6, "setting": "hysx1_soft50", "lr": 0.001, "gap": 0.0020355859374999834, "se": 0.00046129287209940043, "final": 3.31856, "flips": 0.002430529653290172, "viol": 0}, {"bits": 6, "setting": "hysx1_soft50", "lr": 0.0001, "gap": -0.002276874999999994, "se": 0.0003231374395527171, "final": 3.33824, "flips": 0.001987264578234512, "viol": 0}], "fc": {"0.001": {"final": 3.31652, "flips": 0.0006867656001338252}, "0.0001": {"final": 3.34052, "flips": 6.93870670020335e-05}}, "frozen": {"final": 3.35689, "gap": {"0.001": [0.04037238281249998, 0.0013880935714017904], "0.0001": [0.0163790234375, 0.0004462347867707273]}}, "chosen": {"4": "q4_t4_m8_hysx0.5", "6": "q4_t6_m8_hysx1_soft50"}, "flip_prediction": {"rows": [{"lr": 0.001, "best": "hysx0.5", "ratio": 0.6833589918544196, "ok": true}, {"lr": 0.0001, "best": "hysx1_soft25", "ratio": 80.21704062759827, "ok": false}], "holds": false}}}, "p1": {"q4_float_copy_lr0.001": [3.28733, 3.2886, 3.28661], "q4_t8_m8_lr0.001": [3.28841, 3.28921, 3.2889], "eco_adamw_q4_lr0.0001": [3.36785, 3.3693, 3.36865], "q4_float_copy_adamw_lr0.0001": [3.28397, 3.28588, 3.28464]}};
+const VARS = [
+  { key: "cur", name: "current", color: "var(--s-cur)", shape: "circle" },
+  { key: "odd", name: "odd levels", color: "var(--s-odd)", shape: "square" },
+  { key: "hys", name: "hysteresis", color: "var(--s-hys)", shape: "diamond" },
+];
+const V = Object.fromEntries(VARS.map(v => [v.key, v]));
+const LRS = [0.001, 0.0001];
+const lrName = lr => lr === 0.001 ? "1e-3" : "1e-4";
+const NS = "http://www.w3.org/2000/svg";
+const fmtG = g => (g >= 0 ? "+" : "−") + Math.abs(g).toFixed(4);
+const fmtE = x => x == null ? "—" : x.toExponential(1).replace("e-", "e−");
+const cell = (b, v, lr) => DATA.cells.find(c => c.bits === b && c.var === v && c.lr === lr);
+
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function shape(g, s, x, y, color, r = 5.5) {
+  if (s === "circle") return el("circle", { cx: x, cy: y, r, fill: color, stroke: "var(--surface)", "stroke-width": 2 }, g);
+  if (s === "square") return el("rect", { x: x - r + 0.5, y: y - r + 0.5, width: 2 * r - 1, height: 2 * r - 1, rx: 1.5, fill: color, stroke: "var(--surface)", "stroke-width": 2 }, g);
+  const d = r * 1.3; return el("path", { d: `M${x},${y - d}L${x + d},${y}L${x},${y + d}L${x - d},${y}Z`, fill: color, stroke: "var(--surface)", "stroke-width": 2 }, g);
+}
+function legend(id, extra) {
+  const L = document.getElementById(id); L.innerHTML = "";
+  for (const v of VARS) {
+    const s = document.createElement("span"); const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("width", 16); svg.setAttribute("height", 16); svg.style.width = "16px"; shape(svg, v.shape, 8, 8, v.color, 5);
+    s.appendChild(svg); s.append(v.name); L.appendChild(s);
+  }
+  if (extra) { const s = document.createElement("span"); s.innerHTML = extra; L.appendChild(s); }
+}
+function tipFor(panel) {
+  const t = document.createElement("div"); t.className = "tip"; t.hidden = true; panel.appendChild(t);
+  return {
+    show(html, evt) { t.innerHTML = html; t.hidden = false; const r = panel.getBoundingClientRect();
+      let x = evt.clientX - r.left + 12, y = evt.clientY - r.top - 10; if (x + 260 > r.width) x = Math.max(4, x - 280); t.style.left = x + "px"; t.style.top = y + "px"; },
+    hide() { t.hidden = true; }
+  };
+}
+function panel(host, title) {
+  const p = document.createElement("div"); p.className = "panel"; const h = document.createElement("h3"); h.textContent = title; p.appendChild(h);
+  host.appendChild(p); return p;
+}
+function yAxis(svg, y, ticks, x0, x1, fmt) {
+  for (const t of ticks) { el("line", { x1: x0, x2: x1, y1: y(t), y2: y(t), stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    const tx = el("text", { x: x0 - 6, y: y(t) + 3.5, "text-anchor": "end" }, svg); tx.textContent = fmt(t); }
+}
+function cellTip(c) {
+  return `<b>${c.bits}-bit ${V[c.var].name}</b>, lr ${lrName(c.lr)}<br>gap ${fmtG(c.gap)} ± ${c.se.toFixed(4)}<br>codes changed / step ${fmtE(c.flips)}<br>final loss ${c.final.toFixed(5)}`;
+}
+
+// ---------- chart 1: gap by carry width
+let zoom = true;
+function chart1() {
+  const host = document.getElementById("c1"); host.innerHTML = "";
+  const W = 460, H = 300, m = { l: 58, r: 14, t: 18, b: 40 };
+  const [lo, hi] = zoom ? [-0.004, 0.016] : [-0.004, 0.056];
+  const ticks = []; const step = zoom ? 0.004 : 0.01; for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) ticks.push(+t.toFixed(4));
+  for (const lr of LRS) {
+    const p = panel(host, `Muon lr ${lrName(lr)}`); const tip = tipFor(p);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Gap by carry width at lr ${lrName(lr)}` }, p);
+    const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+    const xb = { 4: 0, 6: 1, 8: 2 }; const bw = (W - m.l - m.r) / 3; const x = (b, k) => m.l + bw * (xb[b] + 0.5) + ({ cur: -22, odd: 0, hys: 22 })[k];
+    yAxis(svg, y, ticks, m.l, W - m.r, t => (t > 0 ? "+" : t < 0 ? "−" : "") + Math.abs(t).toFixed(3));
+    el("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: "var(--ink-2)", "stroke-width": 1 }, svg);
+    el("line", { x1: m.l, x2: W - m.r, y1: y(0.002), y2: y(0.002), stroke: "var(--ink-2)", "stroke-width": 1, "stroke-dasharray": "4 4" }, svg);
+    const sl = el("text", { x: W - m.r - 2, y: y(0.002) - 5, "text-anchor": "end", class: "lbl" }, svg); sl.textContent = "selection line 0.002";
+    const zl = el("text", { x: W - m.r - 2, y: y(0) + 13, "text-anchor": "end", class: "lbl" }, svg); zl.textContent = "= float copy";
+    for (const b of [4, 6, 8]) { const t = el("text", { x: m.l + bw * (xb[b] + 0.5), y: H - 14, "text-anchor": "middle", class: "lbl" }, svg); t.textContent = `${b}-bit carry`; }
+    for (const v of VARS) for (const b of [4, 6, 8]) {
+      const c = cell(b, v.key, lr); const cx = x(b, v.key); const g = el("g", {}, svg);
+      if (!c || !c.done) { const t = el("text", { x: cx, y: y(0.0) - 10, "text-anchor": "middle" }, g); t.textContent = "…"; continue; }
+      if (c.gap > hi) {
+        el("path", { d: `M${cx},${m.t - 2}L${cx + 6},${m.t + 8}L${cx - 6},${m.t + 8}Z`, fill: v.color }, g);
+        const t = el("text", { x: cx, y: m.t + 22, "text-anchor": "middle", class: "lbl" }, g); t.textContent = c.gap.toFixed(3);
+      } else {
+        const e1 = Math.max(lo, c.gap - 2 * c.se), e2 = Math.min(hi, c.gap + 2 * c.se);
+        el("line", { x1: cx, x2: cx, y1: y(e1), y2: y(e2), stroke: v.color, "stroke-width": 2, "stroke-linecap": "round" }, g);
+        shape(g, v.shape, cx, y(c.gap), v.color);
+      }
+      const hit = el("rect", { x: cx - 10, y: m.t - 4, width: 20, height: H - m.t - m.b + 8, class: "hit" }, g);
+      hit.addEventListener("mousemove", e => tip.show(cellTip(c), e)); hit.addEventListener("mouseleave", () => tip.hide());
+    }
+  }
+}
+function table1() {
+  const t = document.getElementById("t1");
+  let h = "<thead><tr><th>Carry</th><th>Variant</th><th class=num>Gap, lr 1e-3</th><th class=num>Gap, lr 1e-4</th><th class=num>Codes changed / step (1e-3, 1e-4)</th><th>Meets 0.002 at both</th></tr></thead><tbody>";
+  for (const b of [4, 6, 8]) for (const v of VARS) {
+    const a = cell(b, v.key, 0.001), z = cell(b, v.key, 0.0001);
+    const f = c => c && c.done ? `${fmtG(c.gap)} <span style="color:var(--muted)">± ${c.se.toFixed(4)}</span>` : "running";
+    const q = c => c && c.done && c.gap <= Math.max(2 * c.se, 0.002);
+    const ok = a && z && a.done && z.done ? (q(a) && q(z) ? '<span class="pill pass">yes</span>' : '<span class="pill fail">no</span>') : '<span class="pill run">waiting</span>';
+    h += `<tr><td class=num>${b} bits</td><td><span class="sw" style="background:${v.color}"></span>${v.name}</td><td class=num>${f(a)}</td><td class=num>${f(z)}</td><td class=num>${fmtE(a && a.flips)}, ${fmtE(z && z.flips)}</td><td>${ok}</td></tr>`;
+  }
+  h += `<tr><td class=num>fp32</td><td><span class="sw" style="background:var(--ref)"></span>float copy</td><td class=num>${DATA.fc["0.001"].final.toFixed(5)} (loss)</td><td class=num>${DATA.fc["0.0001"].final.toFixed(5)} (loss)</td><td class=num>${fmtE(DATA.fc["0.001"].flips)}, ${fmtE(DATA.fc["0.0001"].flips)}</td><td>reference</td></tr>`;
+  t.innerHTML = h + "</tbody>";
+}
+
+// ---------- chart 2: flips vs gap
+function chart2() {
+  const host = document.getElementById("c2"); host.innerHTML = "";
+  const W = 460, H = 300, m = { l: 58, r: 16, t: 16, b: 42 };
+  const [x0, x1] = [-7.4, -1.2], [lo, hi] = [-0.005, 0.056];
+  for (const lr of LRS) {
+    const p = panel(host, `Muon lr ${lrName(lr)}`); const tip = tipFor(p);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Code change rate against gap at lr ${lrName(lr)}` }, p);
+    const x = v => m.l + (Math.log10(v) - x0) / (x1 - x0) * (W - m.l - m.r), y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+    yAxis(svg, y, [0, 0.01, 0.02, 0.03, 0.04, 0.05], m.l, W - m.r, t => (t > 0 ? "+" : "") + t.toFixed(2));
+    for (let e = -7; e <= -2; e++) { el("line", { x1: x(10 ** e), x2: x(10 ** e), y1: m.t, y2: H - m.b, stroke: "var(--grid)" }, svg);
+      const t = el("text", { x: x(10 ** e), y: H - m.b + 16, "text-anchor": "middle" }, svg); t.textContent = `1e−${-e}`; }
+    const ax = el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "lbl" }, svg); ax.textContent = "codes changed per step";
+    el("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: "var(--ink-2)" }, svg);
+    const ff = DATA.fc[String(lr)].flips;
+    el("line", { x1: x(ff), x2: x(ff), y1: m.t, y2: H - m.b, stroke: "var(--ref)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+    const fl = el("text", { x: x(ff) + 5, y: m.t + 10, class: "lbl" }, svg); fl.textContent = "float copy";
+    for (const v of VARS) for (const b of [4, 6, 8]) {
+      const c = cell(b, v.key, lr); if (!c || !c.done || c.flips == null) continue;
+      const g = el("g", {}, svg); const cx = x(c.flips), cy = y(c.gap); shape(g, v.shape, cx, cy, v.color);
+      const t = el("text", { x: cx + 9, y: cy - 6, class: "lbl" }, g); t.textContent = b;
+      const hit = el("circle", { cx, cy, r: 12, class: "hit" }, g);
+      hit.addEventListener("mousemove", e => tip.show(cellTip(c), e)); hit.addEventListener("mouseleave", () => tip.hide());
+    }
+  }
+}
+
+// ---------- chart 3: gap over training
+const DASH = { 4: "2 4", 6: "", 8: "7 4" };
+function chart3() {
+  const host = document.getElementById("c3"); host.innerHTML = "";
+  const W = 460, H = 290, m = { l: 58, r: 66, t: 16, b: 40 };
+  const [lo, hi] = [-0.007, 0.009];
+  const series = [[4, "hys"], [6, "cur"], [6, "hys"], [8, "cur"], [8, "hys"]];
+  for (const lr of LRS) {
+    const p = panel(host, `Muon lr ${lrName(lr)}`); const tip = tipFor(p);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Gap during training at lr ${lrName(lr)}` }, p);
+    const x = s => m.l + s / 305 * (W - m.l - m.r), y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+    yAxis(svg, y, [-0.006, -0.003, 0, 0.003, 0.006, 0.009], m.l, W - m.r, t => (t > 0 ? "+" : t < 0 ? "−" : "") + Math.abs(t).toFixed(3));
+    el("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: "var(--ink-2)" }, svg);
+    for (const s of [0, 100, 200, 300]) { const t = el("text", { x: x(s), y: H - m.b + 16, "text-anchor": "middle" }, svg); t.textContent = s; }
+    const ax = el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "lbl" }, svg); ax.textContent = "training step";
+    const ends = [];
+    for (const [b, k] of series) {
+      const c = cell(b, k, lr); if (!c || !c.done) continue; const v = V[k];
+      const pts = c.curve.map(([s, g]) => [x(s), y(Math.max(lo, Math.min(hi, g)))]);
+      el("path", { d: "M" + pts.map(q => q.join(",")).join("L"), fill: "none", stroke: v.color, "stroke-width": 2, "stroke-dasharray": DASH[b], "stroke-linejoin": "round" }, svg);
+      c.curve.forEach(([s, g], i) => { if (i === 0) return; const hit = el("circle", { cx: pts[i][0], cy: pts[i][1], r: 9, class: "hit" }, svg);
+        hit.addEventListener("mousemove", e => tip.show(`<b>${b}-bit ${v.name}</b>, lr ${lrName(lr)}<br>step ${s}: gap ${fmtG(g)}`, e)); hit.addEventListener("mouseleave", () => tip.hide()); });
+      ends.push({ y: pts[pts.length - 1][1], text: `${b} ${k === "cur" ? "cur" : "hys"}` });
+    }
+    ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 12);
+    for (const e of ends) { const t = el("text", { x: W - m.r + 6, y: e.y + 4, class: "lbl" }, svg); t.textContent = e.text; }
+  }
+}
+
+
+// ---------- wave 1 results
+const W1 = DATA.w1;
+const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+const seOf = a => { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1) / a.length); };
+function frontier() {
+  const fc = DATA.p1["q4_float_copy_lr0.001"], tk = DATA.p1["q4_t8_m8_lr0.001"];
+  const eco = W1.W1b.rows.map(r => r.final);
+  const P = [
+    { name: "4-bit carry, band ½", short: "4-bit carry", b: 2.0938, g: W1.W1d["4"].gap_fc, kind: "tk", pass: W1.W1d["4"].pass_t },
+    { name: "6-bit carry, band 1 soft ½", short: "6-bit carry", b: 2.3438, g: W1.W1d["6"].gap_fc, kind: "tk", pass: W1.W1d["6"].pass_t },
+    { name: "8-bit carry (final format)", short: "8-bit carry", b: 2.5938, g: W1.W1c.gap_fc, kind: "tk", pass: W1.W1c.pass_t },
+    { name: "P1's format (8-bit, fp32 scales)", short: "P1 format", b: 2.7812, g: [mean(tk.map((x, i) => x - fc[i])), seOf(tk.map((x, i) => x - fc[i]))], kind: "p1" },
+    { name: "4-bit float copy (fp32 weights)", short: "float copy", b: 8, g: [0, 0], kind: "fc" },
+    { name: "ECO-AdamW, round to nearest", short: "ECO-AdamW (nearest)", b: 8.75, g: [mean(eco.map((x, i) => x - fc[i])), seOf(eco.map((x, i) => x - fc[i]))], kind: "eco" },
+  ];
+  const K = { tk: ["var(--s-hys)", "diamond", "ticker, tuned carry (W1c, W1d)"], p1: ["var(--s-cur)", "circle", "ticker, P1"], fc: ["var(--ref)", "circle", "float copy"], eco: ["var(--s-odd)", "square", "ECO-AdamW"] };
+  const L = document.getElementById("legF"); L.innerHTML = "";
+  for (const k in K) { const sp = document.createElement("span"); const sv = document.createElementNS(NS, "svg"); sv.setAttribute("width", 16); sv.setAttribute("height", 16); sv.style.width = "16px"; shape(sv, K[k][1], 8, 8, K[k][0], 5); sp.appendChild(sv); sp.append(K[k][2]); L.appendChild(sp); }
+  const host = document.getElementById("cF"); host.innerHTML = ""; const tip = tipFor(host);
+  const W = 920, H = 330, m = { l: 62, r: 20, t: 18, b: 44 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Bytes per weight against loss gap for each format" }, host);
+  const lx = v => Math.log10(v), [a0, a1] = [lx(1.9), lx(10)];
+  const x = v => m.l + (lx(v) - a0) / (a1 - a0) * (W - m.l - m.r), y = g => m.t + (0.028 - g) / 0.032 * (H - m.t - m.b);
+  yAxis(svg, y, [-0.004, 0, 0.004, 0.008, 0.012, 0.016, 0.020, 0.024, 0.028], m.l, W - m.r, t => (t > 0 ? "+" : t < 0 ? "−" : "") + Math.abs(t).toFixed(3));
+  for (const t of [2, 2.5, 3, 4, 6, 8, 10]) { const tx = el("text", { x: x(t), y: H - m.b + 18, "text-anchor": "middle" }, svg); tx.textContent = t; }
+  const xl = el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "lbl" }, svg); xl.textContent = "bytes per hidden weight during training (log scale)";
+  const yl = el("text", { x: 14, y: (m.t + H - m.b) / 2, "text-anchor": "middle", class: "lbl", transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})` }, svg); yl.textContent = "gap to float copy";
+  el("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: "var(--ink-2)", "stroke-width": 1 }, svg);
+  el("line", { x1: m.l, x2: W - m.r, y1: y(0.010), y2: y(0.010), stroke: "var(--ink-2)", "stroke-width": 1, "stroke-dasharray": "5 4" }, svg);
+  const tl = el("text", { x: W - m.r - 4, y: y(0.010) - 6, "text-anchor": "end" }, svg); tl.textContent = "tight line 0.010";
+  const off = { "4-bit carry": [10, 4, "start"], "6-bit carry": [10, 4, "start"], "8-bit carry": [0, -16, "middle"], "P1 format": [10, 16, "start"], "float copy": [0, -14, "middle"], "ECO-AdamW (nearest)": [-12, 4, "end"] };
+  for (const p of P) {
+    const g = el("g", {}, svg), cx = x(p.b), cy = y(p.g[0]), e = 2 * (p.g[1] || 0);
+    if (e) el("line", { x1: cx, x2: cx, y1: y(p.g[0] - e), y2: y(p.g[0] + e), stroke: K[p.kind][0], "stroke-width": 2 }, g);
+    shape(g, K[p.kind][1], cx, cy, K[p.kind][0], 6.5);
+    const [dx, dy, an] = off[p.short]; const t = el("text", { x: cx + dx, y: cy + dy, "text-anchor": an, class: "lbl" }, g); t.textContent = p.short;
+    const hit = el("circle", { cx, cy, r: 13, class: "hit" }, g);
+    hit.addEventListener("mousemove", ev => tip.show(`<b>${p.name}</b><br>${p.b.toFixed(2)} bytes per weight<br>gap ${fmtG(p.g[0])} ± ${(p.g[1] || 0).toFixed(4)}`, ev)); hit.addEventListener("mouseleave", () => tip.hide());
+  }
+  let h = "<thead><tr><th>Format</th><th class=num>Bytes / weight</th><th class=num>Gap to float copy</th><th>Lines</th></tr></thead><tbody>";
+  const lines = { "4-bit carry": "W1d-P pass · W1d-T <b style='color:var(--bad)'>fail</b>", "6-bit carry": "W1d-P pass · W1d-T <b style='color:var(--good)'>pass</b>", "8-bit carry": "W1c <b style='color:var(--good)'>pass</b>", "P1 format": "P1a pass (P1)", "float copy": "reference", "ECO-AdamW (nearest)": "W1b: ticker ahead in every seed" };
+  for (const p of P) h += `<tr><td>${p.name}</td><td class=num>${p.b.toFixed(2)}</td><td class=num>${fmtG(p.g[0])} ± ${(p.g[1] || 0).toFixed(4)}</td><td>${lines[p.short]}</td></tr>`;
+  document.getElementById("tF").innerHTML = h + "</tbody>";
+}
+function ecoChart() {
+  const host = document.getElementById("cE"); host.innerHTML = ""; const tip = tipFor(host);
+  const fc = mean(DATA.p1["q4_float_copy_lr0.001"]), tk = mean(DATA.p1["q4_t8_m8_lr0.001"]), sr = mean(DATA.p1["eco_adamw_q4_lr0.0001"]), rtn = mean(W1.W1b.rows.map(r => r.final));
+  const W = 920, H = 170, m = { l: 30, r: 30 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Final loss of the float copy, ticker, and two ECO variants on one line" }, host);
+  const [lo, hi] = [3.28, 3.375]; const x = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r), ty = 92;
+  el("line", { x1: m.l, x2: W - m.r, y1: ty, y2: ty, stroke: "var(--ink-2)" }, svg);
+  for (let t = 3.28; t <= 3.3751; t += 0.01) { el("line", { x1: x(t), x2: x(t), y1: ty - 4, y2: ty + 4, stroke: "var(--ink-2)" }, svg); const tx = el("text", { x: x(t), y: ty + 20, "text-anchor": "middle" }, svg); tx.textContent = t.toFixed(2); }
+  const br = (a, b, yy, txt) => { el("path", { d: `M${x(a)},${yy + 6}V${yy}H${x(b)}V${yy + 6}`, fill: "none", stroke: "var(--ink-2)", "stroke-width": 1.2 }, svg);
+    const t = el("text", { x: (x(a) + x(b)) / 2, y: yy - 6, "text-anchor": "middle", class: "lbl" }, svg); t.textContent = txt; };
+  br(tk, rtn, 44, `where the error goes: +${(rtn - tk).toFixed(3)}`);
+  br(rtn, sr, 44, `random rounding: +${(sr - rtn).toFixed(3)}`);
+  const pts = [["float copy", fc, "var(--ref)", "circle", 1], ["ticker (P1)", tk, "var(--s-cur)", "circle", -1], ["ECO-AdamW, nearest (W1b)", rtn, "var(--s-odd)", "square", 1], ["ECO-AdamW, random (P1)", sr, "var(--s-odd)", "square", 1]];
+  for (const [n, v, c, sh, side] of pts) { const g = el("g", {}, svg); shape(g, sh, x(v), ty, c, 7);
+    const t = el("text", { x: x(v), y: side > 0 ? ty + 40 : ty + 56, "text-anchor": n.startsWith("float") ? "end" : n.startsWith("ticker") ? "start" : "middle", class: "lbl" }, g); t.textContent = n;
+    const hit = el("circle", { cx: x(v), cy: ty, r: 12, class: "hit" }, g); hit.addEventListener("mousemove", ev => tip.show(`<b>${n}</b><br>final loss ${v.toFixed(5)} (mean of 3 seeds)`, ev)); hit.addEventListener("mouseleave", () => tip.hide()); }
+}
+function sweepChart() {
+  const host = document.getElementById("cS"); host.innerHTML = "";
+  const NAMES = { "hysx0": "band 0 (plain)", "hysx0.5": "band ½", "hysx1": "band 1 (W1a)", "hysx2": "band 2", "hysx3": "band 3", "hysx1_soft25": "band 1, soft ¼", "hysx1_soft50": "band 1, soft ½" };
+  const chosen = W1.sweep.chosen;
+  const L = document.getElementById("legS");
+  L.innerHTML = `<span><svg width="16" height="16" style="width:16px"><circle cx="8" cy="8" r="5" fill="var(--accent)"/></svg>Muon lr 1e-3</span><span><svg width="16" height="16" style="width:16px"><path d="M8,2L14,8L8,14L2,8Z" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="2"/></svg>Muon lr 1e-4</span><span>flips per step in the tooltip</span>`;
+  for (const b of [4, 6]) {
+    const p = panel(host, `${b}-bit carry`); const tip = tipFor(p);
+    const rows = [...new Set(W1.sweep.cells.filter(c => c.bits === b).map(c => c.setting))];
+    const W = 460, rh = 34, m = { l: 118, r: 14, t: 10, b: 36 }, H = m.t + m.b + rh * rows.length;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Sweep gaps at ${b} bits` }, p);
+    const [lo, hi] = [-0.004, 0.02]; const x = g => m.l + (g - lo) / (hi - lo) * (W - m.l - m.r);
+    for (const t of [-0.004, 0, 0.004, 0.008, 0.012, 0.016, 0.02]) { el("line", { x1: x(t), x2: x(t), y1: m.t, y2: H - m.b, stroke: t === 0 ? "var(--ink-2)" : "var(--grid)" }, svg);
+      const tx = el("text", { x: x(t), y: H - m.b + 16, "text-anchor": "middle" }, svg); tx.textContent = (t > 0 ? "+" : t < 0 ? "−" : "") + Math.abs(t).toFixed(3); }
+    const xl = el("text", { x: (m.l + W - m.r) / 2, y: H - 4, "text-anchor": "middle", class: "lbl" }, svg); xl.textContent = "gap to float copy";
+    rows.forEach((r, i) => {
+      const cy = m.t + rh * (i + 0.5), isC = chosen && chosen[String(b)] === `q4_t${b}_m8_${r}`;
+      if (isC) el("rect", { x: 2, y: cy - rh / 2 + 2, width: W - 4, height: rh - 4, rx: 4, fill: "var(--good-bg)" }, svg);
+      const t = el("text", { x: m.l - 8, y: cy + 4, "text-anchor": "end", class: "lbl", "font-weight": isC ? 600 : 400 }, svg); t.textContent = NAMES[r] + (isC ? " ✓" : "");
+      const cs = W1.sweep.cells.filter(c => c.bits === b && c.setting === r);
+      const [c3, c4] = [cs.find(c => c.lr === 0.001), cs.find(c => c.lr === 0.0001)];
+      el("line", { x1: x(c3.gap), x2: x(c4.gap), y1: cy, y2: cy, stroke: "var(--rule)", "stroke-width": 2 }, svg);
+      for (const c of [c3, c4]) { const g = el("g", {}, svg), cx = x(c.gap);
+        el("line", { x1: x(c.gap - 2 * c.se), x2: x(c.gap + 2 * c.se), y1: cy, y2: cy, stroke: c.lr === 0.001 ? "var(--accent)" : "var(--ink-2)", "stroke-width": 1.5 }, g);
+        if (c.lr === 0.001) shape(g, "circle", cx, cy, "var(--accent)", 5.5); else el("path", { d: `M${cx},${cy - 6.5}L${cx + 6.5},${cy}L${cx},${cy + 6.5}L${cx - 6.5},${cy}Z`, fill: "var(--surface)", stroke: "var(--ink-2)", "stroke-width": 2 }, g);
+        const hit = el("circle", { cx, cy, r: 11, class: "hit" }, g);
+        hit.addEventListener("mousemove", ev => tip.show(`<b>${b}-bit ${NAMES[r]}</b>, lr ${lrName(c.lr)}<br>gap ${fmtG(c.gap)} ± ${c.se.toFixed(4)}<br>codes changed / step ${fmtE(c.flips)}<br>float copy ${fmtE(W1.sweep.fc[c.lr === 0.001 ? "0.001" : "0.0001"].flips)}`, ev));
+        hit.addEventListener("mouseleave", () => tip.hide()); }
+    });
+  }
+}
+function lengthChart() {
+  const host = document.getElementById("cL"); host.innerHTML = ""; const tip = tipFor(host);
+  const sw = (b, s) => W1.sweep.cells.find(c => c.bits === b && c.setting === s && c.lr === 0.001).gap;
+  const a8 = DATA.cells.find(c => c.bits === 8 && c.var === "cur" && c.lr === 0.001);
+  const R = [["4-bit, band ½", sw(4, "hysx0.5"), W1.W1d["4"].gap_fc[0]], ["6-bit, band 1 soft ½", sw(6, "hysx1_soft50"), W1.W1d["6"].gap_fc[0]], ["8-bit, plain (10M on the T4)", a8.gap, W1.W1c.gap_fc[0]]];
+  const W = 920, H = 260, m = { l: 62, r: 300, t: 16, b: 36 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Gap after 10M tokens and after 100M tokens for each carry width" }, host);
+  const y = g => m.t + (0.024 - g) / 0.026 * (H - m.t - m.b), [xa, xb] = [m.l + 120, W - m.r - 40];
+  yAxis(svg, y, [0, 0.004, 0.008, 0.012, 0.016, 0.020, 0.024], m.l, W - m.r + 20, t => "+" + t.toFixed(3));
+  for (const [xx, t] of [[xa, "10M tokens (tuning, seed 1)"], [xb, "100M tokens (3 seeds, FP8)"]]) { const tx = el("text", { x: xx, y: H - 10, "text-anchor": "middle", class: "lbl" }, svg); tx.textContent = t; }
+  for (const [n, g0, g1] of R) { const g = el("g", {}, svg);
+    el("line", { x1: xa, x2: xb, y1: y(g0), y2: y(g1), stroke: "var(--accent)", "stroke-width": 2 }, g);
+    shape(g, "circle", xa, y(g0), "var(--accent)", 5); shape(g, "circle", xb, y(g1), "var(--accent)", 5);
+    const t = el("text", { x: xb + 12, y: y(g1) + 4, class: "lbl" }, g); t.textContent = `${n}: ${fmtG(g0)} → ${fmtG(g1)}`;
+    const hit = el("line", { x1: xa, x2: xb, y1: y(g0), y2: y(g1), stroke: "transparent", "stroke-width": 14 }, g);
+    hit.addEventListener("mousemove", ev => tip.show(`<b>${n}</b><br>10M: ${fmtG(g0)}<br>100M: ${fmtG(g1)} (×${(g1 / Math.max(g0, 1e-4)).toFixed(1)})`, ev)); hit.addEventListener("mouseleave", () => tip.hide()); }
+}
+
+// ---------- static sections
+function status() {
+  const done = DATA.cells.filter(c => c.done).length, all = DATA.cells.length;
+  const b = W1.W1b, c = W1.W1c, d4 = W1.W1d["4"], d6 = W1.W1d["6"];
+  const items = [
+    ["pass", "Code check W1-G and the A100 check", `Both scripts agree on the T4 (${DATA.gate.s2.toFixed(5)}); P1's script on today's A100 gives ${W1.check.final.toFixed(5)} against P1's ${W1.check.p1.toFixed(5)}.`],
+    ["pass", "W1a-P: the boundary diagnosis", "4-bit hysteresis has 10–15% of the plain 4-bit carry's gap. The selection rule keeps the 8-bit carry."],
+    ["pass", "W1b: ticker vs a fair ECO", `The ticker is ahead of round-to-nearest ECO-AdamW by ${fmtG(b.gap_to_ticker[0])} ± ${b.gap_to_ticker[1].toFixed(4)} (every seed, 17+ SE). Random rounding was ${b.rounding_share[0].toFixed(3)} of P1's 0.080.`],
+    ["pass", "W1c: final format, 8-bit carry + FP8", `${fmtG(c.gap_fc[0])} ± ${c.gap_fc[1].toFixed(4)} to the float copy at 2.59 bytes per weight (line: +0.03 per seed).`],
+    ["pass", "W1d: 6-bit tuned carry", `${fmtG(d6.gap_fc[0])} ± ${d6.gap_fc[1].toFixed(4)} at 2.34 bytes: passes both lines, including the tight one (≤ 0.010).`],
+    ["fail", "W1d-T: 4-bit tuned carry", `${fmtG(d4.gap_fc[0])} ± ${d4.gap_fc[1].toFixed(4)} at 2.09 bytes: passes the +0.03 line, fails the tight one.`],
+    ["fail", "Flip-rate prediction", "At lr 1e-4 the best 4-bit setting flipped 80 times as often as the float copy, not within 3 times: the 'U' reading was wrong there."],
+  ];
+  const map = { pass: "passed", run: "running", wait: "next", fail: "failed" };
+  document.getElementById("status").innerHTML = items.map(([k, a, b]) => `<div class="st"><span class="pill ${k}">${map[k]}</span><div class="what">${a}</div><div class="detail">${b}</div></div>`).join("");
+}
+function facts() {
+  const c = (b, v, lr) => cell(b, v, lr) && cell(b, v, lr).done ? cell(b, v, lr) : null;
+  const fcf = DATA.fc["0.0001"].flips, fcf3 = DATA.fc["0.001"].flips;
+  const odd = c(4, "odd", 0.0001);
+  const hy = [4, 6, 8].map(b => c(b, "hys", 0.0001));
+  const share = hy.map(h => h && odd ? Math.round(100 * h.gap / odd.gap) + "%" : "—");
+  const F = [
+    ["At lr 1e-4, almost no weights move in 10M tokens.",
+     `In the float copy only ${fmtE(fcf)} of the 4-bit codes change per step, so at most about ${(100 * fcf * 305).toFixed(0)}% of weights ever change over the whole run (${(100 * fcf3 * 305).toFixed(0)}% at lr 1e-3). By our rough estimate one step moves a weight about a ten-thousandth of a grid gap, so the only weights that can change are ones already sitting next to a rounding line. Learning in the big matrices at this rate means: which of those few weights get nudged across.`],
+    ["The odd carry is a frozen-weight control by accident.",
+     `Its gap at lr 1e-4 is ${odd ? odd.gap.toFixed(4) : "—"} at 4, 6 and 8 bits alike, with the same curve over training, and its weights barely change. That is what you get with the big matrices frozen and only the embeddings, norms and biases training (AdamW trains those in every arm). So about 0.015 is everything the big matrices learn at lr 1e-4 in this run.`],
+    ["Measured that way, hysteresis loses a share of the learning that falls with carry width.",
+     `At lr 1e-4 its gap is ${share.join(", ")} of the frozen gap at 4, 6 and 8 bits. Its weights change code about ${fmtE(hy[1] && hy[1].flips)} per step at every width, below the float copy's ${fmtE(fcf)}: a weight has to go a band (δ) past the line before it ticks, and when weights move a ten-thousandth of a gap per step even a small band blocks some real moves.`],
+    ["The current carry turns its own rounding noise into flips.",
+     `The carry is rounded at random every step, which jiggles each true weight a little. A weight sitting on the rounding line then flips on that jiggle alone. Its flip rate does not depend on the learning rate (4 bits: ${fmtE(c(4, "cur", 0.001) && c(4, "cur", 0.001).flips)} and ${fmtE(c(4, "cur", 0.0001) && c(4, "cur", 0.0001).flips)}) and it fits a rough count: about 1 weight in 14 sits on the end level at 4 bits (1 in 62 at 6, 1 in 254 at 8); if each flips about one step in four, that gives 1.8%, 0.4% and 0.1% per step, against 1.6–1.7%, 0.35–0.41% and 0.09% measured. At 4 bits the jiggle is a 14th of a gap and these flips are noise; that is the +0.05.`],
+    ["At 6 bits and lr 1e-4 a little noise helps; at lr 1e-3 it costs.",
+     "With a 6-bit carry the jiggle is small. At lr 1e-4, where only near-line weights can learn, it lets more of them respond, so the current carry beats even the float copy early on (−0.0056 at step 100, −0.0009 at the end), much as rounding at random can. Hysteresis takes that jiggle away and adds its band, so it loses (+0.0034). At lr 1e-3 the weights move ten times further, the jiggle adds up over the run (the 6-bit gap grows from 0 to +0.0045), and the two variants end level within one seed's noise."],
+    ["Across all cells the points make a rough U around the float copy's flip rate.",
+     "Far left (odd, frozen): +0.015 to +0.030. Left (hysteresis): +0.0015 to +0.007. At or just right of the float copy line (6- and 8-bit current): −0.0009 to +0.0045. Far right (4-bit current): +0.05. The float copy changes a code exactly when its full-precision weight crosses a line, so matching its rate is a sensible target. This is a pattern over 18 single-seed cells with carry width mixed in, not yet a law."],
+    ["So hysteresis is a noise filter with a price.",
+     "The band blocks flips caused by the carry's own noise (worth a lot at 4 bits) and also blocks small real moves (a cost everywhere, largest when weights move slowly). Today the band is tied to the carry width (1/12, 1/60, 1/252 of a gap); its best size is probably set by the noise instead. That is a tuning question, and the tests below would answer it."],
+  ];
+  const NOTE = { 1: "W1d: confirmed. The frozen control on the A100 is +0.0164 at lr 1e-4, against odd's +0.0148.", 5: "W1d: confirmed and stronger. At lr 1e-4 the soft bands (more noise) beat the float copy at 4 and 6 bits (−0.0025, −0.0023).", 5.5: "", 6: "W1d: wrong at lr 1e-4. The best 4-bit setting there flipped 80× the float copy's rate. At lr 1e-3 it held (0.7×). Matching the float copy's flip rate is not the target.", 7: "W1d: half right. A narrower band (½) was best at 4 bits; wider bands lost at both rates. But the cost grows with training: +0.005 at 10M became +0.021 at 100M." };
+  document.getElementById("facts").innerHTML = F.map((f, i) => `<div class="fact"><div class="n">${i + 1}</div><h3>${f[0]}</h3><p>${f[1]}</p>${NOTE[i] ? `<p style="color:var(--good)"><b>${NOTE[i]}</b></p>` : ""}</div>`).join("");
+}
+function table2() {
+  const R = [[4, "current", "1.00", "1.00", "2.9e−3", "1.7e−2"], [4, "odd levels", "0.52", "0.46", "0", "8.5e−3"], [4, "hysteresis", "1.00", "1.00", "2.7e−3", "1.6e−2"],
+             [8, "current", "1.00", "1.00", "2.8e−3", "1.6e−2"], [8, "odd levels", "0.97", "1.00", "2.6e−3", "1.6e−2"], [8, "hysteresis", "1.00", "1.00", "2.8e−3", "1.6e−2"]];
+  let h = "<thead><tr><th>Carry</th><th>Variant</th><th class=num>Distance, slow push</th><th class=num>Distance, 10× push</th><th class=num>Ticks / step, slow</th><th class=num>Ticks / step, 10×</th></tr></thead><tbody>";
+  for (const r of R) h += `<tr><td class=num>${r[0]} bits</td><td>${r[1]}</td><td class=num>${r[2]}</td><td class=num>${r[3]}</td><td class=num>${r[4]}</td><td class=num>${r[5]}</td></tr>`;
+  document.getElementById("t2").innerHTML = h + "</tbody>";
+}
+function table3() {
+  const R = [
+    ["Wider band, 4 bits", "Band 2 and 3, both rates", "Worse at both rates: +0.0096 / +0.0117 (band 2), +0.0128 / +0.0135 (band 3), against band 1's +0.0071 / +0.0056. Blocking real moves dominates."],
+    ["Narrower band, 4 and 6 bits", "Band ½, both rates (added when the plan was written)", "Best plain setting at both widths: 4 bits +0.0052 / +0.0009, 6 bits +0.0024 / +0.0003. Picked for 4 bits."],
+    ["Softer band, 4 and 6 bits", "p = ¼ and ½ at 4 bits, ½ at 6 bits", "Helps at lr 1e-4 (4-bit soft ¼ −0.0025, 6-bit soft ½ −0.0023), hurts at lr 1e-3 at 4 bits (+0.012, +0.018). Picked for 6 bits (best average)."],
+    ["Frozen control", "Hidden matrices never updated", "+0.0404 (lr 1e-3) and +0.0164 (lr 1e-4): the odd carry at lr 1e-4 (+0.0148) is close to frozen, as read."],
+  ];
+  let h = "<thead><tr><th>Test</th><th>Runs</th><th>What it showed (gap at lr 1e-3 / 1e-4)</th></tr></thead><tbody>";
+  for (const r of R) h += `<tr><td><b>${r[0]}</b></td><td style="white-space:normal;min-width:200px">${r[1]}</td><td style="white-space:normal;min-width:300px">${r[2]}</td></tr>`;
+  document.getElementById("t3").innerHTML = h + "</tbody>";
+}
+// ---------- progress
+function progress() {
+  const S = 6, Lg = 60; // px for 10M / 100M tokens
+  const rep = (k, n, w) => Array.from({ length: n }, () => [k, w]);
+  const R = [
+    ["Code check", "W1-G", rep("done", 2, S), [["pass", "W1-G passed"]]],
+    ["Carry grid", "W1a · 10M tokens each", rep("done", 20, S), [["pass", "W1a-P passed"], ["pass", "carry chosen: 8-bit current"]]],
+    ["ECO learning-rate tuning", "W1b · 10M tokens each, T4 + 2 on the A100", [["crash", S], ["done", S], ["crash", S], ["done", S], ["done", S], ["done", S], ["done", S], ["done", S]], [["pass", "rate 3e-4 for round-to-nearest"]]],
+    ["ECO at full length", "W1b · 100M tokens, seeds 1–3", rep("done", 3, Lg), [["pass", "W1b passed"]]],
+    ["Final format at full length", "W1c · 8-bit carry + FP8, + float copy with FP8", rep("done", 4, Lg), [["pass", "W1c passed"]]],
+    ["A100 check", "P1's script, seed 1", rep("done", 1, Lg), [["pass", "matches P1 within 0.0001"]]],
+    ["Hysteresis band sweep", "W1d · 10M tokens each", rep("done", 23, S), [["fail", "flip-rate prediction failed"]]],
+    ["Tuned 4- and 6-bit carries", "W1d · 100M tokens, seeds 1–3 each", rep("done", 6, Lg), [["pass", "W1d-P both"], ["pass", "W1d-T 6-bit"], ["fail", "W1d-T 4-bit"]]],
+  ];
+  const tok = { [S]: 10, [Lg]: 100 };
+  let done = 0, sure = 0, all = 0;
+  for (const r of R) for (const [k, w] of r[2]) { const t = tok[w]; all += t; if (k !== "maybe") sure += t; if (k === "done" || k === "crash") done += t; }
+  const pl = { pass: "✓", wait: "open", fail: "✗" };
+  document.getElementById("prog").innerHTML = R.map(([a, b, bl, ln]) =>
+    `<div class="prow"><div class="nm">${a}<small>${b}</small></div><div class="blocks">${bl.map(([k, w]) => `<span class="blk ${k}" style="width:${w}px" title="${k}"></span>`).join("")}</div>` +
+    (ln.length ? `<div class="lines">${ln.map(([k, t]) => `<span class="pill ${k}">${pl[k]}: ${t}</span>`).join("")}</div>` : "") + `</div>`).join("");
+  document.getElementById("legP").innerHTML = [["done", "done"], ["run", "running"], ["todo", "to do"], ["maybe", "only if needed"], ["crash", "trained, failed the final grid check"]]
+    .map(([k, t]) => `<span><span class="blk ${k}" style="width:16px;display:inline-block"></span>${t}</span>`).join("");
+  document.getElementById("progsum").textContent = `Wave 1 is done: ${done}M training tokens in ${R.reduce((n, r) => n + r[2].length, 0)} runs, 44.0 Colab units (cap 50, raised from 30). Built ${DATA.asof}.`;
+}
+
+// ---------- the hysteresis knob
+function knob() {
+  const host = document.getElementById("knob"); host.innerHTML = ""; const tip = tipFor(host);
+  const W = 960, rowH = 205, m = { l: 20, r: 20 }, H = rowH * 2 + 10;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Code change rate of every cell on one line per learning rate, with the float copy as target" }, host);
+  const defs = el("defs", {}, svg); const mk = el("marker", { id: "arr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M0,0L10,5L0,10Z", fill: "var(--ink-2)" }, mk);
+  const [x0, x1] = [-7.4, -1.3]; const x = v => m.l + (Math.log10(v) - x0) / (x1 - x0) * (W - m.l - m.r);
+  LRS.forEach((lr, i) => {
+    const top = i * (rowH + 10), ty = top + 100; const ff = DATA.fc[String(lr)].flips;
+    el("rect", { x: m.l, y: top + 4, width: x(ff) - m.l, height: rowH - 8, fill: "var(--zoneL)" }, svg);
+    el("rect", { x: x(ff), y: top + 4, width: W - m.r - x(ff), height: rowH - 8, fill: "var(--zoneR)" }, svg);
+    const h = el("text", { x: m.l + 8, y: top + 22, class: "lbl", "font-weight": 600 }, svg); h.textContent = `Muon lr ${lrName(lr)}`;
+    const zl = el("text", { x: x(ff) - 8, y: top + 22, "text-anchor": "end" }, svg); zl.textContent = "← fewer flips: real moves blocked";
+    const zr = el("text", { x: x(ff) + 8, y: top + 22 }, svg); zr.textContent = "more flips: noise →";
+    el("line", { x1: m.l, x2: W - m.r, y1: ty, y2: ty, stroke: "var(--ink-2)", "stroke-width": 1 }, svg);
+    for (let e = -7; e <= -2; e++) { el("line", { x1: x(10 ** e), x2: x(10 ** e), y1: ty - 4, y2: ty + 4, stroke: "var(--ink-2)" }, svg);
+      const t = el("text", { x: x(10 ** e), y: ty + 17, "text-anchor": "middle" }, svg); t.textContent = `1e−${-e}`; }
+    el("line", { x1: x(ff), x2: x(ff), y1: ty - 12, y2: ty + 24, stroke: "var(--ink)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+    const fl = el("text", { x: x(ff), y: ty + 36, "text-anchor": "middle", class: "lbl", "font-weight": 600 }, svg); fl.textContent = "float copy (target)";
+    const pts = [];
+    for (const v of VARS) for (const b of [4, 6, 8]) { const c = cell(b, v.key, lr); if (c && c.done && c.flips != null) pts.push(c); }
+    for (const c of pts) { const g = el("g", {}, svg); shape(g, V[c.var].shape, x(c.flips), ty, V[c.var].color, 6);
+      const hit = el("circle", { cx: x(c.flips), cy: ty, r: 11, class: "hit" }, g);
+      hit.addEventListener("mousemove", e => tip.show(cellTip(c), e)); hit.addEventListener("mouseleave", () => tip.hide()); }
+    // labels: current carry one per cell above; hysteresis and odd as groups
+    for (const c of pts.filter(c => c.var === "cur")) {
+      const a = el("text", { x: x(c.flips), y: ty - 30, "text-anchor": "middle", class: "lbl" }, svg); a.textContent = `cur ${c.bits}`;
+      const b2 = el("text", { x: x(c.flips), y: ty - 16, "text-anchor": "middle" }, svg); b2.textContent = fmtG(c.gap); }
+    const grp = (k, above, name) => { const cs = pts.filter(c => c.var === k).sort((a, b) => a.bits - b.bits); if (!cs.length) return null;
+      const cx = cs.reduce((s, c) => s + x(c.flips), 0) / cs.length;
+      const a = el("text", { x: cx, y: above ? ty - 58 : ty + 52, "text-anchor": "middle", class: "lbl" }, svg); a.textContent = name;
+      const b2 = el("text", { x: cx, y: above ? ty - 44 : ty + 66, "text-anchor": "middle" }, svg); b2.textContent = cs.map(c => `${c.bits}: ${fmtG(c.gap)}`).join("  ");
+      return cx; };
+    const hx = grp("hys", true, "hysteresis 4 · 6 · 8 bits");
+    grp("odd", false, "odd levels 4 · 6 · 8 (frozen)");
+    if (hx != null) {
+      const ay = ty + 92;
+      el("line", { x1: hx - 8, x2: hx - 150, y1: ay, y2: ay, stroke: "var(--ink-2)", "stroke-width": 1.5, "marker-end": "url(#arr)" }, svg);
+      const l = el("text", { x: hx - 158, y: ay + 4, "text-anchor": "end", class: "lbl" }, svg); l.textContent = "wider band (2, 3 levels)";
+      el("line", { x1: hx + 8, x2: Math.max(hx + 30, x(ff) - 4), y1: ay, y2: ay, stroke: "var(--ink-2)", "stroke-width": 1.5, "stroke-dasharray": "3 3", "marker-end": "url(#arr)" }, svg);
+      const r = el("text", { x: Math.max(hx + 30, x(ff) - 4) + 8, y: ay + 4, class: "lbl" }, svg); r.textContent = "softer band (new)";
+    }
+  });
+}
+
+function draw() { chart1(); chart2(); chart3(); }
+legend("leg1"); legend("leg2", '<svg width="22" height="10" style="width:22px"><line x1="0" x2="22" y1="5" y2="5" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="5 4"/></svg>float copy rate');
+legend("leg3");
+status(); progress(); frontier(); ecoChart(); sweepChart(); lengthChart(); table1(); facts(); table2(); table3(); draw(); knob();
+for (const [id, z] of [["zoomIn", true], ["zoomOut", false]]) document.getElementById(id).addEventListener("click", () => {
+  zoom = z; document.getElementById("zoomIn").setAttribute("aria-pressed", z); document.getElementById("zoomOut").setAttribute("aria-pressed", !z); chart1(); });
+</script>

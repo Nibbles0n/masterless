@@ -1,0 +1,200 @@
+{
+ "s3_copy4_muon_fp8_gptq_hf_s1_g": {
+  "storage": "packed",
+  "arm": "copy4",
+  "start": "gptq",
+  "state_bytes_per_weight_counted": 8.5625,
+  "state_bytes_held_setup": 4.56268,
+  "state_bytes_held_end": 8.56268,
+  "grad_bytes_held": 4.0,
+  "changed": [
+   0.12651360121201158,
+   0.06982775189942113,
+   0.04340403400868307
+  ],
+  "loss": [
+   -0.018608,
+   -0.009692,
+   -0.000239
+  ],
+  "carry_violations": null,
+  "step_s": 33.78,
+  "decoder_matrix_weights": 707584
+ },
+ "s3_copy4_muon_fp8_gptq_st32_hf_s1_g": {
+  "storage": "fp32",
+  "arm": "copy4",
+  "start": "gptq",
+  "state_bytes_per_weight_counted": 8.5625,
+  "state_bytes_held_setup": 8.25,
+  "state_bytes_held_end": null,
+  "grad_bytes_held": 4.0,
+  "changed": [
+   0.12651360121201158,
+   0.06982775189942113,
+   0.04340403400868307
+  ],
+  "loss": [
+   -0.018608,
+   -0.009692,
+   -0.000239
+  ],
+  "carry_violations": null,
+  "step_s": 30.57,
+  "decoder_matrix_weights": 707584
+ },
+ "s3_copy4_muon_fp8_rtn_hf_s1": {
+  "storage": "packed",
+  "arm": "copy4",
+  "start": "rtn",
+  "state_bytes_per_weight_counted": 8.5625,
+  "state_bytes_held_setup": 4.56268,
+  "state_bytes_held_end": 8.56268,
+  "grad_bytes_held": 4.0,
+  "changed": [
+   0.0027600963277858177,
+   0.0014598973408104197,
+   0.0009511238241678726
+  ],
+  "loss": [
+   -0.018608,
+   -0.024421,
+   -0.002373
+  ],
+  "carry_violations": null,
+  "step_s": 36.94,
+  "decoder_matrix_weights": 707584
+ },
+ "s3_copy4_muon_fp8_rtn_st32_hf_s1": {
+  "storage": "fp32",
+  "arm": "copy4",
+  "start": "rtn",
+  "state_bytes_per_weight_counted": 8.5625,
+  "state_bytes_held_setup": 8.25,
+  "state_bytes_held_end": null,
+  "grad_bytes_held": 4.0,
+  "changed": [
+   0.0027600963277858177,
+   0.0014598973408104197,
+   0.0009511238241678726
+  ],
+  "loss": [
+   -0.018608,
+   -0.024421,
+   -0.002373
+  ],
+  "carry_violations": null,
+  "step_s": 37.36,
+  "decoder_matrix_weights": 707584
+ },
+ "s3_float_muon_hf_s1": {
+  "storage": null,
+  "arm": "float",
+  "start": "bf16",
+  "state_bytes_per_weight_counted": 8,
+  "state_bytes_held_setup": 4.0,
+  "state_bytes_held_end": null,
+  "grad_bytes_held": 4.0,
+  "changed": [
+   null,
+   null,
+   null
+  ],
+  "loss": [
+   -0.022187,
+   -0.013339,
+   0.00326
+  ],
+  "carry_violations": null,
+  "step_s": 34.78,
+  "decoder_matrix_weights": 707584
+ },
+ "s3_ticker_muon_c8_fp8_gptq_hf_s1_g": {
+  "storage": "packed",
+  "arm": "ticker",
+  "start": "gptq",
+  "state_bytes_per_weight_counted": 2.59375,
+  "state_bytes_held_setup": 1.56268,
+  "state_bytes_held_end": 2.59393,
+  "grad_bytes_held": 4.0,
+  "changed": [
+   0.15622738784370477,
+   0.10963221327785817,
+   0.08359855508321273
+  ],
+  "loss": [
+   -0.018608,
+   -0.008426,
+   -0.002789
+  ],
+  "carry_violations": 0,
+  "step_s": 31.91,
+  "decoder_matrix_weights": 707584
+ },
+ "s3_ticker_muon_c8_fp8_gptq_st32_hf_s1_g": {
+  "storage": "fp32",
+  "arm": "ticker",
+  "start": "gptq",
+  "state_bytes_per_weight_counted": 2.59375,
+  "state_bytes_held_setup": 5.25,
+  "state_bytes_held_end": null,
+  "grad_bytes_held": 4.0,
+  "changed": [
+   0.15622738784370477,
+   0.10963221327785817,
+   0.08359855508321273
+  ],
+  "loss": [
+   -0.018608,
+   -0.008426,
+   -0.002789
+  ],
+  "carry_violations": 0,
+  "step_s": 32.14,
+  "decoder_matrix_weights": 707584
+ },
+ "s3_ticker_muon_c8_fp8_rtn_hf_s1": {
+  "storage": "packed",
+  "arm": "ticker",
+  "start": "rtn",
+  "state_bytes_per_weight_counted": 2.59375,
+  "state_bytes_held_setup": 1.56268,
+  "state_bytes_held_end": 2.59393,
+  "grad_bytes_held": 4.0,
+  "changed": [
+   0.004026377080318379,
+   0.0024039548661360347,
+   0.0020958642366136035
+  ],
+  "loss": [
+   -0.018608,
+   -0.024172,
+   -0.002379
+  ],
+  "carry_violations": 0,
+  "step_s": 36.62,
+  "decoder_matrix_weights": 707584
+ },
+ "s3_ticker_muon_c8_fp8_rtn_st32_hf_s1": {
+  "storage": "fp32",
+  "arm": "ticker",
+  "start": "rtn",
+  "state_bytes_per_weight_counted": 2.59375,
+  "state_bytes_held_setup": 5.25,
+  "state_bytes_held_end": null,
+  "grad_bytes_held": 4.0,
+  "changed": [
+   0.004026377080318379,
+   0.0024039548661360347,
+   0.0020958642366136035
+  ],
+  "loss": [
+   -0.018608,
+   -0.024172,
+   -0.002379
+  ],
+  "carry_violations": 0,
+  "step_s": 36.83,
+  "decoder_matrix_weights": 707584
+ }
+}

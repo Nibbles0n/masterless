@@ -1,0 +1,41 @@
+{
+ "write_info": {
+  "nvfp4_write_s": 0.2,
+  "nvfp4_matrices": 31,
+  "nvfp4_groups_shared": 11,
+  "nvfp4_readback_max_err": 0.0
+ },
+ "ckpt_matrices_equal_trainer": true,
+ "groups": [
+  1,
+  2,
+  2,
+  2,
+  1,
+  1,
+  2,
+  2,
+  2,
+  1,
+  1,
+  2,
+  2,
+  2,
+  1,
+  3,
+  1,
+  2,
+  1
+ ],
+ "fused_g_equal": true,
+ "ckpt_bytes_equal_trainer_start": true,
+ "ckpt_readback_max_err": 0.0,
+ "alone_keeps_own_g": true,
+ "other_tensors_unchanged": true,
+ "other_tensors": 24,
+ "singleton_equals_s3_rl_ticker": true,
+ "singleton_changed_ticker": 0.002837825615050651,
+ "singleton_equals_s3_rl_copy4": true,
+ "singleton_changed_copy4": 0.0016954406355523396,
+ "all_ok": true
+}

@@ -1,0 +1,652 @@
+{
+ "study": "W3",
+ "model": "Qwen/Qwen3.5-4B",
+ "task": "MATH (train) -> MATH-500 (exam), 200 RL steps",
+ "exam": "vLLM NVFP4 W4A16 kernel, greedy, 500 problems",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "per_seed": {
+  "1": {
+   "ticker": 0.822,
+   "copy4": 0.846,
+   "float": 0.84,
+   "float_gptq": 0.84,
+   "float_rtn": 0.808
+  },
+  "2": {
+   "ticker": 0.826,
+   "copy4": 0.824,
+   "float": 0.856,
+   "float_gptq": 0.856,
+   "float_rtn": 0.848
+  },
+  "3": {
+   "ticker": 0.802,
+   "copy4": 0.846,
+   "float": 0.846,
+   "float_gptq": 0.844,
+   "float_rtn": 0.834
+  }
+ },
+ "arms": {
+  "ticker": {
+   "per_seed": [
+    82.2,
+    82.6,
+    80.2
+   ],
+   "mean": 81.67,
+   "se": 0.74
+  },
+  "copy4": {
+   "per_seed": [
+    84.6,
+    82.4,
+    84.6
+   ],
+   "mean": 83.87,
+   "se": 0.73
+  },
+  "float": {
+   "per_seed": [
+    84.0,
+    85.6,
+    84.6
+   ],
+   "mean": 84.73,
+   "se": 0.47
+  },
+  "float_gptq": {
+   "per_seed": [
+    84.0,
+    85.6,
+    84.4
+   ],
+   "mean": 84.67,
+   "se": 0.48
+  },
+  "float_rtn": {
+   "per_seed": [
+    80.8,
+    84.8,
+    83.4
+   ],
+   "mean": 83.0,
+   "se": 1.17
+  }
+ },
+ "start_4bit": {
+  "mean": 68.8,
+  "se": 0.0
+ },
+ "start_16bit": {
+  "mean": 72.13,
+  "se": 0.74
+ },
+ "lines": {
+  "W3-A": {
+   "vs": "float_gptq",
+   "diffs": [
+    -1.8,
+    -3.0,
+    -4.2
+   ],
+   "mean": -3.0,
+   "se": 0.69,
+   "mean_minus_2se": -4.39,
+   "threshold": -2,
+   "passed": false,
+   "stretch": {
+    "threshold": 0,
+    "passed": false
+   }
+  },
+  "W3-B": {
+   "vs": "copy4",
+   "diffs": [
+    -2.4,
+    0.2,
+    -4.4
+   ],
+   "mean": -2.2,
+   "se": 1.33,
+   "mean_minus_2se": -4.86,
+   "threshold": -3,
+   "passed": false,
+   "stretch": {
+    "threshold": 0,
+    "passed": false
+   }
+  },
+  "W3-C": {
+   "vs": "float",
+   "diffs": [
+    -1.8,
+    -3.0,
+    -4.4
+   ],
+   "mean": -3.07,
+   "se": 0.75,
+   "mean_minus_2se": -4.57,
+   "threshold": -4,
+   "passed": false,
+   "stretch": null
+  }
+ },
+ "problem_view": {
+  "ticker_vs_float_gptq": {
+   "ticker_only_right": 75,
+   "other_only_right": 120
+  },
+  "ticker_vs_copy4": {
+   "ticker_only_right": 76,
+   "other_only_right": 109
+  },
+  "ticker_vs_float": {
+   "ticker_only_right": 72,
+   "other_only_right": 118
+  }
+ },
+ "runs": {
+  "ticker_s1": {
+   "file": "runs/s3/W3_dl/ticker_s1_a2/ticker_s1/s3e_ticker_muon_c8_fp8_rtn_vllm4_math_s1_w3.json",
+   "steps_done": 200,
+   "acc_start": 0.688,
+   "acc_end": 0.822,
+   "se_end": 0.01711,
+   "resumes": null,
+   "step_s": 55.87,
+   "peak_mem_gb": 79.33,
+   "wall_h": 3.2,
+   "changed_mean": 0.0010512906710890518,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "stopped_nonfinite": false,
+   "tripped": false
+  },
+  "copy4_s1": {
+   "file": "runs/s3/W3_dl/copy4_s1_a1/copy4_s1/s3e_copy4_muon_fp8_rtn_vllm4_math_s1_w3.json",
+   "steps_done": 200,
+   "acc_start": 0.688,
+   "acc_end": 0.846,
+   "se_end": 0.01614,
+   "resumes": [
+    {
+     "step": 50,
+     "order_same": true,
+     "load_s": 19.4,
+     "time": "2026-12-09T20:04:56Z"
+    },
+    {
+     "step": 175,
+     "order_same": true,
+     "load_s": 19.8,
+     "time": "2026-12-09T22:42:29Z"
+    }
+   ],
+   "step_s": 69.19,
+   "peak_mem_gb": 72.55,
+   "wall_h": 0.45,
+   "changed_mean": 0.0002826523208197889,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "stopped_nonfinite": false,
+   "tripped": false
+  },
+  "float_s1": {
+   "file": "runs/s3/W3_dl/float_s1_a3/float_s1/s3e_float_muon_vllm_math_s1_w3.json",
+   "steps_done": 200,
+   "acc_start": 0.736,
+   "acc_end": 0.84,
+   "se_end": 0.0164,
+   "resumes": null,
+   "step_s": 50.64,
+   "peak_mem_gb": 76.28,
+   "wall_h": 2.93,
+   "changed_mean": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "stopped_nonfinite": false,
+   "tripped": false,
+   "round_file": "runs/s3/W3_dl/float_s1_a3/float_s1/round_float_s1.json",
+   "gptq": 0.84,
+   "rtn": 0.808,
+   "gptq_minus_rtn": {
+    "mean": 0.032,
+    "se": 0.01544
+   }
+  },
+  "ticker_s2": {
+   "file": "runs/s3/W3_dl/ticker_s2_a1/ticker_s2/s3e_ticker_muon_c8_fp8_rtn_vllm4_math_s2_w3.json",
+   "steps_done": 200,
+   "acc_start": 0.688,
+   "acc_end": 0.826,
+   "se_end": 0.01695,
+   "resumes": null,
+   "step_s": 60.29,
+   "peak_mem_gb": 79.32,
+   "wall_h": 3.47,
+   "changed_mean": 0.0010563226616474534,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "stopped_nonfinite": false,
+   "tripped": false
+  },
+  "copy4_s2": {
+   "file": "runs/s3/W3_dl/copy4_s2_a2/copy4_s2/s3e_copy4_muon_fp8_rtn_vllm4_math_s2_w3.json",
+   "steps_done": 200,
+   "acc_start": 0.688,
+   "acc_end": 0.824,
+   "se_end": 0.01703,
+   "resumes": null,
+   "step_s": 53.13,
+   "peak_mem_gb": 72.6,
+   "wall_h": 3.11,
+   "changed_mean": 0.0002832489447956176,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "stopped_nonfinite": false,
+   "tripped": false
+  },
+  "float_s2": {
+   "file": "runs/s3/W3_dl/float_s2_a2/float_s2/s3e_float_muon_vllm_math_s2_w3.json",
+   "steps_done": 200,
+   "acc_start": 0.716,
+   "acc_end": 0.856,
+   "se_end": 0.0157,
+   "resumes": null,
+   "step_s": 53.29,
+   "peak_mem_gb": 76.26,
+   "wall_h": 3.08,
+   "changed_mean": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "stopped_nonfinite": false,
+   "tripped": false,
+   "round_file": "runs/s3/W3_dl/float_s2_a2/float_s2/round_float_s2.json",
+   "gptq": 0.856,
+   "rtn": 0.848,
+   "gptq_minus_rtn": {
+    "mean": 0.008,
+    "se": 0.01357
+   }
+  },
+  "ticker_s3": {
+   "file": "runs/s3/W3_dl/ticker_s3_a2/ticker_s3/s3e_ticker_muon_c8_fp8_rtn_vllm4_math_s3_w3.json",
+   "steps_done": 200,
+   "acc_start": 0.688,
+   "acc_end": 0.802,
+   "se_end": 0.01782,
+   "resumes": null,
+   "step_s": 50.95,
+   "peak_mem_gb": 79.35,
+   "wall_h": 2.91,
+   "changed_mean": 0.0010578068968919634,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "stopped_nonfinite": false,
+   "tripped": false
+  },
+  "copy4_s3": {
+   "file": "runs/s3/W3_dl/copy4_s3_a2/copy4_s3/s3e_copy4_muon_fp8_rtn_vllm4_math_s3_w3.json",
+   "steps_done": 200,
+   "acc_start": 0.688,
+   "acc_end": 0.846,
+   "se_end": 0.01614,
+   "resumes": null,
+   "step_s": 50.55,
+   "peak_mem_gb": 72.57,
+   "wall_h": 2.92,
+   "changed_mean": 0.0002827903167578914,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "stopped_nonfinite": false,
+   "tripped": false
+  },
+  "float_s3": {
+   "file": "runs/s3/W3_dl/float_s3_a1/float_s3/s3e_float_muon_vllm_math_s3_w3.json",
+   "steps_done": 200,
+   "acc_start": 0.712,
+   "acc_end": 0.846,
+   "se_end": 0.01614,
+   "resumes": null,
+   "step_s": 53.24,
+   "peak_mem_gb": 76.29,
+   "wall_h": 3.07,
+   "changed_mean": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "stopped_nonfinite": false,
+   "tripped": false,
+   "round_file": "runs/s3/W3_dl/float_s3_a1/float_s3/round_float_s3.json",
+   "gptq": 0.844,
+   "rtn": 0.834,
+   "gptq_minus_rtn": {
+    "mean": 0.01,
+    "se": 0.01457
+   }
+  }
+ },
+ "curves": {
+  "ticker_s1": [
+   [
+    0,
+    0.688
+   ],
+   [
+    50,
+    0.794
+   ],
+   [
+    100,
+    0.81
+   ],
+   [
+    150,
+    0.82
+   ],
+   [
+    200,
+    0.822
+   ]
+  ],
+  "copy4_s1": [
+   [
+    0,
+    0.688
+   ],
+   [
+    50,
+    0.814
+   ],
+   [
+    100,
+    0.838
+   ],
+   [
+    150,
+    0.848
+   ],
+   [
+    200,
+    0.846
+   ]
+  ],
+  "float_s1": [
+   [
+    0,
+    0.736
+   ],
+   [
+    50,
+    0.812
+   ],
+   [
+    100,
+    0.846
+   ],
+   [
+    150,
+    0.844
+   ],
+   [
+    200,
+    0.84
+   ]
+  ],
+  "ticker_s2": [
+   [
+    0,
+    0.688
+   ],
+   [
+    50,
+    0.782
+   ],
+   [
+    100,
+    0.778
+   ],
+   [
+    150,
+    0.79
+   ],
+   [
+    200,
+    0.826
+   ]
+  ],
+  "copy4_s2": [
+   [
+    0,
+    0.688
+   ],
+   [
+    50,
+    0.8
+   ],
+   [
+    100,
+    0.802
+   ],
+   [
+    150,
+    0.824
+   ],
+   [
+    200,
+    0.824
+   ]
+  ],
+  "float_s2": [
+   [
+    0,
+    0.716
+   ],
+   [
+    50,
+    0.822
+   ],
+   [
+    100,
+    0.846
+   ],
+   [
+    150,
+    0.842
+   ],
+   [
+    200,
+    0.856
+   ]
+  ],
+  "ticker_s3": [
+   [
+    0,
+    0.688
+   ],
+   [
+    50,
+    0.78
+   ],
+   [
+    100,
+    0.814
+   ],
+   [
+    150,
+    0.814
+   ],
+   [
+    200,
+    0.802
+   ]
+  ],
+  "copy4_s3": [
+   [
+    0,
+    0.688
+   ],
+   [
+    50,
+    0.828
+   ],
+   [
+    100,
+    0.822
+   ],
+   [
+    150,
+    0.79
+   ],
+   [
+    200,
+    0.846
+   ]
+  ],
+  "float_s3": [
+   [
+    0,
+    0.712
+   ],
+   [
+    50,
+    0.818
+   ],
+   [
+    100,
+    0.84
+   ],
+   [
+    150,
+    0.848
+   ],
+   [
+    200,
+    0.846
+   ]
+  ]
+ },
+ "money": {
+  "ticker_s1": {
+   "attempts": [
+    {
+     "cost": 0.18,
+     "status": null,
+     "reason": "interrupted (outbid stop) before its first save; destroyed and moved to on-demand at the owner's word, 2026-12-09"
+    },
+    {
+     "cost": 5.26,
+     "status": null,
+     "reason": "exit_code"
+    }
+   ],
+   "total": 5.44
+  },
+  "copy4_s1": {
+   "attempts": [
+    {
+     "cost": 5.65,
+     "status": null,
+     "reason": "exit_code"
+    }
+   ],
+   "total": 5.65
+  },
+  "float_s1": {
+   "attempts": [
+    {
+     "cost": 0.19,
+     "status": null,
+     "reason": "interrupted (outbid stop) before its first save; destroyed and moved to on-demand at the owner's word, 2026-12-09"
+    },
+    {
+     "cost": 0,
+     "status": null,
+     "reason": ""
+    },
+    {
+     "cost": 4.5,
+     "status": null,
+     "reason": "exit_code"
+    }
+   ],
+   "total": 4.68
+  },
+  "ticker_s2": {
+   "attempts": [
+    {
+     "cost": 2.82,
+     "status": null,
+     "reason": "exit_code"
+    }
+   ],
+   "total": 2.82
+  },
+  "copy4_s2": {
+   "attempts": [
+    {
+     "cost": 2.06,
+     "status": null,
+     "reason": "instance gone for this run: interrupted (outbid) and not running again within 60 min"
+    },
+    {
+     "cost": 4.51,
+     "status": null,
+     "reason": "exit_code"
+    }
+   ],
+   "total": 6.58
+  },
+  "float_s2": {
+   "attempts": [
+    {
+     "cost": 0.19,
+     "status": null,
+     "reason": "interrupted (outbid stop) before its first save; destroyed and moved to on-demand at the owner's word, 2026-12-09"
+    },
+    {
+     "cost": 4.71,
+     "status": null,
+     "reason": "exit_code"
+    }
+   ],
+   "total": 4.9
+  },
+  "ticker_s3": {
+   "attempts": [
+    {
+     "cost": 0.1,
+     "status": null,
+     "reason": "seed 3 dropped for now at the owner's word, 2026-12-09"
+    },
+    {
+     "cost": 4.47,
+     "status": null,
+     "reason": "exit_code"
+    }
+   ],
+   "total": 4.58
+  },
+  "copy4_s3": {
+   "attempts": [
+    {
+     "cost": 0.52,
+     "status": null,
+     "reason": "seed 3 dropped for now at the owner's word, 2026-12-09"
+    },
+    {
+     "cost": 4.67,
+     "status": null,
+     "reason": "exit_code"
+    }
+   ],
+   "total": 5.19
+  },
+  "float_s3": {
+   "attempts": [
+    {
+     "cost": 5.09,
+     "status": null,
+     "reason": "exit_code"
+    }
+   ],
+   "total": 5.09
+  }
+ },
+ "money_total": 44.93
+}

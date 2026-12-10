@@ -1,0 +1,278 @@
+(MainProcess pid=5051) INFO 12-09 22:10:07 [api_utils.py:286] non-default args: {'dtype': 'bfloat16', 'seed': 1, 'max_model_len': 2304, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.35, 'max_num_seqs': 256, 'disable_log_stats': True, 'language_model_only': True, 'generation_config': 'vllm', 'model': '/content/nvfp4_round'}
+(MainProcess pid=5051) WARNING 12-09 22:10:07 [arg_utils.py:1945] The global random seed is set to 1. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+(MainProcess pid=5051) INFO 12-09 22:10:07 [model.py:733] Resolved architecture: Qwen3_5ForConditionalGeneration
+(MainProcess pid=5051) INFO 12-09 22:10:07 [model.py:2152] Using max model len 2304
+(MainProcess pid=5051) INFO 12-09 22:10:08 [model.py:951] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(MainProcess pid=5051) INFO 12-09 22:10:08 [model.py:1008] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(MainProcess pid=5051) INFO 12-09 22:10:08 [scheduler.py:307] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(MainProcess pid=5051) INFO 12-09 22:10:08 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=5051) INFO 12-09 22:10:08 [compilation.py:317] Enabled custom fusions: act_quant
+(MainProcess pid=5051) INFO 12-09 22:10:10 [core.py:133] Initializing a V1 LLM engine (v0.32.0) with config: model='/content/nvfp4_round', speculative_config=None, tokenizer='/content/nvfp4_round', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=2304, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=modelopt_fp4, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=1, served_model_name=/content/nvfp4_round, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(MainProcess pid=5051) INFO 12-09 22:10:10 [parallel_state.py:1906] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_34940ca81857491891e0fdd1d22aaaa0 backend=nccl
+(MainProcess pid=5051) INFO 12-09 22:10:10 [parallel_state.py:2350] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(MainProcess pid=5051) INFO 12-09 22:10:10 [gpu_worker.py:518] Using V2 Model Runner
+(MainProcess pid=5051) WARNING 12-09 22:10:10 [flashinfer.py:143] FlashInfer's precompiled kernels are missing or do not match flashinfer-python 0.7.0.post1 (flashinfer-cubin not installed, flashinfer-jit-cache not installed). FlashInfer then downloads and compiles kernels at startup, which can take several minutes, or fails to import mismatched ones. Run `vllm download-kernels` in this Python environment to install them.
+(MainProcess pid=5051) INFO 12-09 22:10:11 [model_runner.py:392] Loading model from scratch...
+(MainProcess pid=5051) INFO 12-09 22:10:11 [cuda.py:565] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(MainProcess pid=5051) INFO 12-09 22:10:11 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(MainProcess pid=5051) INFO 12-09 22:10:11 [__init__.py:1196] Using MarlinNvFp4LinearKernel for NVFP4 GEMM
+(MainProcess pid=5051) INFO 12-09 22:10:11 [qwen_gdn_linear_attn.py:221] Using FlashInfer GDN prefill kernel (requested=auto, head_k_dim=128).
+(MainProcess pid=5051) INFO 12-09 22:10:11 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(MainProcess pid=5051) INFO 12-09 22:10:11 [flash_attn.py:1117] Using FlashAttention version 2
+(MainProcess pid=5051) INFO 12-09 22:10:12 [base_loader.py:82] Initializing model took 0.968134 seconds
+(MainProcess pid=5051) INFO 12-09 22:10:12 [weight_utils.py:1108] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 3.90 GiB. Available RAM: 61.24 GiB.
+(MainProcess pid=5051) INFO 12-09 22:10:12 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  5.23it/s]
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.0.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.1.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.10.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.12.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.13.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.14.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.16.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.17.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.18.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.2.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.20.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.21.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.22.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.24.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.25.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.26.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.28.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.29.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.30.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.4.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.5.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.6.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.8.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [utils.py:333] Attempted to load weight layers.9.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  6.48it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  6.25it/s]
+
+(MainProcess pid=5051) INFO 12-09 22:10:12 [default_loader.py:501] Loading weights took 0.33 seconds
+(MainProcess pid=5051) WARNING 12-09 22:10:12 [marlin.py:34] Your GPU does not have native support for FP4 computation but FP4 quantization is being used. Weight-only FP4 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads.
+(MainProcess pid=5051) INFO 12-09 22:10:14 [model_runner.py:424] Model loading took 3.09 GiB memory and 3.364610 seconds
+(MainProcess pid=5051) INFO 12-09 22:10:14 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(MainProcess pid=5051) INFO 12-09 22:10:14 [torch_utils.py:295] Reducing Torch threads from 16 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(MainProcess pid=5051) INFO 12-09 22:10:14 [interface.py:1096] Setting attention block size to 528 tokens to ensure that attention page size is >= mamba page size.
+(MainProcess pid=5051) INFO 12-09 22:10:14 [interface.py:1120] Padding mamba page size by 0.76% to ensure that mamba page size and attention page size are exactly equal.
+(MainProcess pid=5051) INFO 12-09 22:10:14 [utils.py:347] Using LBNHC KV cache layout.
+(MainProcess pid=5051) INFO 12-09 22:10:15 [monitor.py:40] [backbone] Starting torch.compile
+(MainProcess pid=5051) INFO 12-09 22:10:18 [backends.py:1104] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/ea324ba439/rank_0_0/backbone for vLLM's torch.compile
+(MainProcess pid=5051) INFO 12-09 22:10:18 [backends.py:1166] [backbone] Dynamo bytecode transform time: 3.21 s
+(MainProcess pid=5051) INFO 12-09 22:10:26 [backends.py:398] [backbone] Compiling a graph for compile range (1, 16384) takes 7.96 s
+(MainProcess pid=5051) INFO 12-09 22:10:28 [backends.py:927] collected artifacts: 33 entries, 12 artifacts, 28279183 bytes total
+(MainProcess pid=5051) INFO 12-09 22:10:28 [decorators.py:743] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/986fd2b1f71d14f11300d562207a87200127b7dd49773bc00e896d3c18a12128/rank_0_0/model
+(MainProcess pid=5051) INFO 12-09 22:10:28 [monitor.py:62] [backbone] torch.compile took 13.49 s in total
+(MainProcess pid=5051) INFO 12-09 22:10:35 [monitor.py:91] [backbone] Initial profiling/warmup run took 6.78 s
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:03<02:49,  3.39s/it]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:03<01:19,  1.62s/it]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:03<00:47,  1.02it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:04<00:31,  1.48it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:04<00:23,  2.00it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:04<00:17,  2.56it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:04<00:13,  3.14it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:04<00:11,  3.76it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:05<00:09,  4.41it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:05<00:08,  5.10it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:05<00:06,  5.85it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:05<00:05,  7.48it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:05<00:03,  9.47it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:06<00:04,  6.94it/s]Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:06<00:03,  8.78it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:06<00:01, 15.95it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:06<00:00, 23.94it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:06<00:00, 30.61it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:06<00:00, 36.74it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:06<00:00, 42.01it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:06<00:00,  7.52it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 58.23it/s]
+(MainProcess pid=5051) INFO 12-09 22:10:45 [model_runner.py:1127] Graph capturing finished in 8 secs, took 0.33 GiB
+(MainProcess pid=5051) INFO 12-09 22:10:45 [gpu_worker.py:759] Available KV cache memory: 27.7 GiB
+(MainProcess pid=5051) INFO 12-09 22:10:45 [gpu_worker.py:774] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.3500 is equivalent to --gpu-memory-utilization=0.3457 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.3543. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(MainProcess pid=5051) INFO 12-09 22:10:45 [kv_cache_utils.py:2327] GPU KV cache size: 494,784 tokens, Maximum concurrency for 2,304 tokens per request: 214.75x
+(MainProcess pid=5051) INFO 12-09 22:10:45 [kv_cache_utils.py:853] kv cache group sizes (2304, 2304, 2304, 528)
+(MainProcess pid=5051) INFO 12-09 22:10:45 [kv_cache_utils.py:854] kv lcm block sizes 25344
+(MainProcess pid=5051) INFO 12-09 22:10:46 [kernel_warmup.py:176] JIT kernel warmup starting.
+(MainProcess pid=5051) INFO 12-09 22:10:46 [kernel_warmup.py:189] JIT kernel warmup finished in 0.00s.
+(MainProcess pid=5051) INFO 12-09 22:10:46 [qwen_triton_warmup.py:296] Warming up Qwen GDN Triton kernels for model_type=qwen3_5_text.
+(MainProcess pid=5051) INFO 12-09 22:10:46 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(MainProcess pid=5051) INFO 12-09 22:10:46 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=5051) INFO 12-09 22:10:46 [kernel_warmup.py:460] Using FlashInfer autotune cache file: /root/.cache/vllm/flashinfer_autotune_cache/0.7.0.post1/120f/4e8d1589a8175bea0c15fffd93948d8706483804bd3de06d660178e37e199079/autotune_configs_dp0_rank0.json
+2026-12-09 22:10:46,620 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(MainProcess pid=5051) INFO 12-09 22:10:46 [kernel_warmup.py:367] Running FlashInfer autotune with 16384 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384).
+2026-12-09 22:10:46,721 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:12,  3.93it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:11,  4.13it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:11,  4.31it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:10,  4.45it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:01<00:09,  4.66it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:01<00:09,  4.92it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:01<00:08,  5.22it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:01<00:07,  5.58it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:01<00:07,  5.94it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:01<00:06,  6.40it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:02<00:05,  6.96it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:02<00:05,  7.66it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:02<00:03,  9.43it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:02<00:02, 11.84it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:02<00:01, 21.19it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:02<00:00, 28.67it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:02<00:00, 35.58it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:02<00:00, 40.56it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:02<00:00, 44.65it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:03<00:00, 48.03it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:03<00:00, 16.77it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:00, 58.49it/s]Capturing CUDA graphs (FULL):  37%|███▋      | 13/35 [00:00<00:00, 61.70it/s]Capturing CUDA graphs (FULL):  57%|█████▋    | 20/35 [00:00<00:00, 64.55it/s]Capturing CUDA graphs (FULL):  80%|████████  | 28/35 [00:00<00:00, 67.61it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:00<00:00, 67.60it/s]
+(MainProcess pid=5051) INFO 12-09 22:10:52 [model_runner.py:1127] Graph capturing finished in 5 secs, took 0.16 GiB
+(MainProcess pid=5051) INFO 12-09 22:10:52 [gpu_worker.py:971] CUDA graph pool memory: 0.16 GiB (actual), 0.41 GiB (estimated), difference: 0.25 GiB (153.7%).
+(MainProcess pid=5051) INFO 12-09 22:10:52 [gpu_worker.py:1034] Free memory on device (94.3/94.97 GiB) on startup. Desired GPU memory utilization is (0.35, 33.24 GiB). Actual usage is 3.67 GiB for consumed memory (weights + non-torch), 1.88 GiB for peak activation, and 0.16 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=29411843380` (27.39 GiB) to fit into requested memory, or `--kv-cache-memory=94978173440` (88.46 GiB) to fully utilize gpu memory. Current kv cache memory in use is 27.7 GiB.
+(MainProcess pid=5051) INFO 12-09 22:10:53 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(MainProcess pid=5051) INFO 12-09 22:10:53 [core.py:395] init engine (profile, create kv cache, warmup model) took 39.73 s (compilation: 13.49 s)
+(MainProcess pid=5051) INFO 12-09 22:10:54 [hf.py:648] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(MainProcess pid=5051) INFO 12-09 22:11:03 [inplace.py:91] Reloading weights inplace...
+(MainProcess pid=5051) WARNING 12-09 22:11:03 [layerwise.py:208] Allocating 16.4 MB of device memory to buffers to load ['MergedColumnParallelLinear', 'RowParallelLinear'] layers. This extra memory usage can be avoided by ordering weights by their parent layer when reloading.
+(MainProcess pid=5051) WARNING 12-09 22:11:03 [modelopt.py:2512] Dropping input_scale from a weight-only W4A16 NVFP4 checkpoint (deprecated).
+(MainProcess pid=5051) WARNING 12-09 22:11:03 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=5051) WARNING 12-09 22:11:03 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=5051) INFO 12-09 22:11:03 [inplace.py:113] Reloading and processing weights took 0.22 seconds
+rtn_f8 {"acc": 0.808, "se": 0.01761, "n": 500, "mean_len": 543.8, "truncated": 0.116, "eval_s": 37.8}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+(MainProcess pid=5051) WARNING 12-09 22:11:41 [jit_monitor.py:140] Triton kernel JIT compilation during inference: l2norm_fwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 8, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 16, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 32, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 64, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel l2norm_fwd_kernel with config BT: 128, num_warps: 16, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function l2norm_fwd_kernel,
+with key as (128, 1, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32'),
+finished after 4.92s,
+best config selected: BT: 8, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+(MainProcess pid=5051) WARNING 12-09 22:11:46 [jit_monitor.py:140] Triton kernel JIT compilation during inference: chunk_local_cumsum_scalar_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_local_cumsum_scalar_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_local_cumsum_scalar_kernel,
+with key as (1, 32, 64, False, False, 'torch.float32', 'torch.float32'),
+finished after 0.51s,
+best config selected: num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_gated_delta_rule_fwd_kkt_solve_kernel with config BK: 32, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+(MainProcess pid=5051) WARNING 12-09 22:11:47 [jit_monitor.py:140] Triton kernel JIT compilation during inference: chunk_gated_delta_rule_fwd_kkt_solve_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel chunk_gated_delta_rule_fwd_kkt_solve_kernel with config BK: 32, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_gated_delta_rule_fwd_kkt_solve_kernel with config BK: 32, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_gated_delta_rule_fwd_kkt_solve_kernel with config BK: 64, num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_gated_delta_rule_fwd_kkt_solve_kernel with config BK: 64, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel chunk_gated_delta_rule_fwd_kkt_solve_kernel with config BK: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_gated_delta_rule_fwd_kkt_solve_kernel,
+with key as (32, 32, 128, 16, 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.bfloat16'),
+finished after 3.88s,
+best config selected: BK: 64, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None
+(MainProcess pid=5051) WARNING 12-09 22:11:51 [jit_monitor.py:140] Triton kernel JIT compilation during inference: recompute_w_u_fwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 8, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel recompute_w_u_fwd_kernel with config num_warps: 8, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function recompute_w_u_fwd_kernel,
+with key as (32, 32, 128, 128, 64, 64, 64, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32'),
+finished after 2.67s,
+best config selected: num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+Autotuning kernel chunk_gated_delta_rule_fwd_kernel_h_blockdim64 with config BV: 32, num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None
+(MainProcess pid=5051) WARNING 12-09 22:11:53 [jit_monitor.py:140] Triton kernel JIT compilation during inference: chunk_gated_delta_rule_fwd_kernel_h_blockdim64. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel chunk_gated_delta_rule_fwd_kernel_h_blockdim64 with config BV: 64, num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel chunk_gated_delta_rule_fwd_kernel_h_blockdim64 with config BV: 32, num_warps: 2, num_ctas: 1, num_stages: 1, maxnreg: None
+Autotuning kernel chunk_gated_delta_rule_fwd_kernel_h_blockdim64 with config BV: 64, num_warps: 2, num_ctas: 1, num_stages: 1, maxnreg: None
+Triton autotuning for function chunk_gated_delta_rule_fwd_kernel_h_blockdim64,
+with key as (32, 32, 128, 128, 64, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'),
+finished after 1.80s,
+best config selected: BV: 32, num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None;
+Autotuning kernel chunk_fwd_kernel_o with config BK: 64, BV: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+(MainProcess pid=5051) WARNING 12-09 22:11:55 [jit_monitor.py:140] Triton kernel JIT compilation during inference: chunk_fwd_kernel_o. This causes a latency spike; consider extending warmup to cover this shape/config.
+Autotuning kernel chunk_fwd_kernel_o with config BK: 32, BV: 32, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None
+Triton autotuning for function chunk_fwd_kernel_o,
+with key as (32, 32, 128, 128, 64, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'),
+finished after 0.70s,
+best config selected: BK: 64, BV: 64, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None;
+layer 0: 8 matrices rounded
+layer 1: 8 matrices rounded
+layer 2: 8 matrices rounded
+layer 3: 7 matrices rounded
+layer 4: 8 matrices rounded
+layer 5: 8 matrices rounded
+layer 6: 8 matrices rounded
+layer 7: 7 matrices rounded
+layer 8: 8 matrices rounded
+layer 9: 8 matrices rounded
+layer 10: 8 matrices rounded
+layer 11: 7 matrices rounded
+layer 12: 8 matrices rounded
+layer 13: 8 matrices rounded
+layer 14: 8 matrices rounded
+layer 15: 7 matrices rounded
+layer 16: 8 matrices rounded
+layer 17: 8 matrices rounded
+layer 18: 8 matrices rounded
+layer 19: 7 matrices rounded
+layer 20: 8 matrices rounded
+layer 21: 8 matrices rounded
+layer 22: 8 matrices rounded
+layer 23: 7 matrices rounded
+layer 24: 8 matrices rounded
+layer 25: 8 matrices rounded
+layer 26: 8 matrices rounded
+layer 27: 7 matrices rounded
+layer 28: 8 matrices rounded
+layer 29: 8 matrices rounded
+layer 30: 8 matrices rounded
+layer 31: 7 matrices rounded
+GPTQ done in 147.6 s: {"values": 3569090560, "moved_by_projection": 1488405430, "scales_clamped": 68, "matrices": 248, "rel_change_mean": 0.12287346432886777, "share_moved_by_projection": 0.41702652397814194}
+(MainProcess pid=5051) WARNING 12-09 22:14:09 [layerwise.py:266] MRotaryEmbedding: Failed to load weights
+(MainProcess pid=5051) WARNING 12-09 22:14:09 [layerwise.py:266] ParallelLMHead: Failed to load weights
+(MainProcess pid=5051) INFO 12-09 22:14:09 [inplace.py:113] Reloading and processing weights took 0.21 seconds
+gptq_f8 {"acc": 0.84, "se": 0.0164, "n": 500, "mean_len": 483.4, "truncated": 0.066, "eval_s": 33.9}
+{
+ "study": "W3",
+ "script": "s3_gptq_math.py",
+ "weights": "/content/ml/runs/s3/W3/float_s1/s3e_float_muon_vllm_math_s1_w3.pt",
+ "weights_loaded": 426,
+ "model": "Qwen/Qwen3.5-4B",
+ "format": "E2M1, FP8 E4M3 block scales per 16, fp32 g per matrix, one g per fused group",
+ "calib": 128,
+ "calib_seed": 1234,
+ "calib_source": "MATH train problem + reference solution, chat format",
+ "damp": 0.01,
+ "blocksize": 128,
+ "decoder_matrices": 248,
+ "fused_groups": 88,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+ "eval_n": 500,
+ "eval_max_new_tokens": 1536,
+ "exam": "vLLM W4A16 NVFP4 (VLLM4Gen), greedy, MATH-500",
+ "nvfp4_write_s": 5.2,
+ "nvfp4_matrices": 248,
+ "nvfp4_groups_shared": 88,
+ "nvfp4_readback_max_err": 0.0,
+ "vllm_load_s": 49.3,
+ "kernel": {
+  "spec": "QuantSpec",
+  "ctx": "CkptCtx",
+  "fmt": "_DropInputScale",
+  "wkey": "KNvfp4Static",
+  "akey": "NoneType",
+  "out_dtype": "dtype",
+  "input_dtype": "dtype",
+  "marlin_input_dtype": "NoneType",
+  "kernel": "MarlinNvFp4LinearKernel"
+ },
+ "vllm_weight_gb": 3.281,
+ "rtn_f8_check": {
+  "one_g_per_group": true,
+  "modelopt_readback_max_err": 0.0
+ },
+ "calib_tokens": 44698,
+ "gptq_s": 147.6,
+ "gptq_info": {
+  "values": 3569090560,
+  "moved_by_projection": 1488405430,
+  "scales_clamped": 68,
+  "matrices": 248,
+  "rel_change_mean": 0.12287346432886777,
+  "share_moved_by_projection": 0.41702652397814194
+ },
+ "gptq_f8_check": {
+  "one_g_per_group": true,
+  "modelopt_readback_max_err": 0.0
+ },
+ "gptq_minus_rtn_f8": {
+  "mean": 0.032,
+  "se": 0.01544
+ },
+ "wall_s": 286.2
+}

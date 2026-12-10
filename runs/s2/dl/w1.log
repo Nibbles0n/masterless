@@ -1,0 +1,32 @@
+Tesla T4, 15360 MiB
+torch 2.14.1+cu130
+data ready
+17:39:36 done gate_t8: final val CE 3.3159 +- 0.0224 at step 305, 1507.4 s
+17:40:21 done fc_0.0001: final val CE 3.3402 +- 0.0225 at step 305, 1542.1 s; rounded to 4 bits: 3.3402
+GATE s2 3.31593 p1 3.31593 diff +0.00000; vs P3 A100 3.31670: -0.00077; gpu Tesla T4, torch 2.14.1+cu130, violations 0
+GATE PASS
+18:04:48 done t4_0.0001: final val CE 3.3931 +- 0.0233 at step 305, 1436.3 s
+18:28:34 done fc_0.001: final val CE 3.3158 +- 0.0224 at step 305, 1439.7 s; rounded to 4 bits: 3.3159
+18:29:23 done t4odd_0.0001: final val CE 3.3550 +- 0.0225 at step 305, 1444.9 s
+18:52:38 done t4_0.001: final val CE 3.3634 +- 0.0227 at step 305, 1411.5 s
+18:53:46 done t4hys_0.0001: final val CE 3.3456 +- 0.0225 at step 305, 1432.7 s
+19:16:41 done t4odd_0.001: final val CE 3.3456 +- 0.0225 at step 305, 1413.3 s
+19:17:50 done t8_0.0001: final val CE 3.3395 +- 0.0225 at step 305, 1414.0 s
+19:40:38 done t4hys_0.001: final val CE 3.3230 +- 0.0225 at step 305, 1405.6 s
+19:42:07 done t6_0.0001: final val CE 3.3393 +- 0.0226 at step 305, 1427.0 s
+20:04:35 done t6_0.001: final val CE 3.3203 +- 0.0225 at step 305, 1408.6 s
+20:06:25 done t6odd_0.0001: final val CE 3.3550 +- 0.0225 at step 305, 1428.1 s
+20:28:22 done t6odd_0.001: final val CE 3.3384 +- 0.0225 at step 305, 1397.9 s
+20:30:35 done t6hys_0.0001: final val CE 3.3436 +- 0.0225 at step 305, 1420.2 s
+20:51:59 done t6hys_0.001: final val CE 3.3195 +- 0.0224 at step 305, 1387.3 s
+20:54:37 done t8odd_0.0001: final val CE 3.3546 +- 0.0225 at step 305, 1411.6 s
+21:15:35 done t8odd_0.001: final val CE 3.3219 +- 0.0225 at step 305, 1386.4 s
+21:18:40 done t8hys_0.0001: final val CE 3.3418 +- 0.0225 at step 305, 1413.3 s
+21:39:17 done t8hys_0.001: final val CE 3.3173 +- 0.0224 at step 305, 1393.1 s
+21:42:21 done eco_adamw_q4_3e-05: AssertionError: a matrix left the 4-bit grid
+22:02:08 done eco_adamw_q4_rtn_3e-05: final val CE 3.3562 +- 0.0225 at step 305, 1341.6 s
+22:05:56 done eco_adamw_q4_0.0001: final val CE 3.3289 +- 0.0224 at step 305, 1383.3 s
+22:25:06 done eco_adamw_q4_rtn_0.0001: final val CE 3.3391 +- 0.0225 at step 305, 1347.5 s
+22:29:34 done eco_adamw_q4_0.0003: AssertionError: a matrix left the 4-bit grid
+22:38:39 done eco_adamw_q4_rtn_0.0003: final val CE 3.3304 +- 0.0225 at step 305, 784.4 s
+ALL DONE

@@ -1,0 +1,4 @@
+W1b/tune eco_adamw_q4_3e-05 --arm eco_adamw_q4 --adamw-lr 3e-05 --steps 305
+W1b/tune eco_adamw_q4_0.0001 --arm eco_adamw_q4 --adamw-lr 0.0001 --steps 305
+W1b/tune eco_adamw_q4_0.0003 --arm eco_adamw_q4 --adamw-lr 0.0003 --steps 305
+W1a fc_0.001_s3 --arm q4_float_copy --muon-lr 0.001 --steps 305 --seed 3

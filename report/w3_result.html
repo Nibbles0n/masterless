@@ -1,0 +1,129 @@
+<title>Wave 3 Results</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* one reading column; charts full column width; tables scroll on their own */
+:root { --bg:#f7f8fa; --surface:#ffffff; --fg:#1a1d23; --muted:#5d6470; --line:#dde1e7; --grid:#e8ebf0;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --bad:#c62f30; --badbg:#fbe9e9; --ok:#0f7a2a;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14161a; --surface:#1c1f24; --fg:#eceef2; --muted:#9aa1ad;
+  --line:#2e333b; --grid:#262a31; --s1:#338ced; --s2:#e76624; --s3:#00a888; --bad:#f07272; --badbg:#3a1f22; --ok:#4cc46a; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#14161a; --surface:#1c1f24; --fg:#eceef2; --muted:#9aa1ad; --line:#2e333b; --grid:#262a31;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --bad:#f07272; --badbg:#3a1f22; --ok:#4cc46a; color-scheme:dark }
+body { background:var(--bg); color:var(--fg); font:15px/1.6 var(--body); }
+main { max-width:760px; margin:0 auto; padding-block:32px 64px; padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px)); display:flex; flex-direction:column; gap:28px; }
+h1,h2 { font-family:var(--display); text-wrap:balance; margin:0; letter-spacing:-0.01em; }
+h1 { font-size:2rem; line-height:1.15; } h2 { font-size:1.25rem; }
+p { margin:0; max-width:65ch; } .muted { color:var(--muted); }
+.eyebrow { font:500 12px/1 var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+section { display:flex; flex-direction:column; gap:12px; min-width:0; }
+.verdict { background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--bad); border-radius:6px; padding:16px 18px;
+  display:flex; flex-direction:column; gap:8px; }
+.pill { display:inline-block; font:600 11px/1 var(--mono); text-transform:uppercase; letter-spacing:.06em; padding:4px 7px; border-radius:4px; }
+.fail { color:var(--bad); background:var(--badbg); }
+.fig { background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:14px; overflow-x:auto; }
+.fig svg { width:100%; min-width:520px; height:auto; display:block; font-family:var(--body); }
+.legend { display:flex; flex-wrap:wrap; gap:14px; font-size:13px; color:var(--muted); }
+.legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+.grid { stroke:var(--grid); stroke-width:1; } .zero { stroke:var(--muted); stroke-width:1; }
+.tick { fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+.lab { fill:var(--fg); font-size:13px; font-weight:500; }
+.ln { fill:none; stroke-width:2; } .dot { stroke:var(--surface); stroke-width:2; cursor:default; }
+.err { stroke-width:2.5; stroke-linecap:round; } .mean { stroke-width:3; stroke-linecap:round; }
+.seed { fill:var(--muted); } .thr { stroke:var(--bad); stroke-width:2; stroke-dasharray:4 3; }
+.failzone { fill:var(--badbg); }
+.tbl { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums; }
+th,td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th { font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+ul { margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; max-width:65ch; }
+#tip { position:fixed; pointer-events:none; background:var(--fg); color:var(--bg); font-size:13px; padding:6px 9px; border-radius:5px;
+  max-width:280px; z-index:20; }
+</style>
+<main>
+<header style="display:flex;flex-direction:column;gap:10px">
+  <div class="eyebrow">Stage 2 · Wave 3 · Qwen3.5-4B · RL on MATH · 3 methods × 3 seeds</div>
+  <h1>The ticker learns, but ends 2–3 points behind</h1>
+  <p class="muted">Each method trained the same 4-billion-parameter model for 200 steps of reinforcement learning on
+  maths problems, then took the same exam: 500 problems (MATH-500), with the model stored in 4 bits. Finished
+  2026-12-10, $45.59 in total.</p>
+</header>
+
+<div class="verdict">
+  <div><span class="pill fail">all three lines fail</span></div>
+  <p>The ticker went from 68.8% to <b>81.7%</b>. Standard 4-bit training (which keeps a 32-bit
+  copy of every weight) reached <b>83.9%</b>, and 16-bit training rounded to 4 bits with GPTQ
+  reached <b>84.7%</b>. The lines, written before the runs, allowed a gap of 2, 3 and 4
+  points after an allowance for chance. The gaps were bigger than that.</p>
+</div>
+
+<section>
+  <h2>Exam score during training</h2>
+  <p class="muted">Mean of 3 seeds. The square at step 200 is the 16-bit model after rounding to 4 bits with GPTQ;
+  it lands almost exactly where the 16-bit model was, so the rounding cost nothing. Hover a point for its number.</p>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Ticker</span><span><i style="background:var(--s2)"></i>Standard 4-bit</span><span><i style="background:var(--s3)"></i>16-bit (then GPTQ)</span></div>
+  <div class="fig"><svg viewBox="0 0 680 320" role="img" aria-label="Exam accuracy over training, mean of three seeds"><line x1="48" x2="530" y1="280.0" y2="280.0" class="grid"/><text x="40" y="284.0" class="tick" text-anchor="end">66%</text><line x1="48" x2="530" y1="232.0" y2="232.0" class="grid"/><text x="40" y="236.0" class="tick" text-anchor="end">70%</text><line x1="48" x2="530" y1="184.0" y2="184.0" class="grid"/><text x="40" y="188.0" class="tick" text-anchor="end">74%</text><line x1="48" x2="530" y1="136.0" y2="136.0" class="grid"/><text x="40" y="140.0" class="tick" text-anchor="end">78%</text><line x1="48" x2="530" y1="88.0" y2="88.0" class="grid"/><text x="40" y="92.0" class="tick" text-anchor="end">82%</text><line x1="48" x2="530" y1="40.0" y2="40.0" class="grid"/><text x="40" y="44.0" class="tick" text-anchor="end">86%</text><text x="48.0" y="300" class="tick" text-anchor="middle">0</text><text x="168.5" y="300" class="tick" text-anchor="middle">50</text><text x="289.0" y="300" class="tick" text-anchor="middle">100</text><text x="409.5" y="300" class="tick" text-anchor="middle">150</text><text x="530.0" y="300" class="tick" text-anchor="middle">200</text><text x="289" y="316" class="tick" text-anchor="middle">training step</text><path d="M48.0,246.4 L168.5,129.6 L289.0,111.2 L409.5,102.4 L530.0,92.0" class="ln" style="stroke:var(--s1)"/><circle cx="48.0" cy="246.4" r="4.5" class="dot" style="fill:var(--s1)" data-tip="Ticker, step 0: 68.8% (mean of 3 seeds)"/><circle cx="168.5" cy="129.6" r="4.5" class="dot" style="fill:var(--s1)" data-tip="Ticker, step 50: 78.5% (mean of 3 seeds)"/><circle cx="289.0" cy="111.2" r="4.5" class="dot" style="fill:var(--s1)" data-tip="Ticker, step 100: 80.1% (mean of 3 seeds)"/><circle cx="409.5" cy="102.4" r="4.5" class="dot" style="fill:var(--s1)" data-tip="Ticker, step 150: 80.8% (mean of 3 seeds)"/><circle cx="530.0" cy="92.0" r="4.5" class="dot" style="fill:var(--s1)" data-tip="Ticker, step 200: 81.7% (mean of 3 seeds)"/><path d="M48.0,246.4 L168.5,95.2 L289.0,87.2 L409.5,87.2 L530.0,65.6" class="ln" style="stroke:var(--s2)"/><circle cx="48.0" cy="246.4" r="4.5" class="dot" style="fill:var(--s2)" data-tip="Standard 4-bit, step 0: 68.8% (mean of 3 seeds)"/><circle cx="168.5" cy="95.2" r="4.5" class="dot" style="fill:var(--s2)" data-tip="Standard 4-bit, step 50: 81.4% (mean of 3 seeds)"/><circle cx="289.0" cy="87.2" r="4.5" class="dot" style="fill:var(--s2)" data-tip="Standard 4-bit, step 100: 82.1% (mean of 3 seeds)"/><circle cx="409.5" cy="87.2" r="4.5" class="dot" style="fill:var(--s2)" data-tip="Standard 4-bit, step 150: 82.1% (mean of 3 seeds)"/><circle cx="530.0" cy="65.6" r="4.5" class="dot" style="fill:var(--s2)" data-tip="Standard 4-bit, step 200: 83.9% (mean of 3 seeds)"/><path d="M48.0,206.4 L168.5,91.2 L289.0,59.2 L409.5,58.4 L530.0,55.2" class="ln" style="stroke:var(--s3)"/><circle cx="48.0" cy="206.4" r="4.5" class="dot" style="fill:var(--s3)" data-tip="16-bit, step 0: 72.1% (mean of 3 seeds)"/><circle cx="168.5" cy="91.2" r="4.5" class="dot" style="fill:var(--s3)" data-tip="16-bit, step 50: 81.7% (mean of 3 seeds)"/><circle cx="289.0" cy="59.2" r="4.5" class="dot" style="fill:var(--s3)" data-tip="16-bit, step 100: 84.4% (mean of 3 seeds)"/><circle cx="409.5" cy="58.4" r="4.5" class="dot" style="fill:var(--s3)" data-tip="16-bit, step 150: 84.5% (mean of 3 seeds)"/><circle cx="530.0" cy="55.2" r="4.5" class="dot" style="fill:var(--s3)" data-tip="16-bit, step 200: 84.7% (mean of 3 seeds)"/><rect x="525.0" y="51.0" width="10" height="10" class="dot" style="fill:var(--surface);stroke:var(--s3);stroke-width:2" data-tip="16-bit model after GPTQ rounding to 4 bits: 84.7%"/><text x="542.0" y="59.2" class="lab">16-bit 84.7</text><text x="542.0" y="74.2" class="lab">Standard 4-bit 83.9</text><text x="542.0" y="96.0" class="lab">Ticker 81.7</text></svg></div>
+  <p>Gain from each starting point: ticker <b>+12.9</b> points, standard 4-bit <b>+15.1</b>
+  (same 4-bit start), 16-bit <b>+12.6</b> (it starts 3.3
+  points higher because its starting weights are not rounded). The ticker improves as much as 16-bit training does,
+  but less than standard 4-bit training from the same start.</p>
+</section>
+
+<section>
+  <h2>Final 4-bit score, every seed</h2>
+  <p class="muted">Dots are the three seeds; the tall tick is the mean and the bar is one standard error each side.</p>
+  <div class="fig"><svg viewBox="0 0 680 218" role="img" aria-label="Final 4-bit exam score per seed"><line x1="190.0" x2="190.0" y1="8" y2="188" class="grid"/><text x="190.0" y="206" class="tick" text-anchor="middle">78%</text><line x1="283.2" x2="283.2" y1="8" y2="188" class="grid"/><text x="283.2" y="206" class="tick" text-anchor="middle">80%</text><line x1="376.4" x2="376.4" y1="8" y2="188" class="grid"/><text x="376.4" y="206" class="tick" text-anchor="middle">82%</text><line x1="469.6" x2="469.6" y1="8" y2="188" class="grid"/><text x="469.6" y="206" class="tick" text-anchor="middle">84%</text><line x1="562.8" x2="562.8" y1="8" y2="188" class="grid"/><text x="562.8" y="206" class="tick" text-anchor="middle">86%</text><line x1="656.0" x2="656.0" y1="8" y2="188" class="grid"/><text x="656.0" y="206" class="tick" text-anchor="middle">88%</text><text x="0" y="35.0" class="lab">Ticker</text><text x="0" y="51.0" class="tick">81.7 ± 0.7</text><line x1="326.5" x2="395.5" y1="37.0" y2="37.0" class="err" style="stroke:var(--s1)"/><line x1="361.0" x2="361.0" y1="24.0" y2="50.0" class="mean" style="stroke:var(--s1)" data-tip="Ticker: mean 81.67%, standard error 0.74"/><circle cx="385.7" cy="37.0" r="5" class="dot" style="fill:var(--s1)" data-tip="Ticker, seed 1: 82.2%"/><circle cx="404.4" cy="37.0" r="5" class="dot" style="fill:var(--s1)" data-tip="Ticker, seed 2: 82.6%"/><circle cx="292.5" cy="37.0" r="5" class="dot" style="fill:var(--s1)" data-tip="Ticker, seed 3: 80.2%"/><text x="0" y="93.0" class="lab">Standard 4-bit (copy4)</text><text x="0" y="109.0" class="tick">83.9 ± 0.7</text><line x1="429.5" x2="497.6" y1="95.0" y2="95.0" class="err" style="stroke:var(--s2)"/><line x1="463.5" x2="463.5" y1="82.0" y2="108.0" class="mean" style="stroke:var(--s2)" data-tip="Standard 4-bit (copy4): mean 83.87%, standard error 0.73"/><circle cx="497.6" cy="88.0" r="5" class="dot" style="fill:var(--s2)" data-tip="Standard 4-bit (copy4), seed 1: 84.6%"/><circle cx="395.0" cy="95.0" r="5" class="dot" style="fill:var(--s2)" data-tip="Standard 4-bit (copy4), seed 2: 82.4%"/><circle cx="497.6" cy="102.0" r="5" class="dot" style="fill:var(--s2)" data-tip="Standard 4-bit (copy4), seed 3: 84.6%"/><text x="0" y="151.0" class="lab">16-bit, then GPTQ</text><text x="0" y="167.0" class="tick">84.7 ± 0.5</text><line x1="478.5" x2="523.2" y1="153.0" y2="153.0" class="err" style="stroke:var(--s3)"/><line x1="500.8" x2="500.8" y1="140.0" y2="166.0" class="mean" style="stroke:var(--s3)" data-tip="16-bit, then GPTQ: mean 84.67%, standard error 0.48"/><circle cx="469.6" cy="153.0" r="5" class="dot" style="fill:var(--s3)" data-tip="16-bit, then GPTQ, seed 1: 84.0%"/><circle cx="544.2" cy="153.0" r="5" class="dot" style="fill:var(--s3)" data-tip="16-bit, then GPTQ, seed 2: 85.6%"/><circle cx="488.2" cy="153.0" r="5" class="dot" style="fill:var(--s3)" data-tip="16-bit, then GPTQ, seed 3: 84.4%"/></svg></div>
+  <div class="tbl"><table><thead><tr><th>Method</th><th>Seed 1</th><th>Seed 2</th><th>Seed 3</th><th>Mean ± SE</th></tr></thead><tbody><tr><td>Ticker</td><td>82.2</td><td>82.6</td><td>80.2</td><td><b>81.67 ± 0.74</b></td></tr><tr><td>Standard 4-bit (copy4)</td><td>84.6</td><td>82.4</td><td>84.6</td><td><b>83.87 ± 0.73</b></td></tr><tr><td>16-bit, then GPTQ</td><td>84.0</td><td>85.6</td><td>84.4</td><td><b>84.67 ± 0.48</b></td></tr><tr><td>16-bit, not rounded</td><td>84.0</td><td>85.6</td><td>84.6</td><td><b>84.73 ± 0.47</b></td></tr><tr><td>16-bit, rounded to nearest</td><td>80.8</td><td>84.8</td><td>83.4</td><td><b>83.00 ± 1.17</b></td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>The pass lines</h2>
+  <p class="muted">For each seed, ticker score minus the other method's score. A line passes if the mean minus two
+  standard errors (the low end of the bar) is right of the dashed red mark. Small grey dots are single seeds.</p>
+  <div class="fig"><svg viewBox="0 0 680 230" role="img" aria-label="Pass lines: differences with their ranges"><line x1="230.0" x2="230.0" y1="8" y2="200" class="grid"/><text x="230.0" y="218" class="tick" text-anchor="middle">-8</text><line x1="315.2" x2="315.2" y1="8" y2="200" class="grid"/><text x="315.2" y="218" class="tick" text-anchor="middle">-6</text><line x1="400.4" x2="400.4" y1="8" y2="200" class="grid"/><text x="400.4" y="218" class="tick" text-anchor="middle">-4</text><line x1="485.6" x2="485.6" y1="8" y2="200" class="grid"/><text x="485.6" y="218" class="tick" text-anchor="middle">-2</text><line x1="570.8" x2="570.8" y1="8" y2="200" class="zero"/><text x="570.8" y="218" class="tick" text-anchor="middle">0</text><line x1="656.0" x2="656.0" y1="8" y2="200" class="grid"/><text x="656.0" y="218" class="tick" text-anchor="middle">+2</text><text x="0" y="37.0" class="lab">W3-A: Ticker − 16-bit + GPTQ</text><text x="0" y="53.0" class="tick">line: low end above -2</text><rect x="230.0" y="23.0" width="255.6" height="32" class="failzone"/><line x1="485.6" x2="485.6" y1="21.0" y2="57.0" class="thr"/><line x1="384.2" x2="501.8" y1="39.0" y2="39.0" class="err" style="stroke:var(--fg)"/><circle cx="443.0" cy="39.0" r="5.5" class="dot" style="fill:var(--fg)" data-tip="W3-A: mean -3.00 points, standard error 0.69; low end -4.39, needed above -2: FAIL"/><circle cx="494.1" cy="29.0" r="3" class="seed" data-tip="W3-A, seed 1: -1.8 points"/><circle cx="443.0" cy="29.0" r="3" class="seed" data-tip="W3-A, seed 2: -3.0 points"/><circle cx="391.9" cy="29.0" r="3" class="seed" data-tip="W3-A, seed 3: -4.2 points"/><text x="0" y="99.0" class="lab">W3-B: Ticker − standard 4-bit</text><text x="0" y="115.0" class="tick">line: low end above -3</text><rect x="230.0" y="85.0" width="213.0" height="32" class="failzone"/><line x1="443.0" x2="443.0" y1="83.0" y2="119.0" class="thr"/><line x1="363.8" x2="590.4" y1="101.0" y2="101.0" class="err" style="stroke:var(--fg)"/><circle cx="477.1" cy="101.0" r="5.5" class="dot" style="fill:var(--fg)" data-tip="W3-B: mean -2.20 points, standard error 1.33; low end -4.86, needed above -3: FAIL"/><circle cx="468.6" cy="91.0" r="3" class="seed" data-tip="W3-B, seed 1: -2.4 points"/><circle cx="579.3" cy="91.0" r="3" class="seed" data-tip="W3-B, seed 2: +0.2 points"/><circle cx="383.4" cy="91.0" r="3" class="seed" data-tip="W3-B, seed 3: -4.4 points"/><text x="0" y="161.0" class="lab">W3-C: Ticker − 16-bit, unrounded</text><text x="0" y="177.0" class="tick">line: low end above -4</text><rect x="230.0" y="147.0" width="170.4" height="32" class="failzone"/><line x1="400.4" x2="400.4" y1="145.0" y2="181.0" class="thr"/><line x1="376.1" x2="503.9" y1="163.0" y2="163.0" class="err" style="stroke:var(--fg)"/><circle cx="440.0" cy="163.0" r="5.5" class="dot" style="fill:var(--fg)" data-tip="W3-C: mean -3.07 points, standard error 0.75; low end -4.57, needed above -4: FAIL"/><circle cx="494.1" cy="153.0" r="3" class="seed" data-tip="W3-C, seed 1: -1.8 points"/><circle cx="443.0" cy="153.0" r="3" class="seed" data-tip="W3-C, seed 2: -3.0 points"/><circle cx="383.4" cy="153.0" r="3" class="seed" data-tip="W3-C, seed 3: -4.4 points"/></svg></div>
+  <div class="tbl"><table><thead><tr><th>Line</th><th>Comparison</th><th>Per seed</th><th>Mean ± SE</th><th>Low end</th><th>Needed</th><th></th></tr></thead><tbody><tr><td>W3-A</td><td>Ticker − 16-bit + GPTQ</td><td>-1.8, -3.0, -4.2</td><td>-3.00 ± 0.69</td><td>-4.39</td><td>above -2</td><td><span class='pill fail'>fail</span></td></tr><tr><td>W3-B</td><td>Ticker − standard 4-bit</td><td>-2.4, +0.2, -4.4</td><td>-2.20 ± 1.33</td><td>-4.86</td><td>above -3</td><td><span class='pill fail'>fail</span></td></tr><tr><td>W3-C</td><td>Ticker − 16-bit, unrounded</td><td>-1.8, -3.0, -4.4</td><td>-3.07 ± 0.75</td><td>-4.57</td><td>above -4</td><td><span class='pill fail'>fail</span></td></tr></tbody></table></div>
+  <p>On seeds 1 and 2 alone, W3-C had passed (low end −3.6). Seed 3's ticker scored 80.2, its lowest, and moved it
+  under the line. Three seeds is what the plan asked for, so this is the result.</p>
+</section>
+
+<section>
+  <h2>Other things measured</h2>
+  <ul>
+    <li><b>Problem by problem</b> (500 problems × 3 seeds): the ticker got 75 right that the
+    GPTQ model missed, and missed 120 that it got right.</li>
+    <li><b>How much the 4-bit weights move:</b> the ticker changes 0.106% of its 4-bit values per step,
+    standard 4-bit training 0.028%, about 3.7 times fewer. The ticker moves more and still ends lower.</li>
+    <li><b>GPTQ vs plain rounding</b> of the 16-bit model: GPTQ 84.7%, rounding to nearest
+    83.0%. Against plain rounding the ticker is -1.3 points.</li>
+    <li><b>Memory on the GPU:</b> ticker 79.3 GB, standard 4-bit 72.6 GB (its 32-bit copy was kept in main memory,
+    not on the GPU), 16-bit 76.3 GB.</li>
+    <li>All 9 runs reached step 200. None stopped for its own reasons.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Money</h2>
+  <p>Total <b>$45.59</b>: $44.93 for the 9 runs, including attempts lost to machines, plus $0.66 for the smoke test.
+  My last projection was about $53, so this came in about <b>$7 under</b>. Vast credit left: $27.74. No machine is running.</p>
+  <div class="tbl"><table><thead><tr><th>Run</th><th>Attempts</th><th>Cost</th></tr></thead><tbody><tr><td>Ticker, seed 1</td><td>2</td><td>$5.44</td></tr><tr><td>Standard 4-bit, seed 1</td><td>1</td><td>$5.65</td></tr><tr><td>16-bit + GPTQ, seed 1</td><td>3</td><td>$4.68</td></tr><tr><td>Ticker, seed 2</td><td>1</td><td>$2.82</td></tr><tr><td>Standard 4-bit, seed 2</td><td>2</td><td>$6.58</td></tr><tr><td>16-bit + GPTQ, seed 2</td><td>2</td><td>$4.90</td></tr><tr><td>Ticker, seed 3</td><td>2</td><td>$4.58</td></tr><tr><td>Standard 4-bit, seed 3</td><td>2</td><td>$5.19</td></tr><tr><td>16-bit + GPTQ, seed 3</td><td>1</td><td>$5.09</td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Not tested</h2>
+  <ul>
+    <li>Only 3 seeds, so the standard error is itself rough.</li>
+    <li>One task, one model size, one learning rate, 200 steps. Whether the gap shrinks or grows with longer training is unknown.</li>
+    <li>The analysis script was written after the runs ended; the lines and the rule it applies were fixed before.</li>
+  </ul>
+</section>
+<p class="muted" style="font-size:13px">Numbers from <code>runs/s3/W3/w3_summary.json</code> (made by <code>report/w3_analysis.py</code>); write-up in <code>runs/s3/W3/RESULT.md</code>.</p>
+</main>
+<div id="tip" hidden></div>
+<script>
+const tip = document.getElementById('tip');
+document.querySelectorAll('[data-tip]').forEach(el => {
+  el.addEventListener('pointerenter', () => { tip.textContent = el.dataset.tip; tip.hidden = false; });
+  el.addEventListener('pointermove', e => { tip.style.left = Math.min(e.clientX + 12, innerWidth - 290) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+  el.addEventListener('pointerleave', () => { tip.hidden = true; });
+});
+</script>

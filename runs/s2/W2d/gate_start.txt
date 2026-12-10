@@ -1,0 +1,4 @@
+  ok   versions and GPU as Wave 2b (gate_versions.json)
+  ok   GPTQ start exam 682 / 1319 (want 682, as Wave 2b)
+  info leftovers: {"outside_half_gap": 377, "share_outside_half_gap": 7.57614049329975e-07, "beyond_6": 17207922, "max_gaps": 6.342498779296875, "mean_abs_gaps": 0.2380545421390764, "requant_codes_changed": 15882745, "share_requant_codes_changed": 0.031917747357892344, "share_requant_codes_changed_clipped": 0.012610927960091738, "share_trimmed_ticker": 0.11612062668998173, "share_trimmed_copy4": 0.10941940984847784, "trim_requant_ticker": 0, "trim_requant_copy4": 0}
+GATE W2d-G start: PASS

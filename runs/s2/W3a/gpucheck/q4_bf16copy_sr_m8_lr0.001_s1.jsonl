@@ -1,0 +1,4 @@
+{"step": 0, "val_ce": 3.50347, "val_se": 0.06668, "wall_s": 5.6}
+{"step": 10, "train_loss": 3.4642, "grad_norm": 2.9883, "changed4": 0.00010267893473307292, "lr_frac": 0.0658, "tok_per_s": 21042, "skipped": 0, "viol": null, "mem_gb": 5.62}
+{"step": 20, "train_loss": 3.4432, "grad_norm": 2.0604, "changed4": 0.00020526367941020446, "lr_frac": 0.1316, "tok_per_s": 136920, "skipped": 0, "viol": null, "mem_gb": 5.62}
+{"step": 20, "val_ce": 3.47789, "val_se": 0.06763, "wall_s": 23.6}

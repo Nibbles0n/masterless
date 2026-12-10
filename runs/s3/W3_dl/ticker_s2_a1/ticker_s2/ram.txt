@@ -1,0 +1,8 @@
+               total        used        free      shared  buff/cache   available
+Mem:             109           3           1           0         106         106
+Swap:              0           0           0
+64
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         150G  7.8M  150G   1% /
+overlay         150G  7.8M  150G   1% /

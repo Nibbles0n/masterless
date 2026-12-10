@@ -1,0 +1,36 @@
+{
+ "job_id": "jobW3tickers3_20261209-233105",
+ "job_script": "runs/s3/jobs/w3/jobW3_ticker_s3.sh",
+ "status": "succeeded",
+ "exit_code": 0,
+ "finish_reason": "exit_code",
+ "error": null,
+ "gpu_name": "RTX PRO 6000 WS",
+ "offer_id": 62432131,
+ "contract_id": 65008657,
+ "image": "pytorch/pytorch:2.13.0-cuda13.0-cudnn9-devel",
+ "dph": 1.4277777777777778,
+ "created": "2026-12-09T23:31:08+00:00",
+ "launched": "2026-12-09T23:36:39+00:00",
+ "ended": "2026-12-10T02:39:12+00:00",
+ "instance_hours": 3.134,
+ "paused_hours": 0.0,
+ "relaunches": 0,
+ "relaunch_log": null,
+ "est_cost_usd": 4.475,
+ "max_usd": 10.05,
+ "max_hours": 5.5,
+ "destroy_confirmed": true,
+ "pulled": [
+  {
+   "remote": "/content/ml/.vastjob",
+   "status": "ok",
+   "bytes": 10240
+  },
+  {
+   "remote": "/content/ml/runs/s3/W3/ticker_s3",
+   "status": "ok",
+   "bytes": 542720
+  }
+ ]
+}

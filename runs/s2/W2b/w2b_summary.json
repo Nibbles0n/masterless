@@ -1,0 +1,533 @@
+{
+ "arms": {
+  "a2b": {
+   "mean": 73.06,
+   "sd": 0.559,
+   "se": 0.323,
+   "n": 3,
+   "seeds": [
+    73.69,
+    72.63,
+    72.86
+   ]
+  },
+  "a2brtn": {
+   "mean": 63.659,
+   "sd": 1.753,
+   "se": 1.012,
+   "n": 3,
+   "seeds": [
+    63.46,
+    62.02,
+    65.5
+   ]
+  },
+  "a2bgptq": {
+   "mean": 70.609,
+   "sd": 1.19,
+   "se": 0.687,
+   "n": 3,
+   "seeds": [
+    71.95,
+    69.67,
+    70.2
+   ]
+  },
+  "c2b": {
+   "mean": 55.572,
+   "sd": null,
+   "se": null,
+   "n": 1,
+   "seeds": [
+    55.57
+   ]
+  },
+  "d2b": {
+   "mean": 54.663,
+   "sd": null,
+   "se": null,
+   "n": 1,
+   "seeds": [
+    54.66
+   ]
+  },
+  "P5a": {
+   "mean": 72.302,
+   "sd": 1.029,
+   "se": 0.594,
+   "n": 3,
+   "seeds": [
+    72.93,
+    71.11,
+    72.86
+   ]
+  },
+  "P5c": {
+   "mean": 68.587,
+   "sd": 1.001,
+   "se": 0.578,
+   "n": 3,
+   "seeds": [
+    69.67,
+    67.7,
+    68.39
+   ]
+  },
+  "P5d": {
+   "mean": 66.566,
+   "sd": 2.006,
+   "se": 1.158,
+   "n": 3,
+   "seeds": [
+    68.08,
+    67.32,
+    64.29
+   ]
+  },
+  "ref16": {
+   "mean": 72.681,
+   "sd": 0.849,
+   "se": 0.347,
+   "n": 6,
+   "seeds": [
+    72.93,
+    71.11,
+    72.86,
+    73.69,
+    72.63,
+    72.86
+   ]
+  }
+ },
+ "lines": {
+  "W2b-A": {
+   "diff": -15.037,
+   "se_known_arms_only": 0.687,
+   "lo2se_at_most": -16.411,
+   "n": [
+    1,
+    3
+   ],
+   "threshold": -2,
+   "verdict_as_run": "FAIL",
+   "P5_style_paired": {
+    "diff": -15.037,
+    "lo": -17.337,
+    "hi": -12.737
+   }
+  },
+  "W2b-A+": {
+   "diff": -15.037,
+   "se_known_arms_only": 0.687,
+   "lo2se_at_most": -16.411,
+   "n": [
+    1,
+    3
+   ],
+   "threshold": 0,
+   "verdict_as_run": "FAIL",
+   "P5_style_paired": {
+    "diff": -15.037,
+    "lo": -17.337,
+    "hi": -12.737
+   }
+  },
+  "W2b-B": {
+   "diff": 0.909,
+   "se_known_arms_only": 0.0,
+   "lo2se_at_most": 0.909,
+   "n": [
+    1,
+    1
+   ],
+   "threshold": -3,
+   "verdict_as_run": "not decided (one seed)",
+   "P5_style_paired": {
+    "diff": 0.91,
+    "lo": -1.354,
+    "hi": 3.173
+   }
+  },
+  "W2b-C": {
+   "diff": -17.109,
+   "se_known_arms_only": 0.347,
+   "lo2se_at_most": -17.802,
+   "n": [
+    1,
+    6
+   ],
+   "threshold": -4,
+   "verdict_as_run": "FAIL",
+   "P5_style_paired": {
+    "diff": -17.109,
+    "lo": -19.338,
+    "hi": -14.879
+   }
+  },
+  "prediction_gap_about_minus_2": {
+   "gap": {
+    "diff": -17.109,
+    "se_known_arms_only": 0.347,
+    "lo2se_at_most": -17.802,
+    "n": [
+     1,
+     6
+    ],
+    "threshold": null,
+    "verdict_as_run": null,
+    "P5_style_paired": {
+     "diff": -17.109,
+     "lo": -19.338,
+     "hi": -14.879
+    }
+   },
+   "P5_gap": {
+    "diff": -3.715,
+    "se": 0.829,
+    "lo2se": -5.373,
+    "n": [
+     3,
+     3
+    ]
+   }
+  }
+ },
+ "measured": {
+  "a2b_vs_P5a": {
+   "diff": 0.758,
+   "se": 0.676,
+   "lo2se": -0.594,
+   "n": [
+    3,
+    3
+   ],
+   "paired": {
+    "diff": 0.758,
+    "lo": -0.708,
+    "hi": 2.224
+   }
+  },
+  "a2brtn_minus_a2bgptq": {
+   "diff": -6.95,
+   "se": 1.223,
+   "lo2se": -9.397,
+   "n": [
+    3,
+    3
+   ]
+  },
+  "a2b_gain_over_start": {
+   "diff": 18.398,
+   "lo": 15.958,
+   "hi": 20.837
+  },
+  "c2b_gain_over_start": {
+   "diff": 3.867,
+   "lo": 1.245,
+   "hi": 6.488
+  },
+  "d2b_gain_over_start": {
+   "diff": 2.957,
+   "lo": 0.417,
+   "hi": 5.496
+  },
+  "c2b_minus_P5c": {
+   "diff": -13.015,
+   "se_known_arms_only": 0.578,
+   "lo2se_at_most": -14.171,
+   "n": [
+    1,
+    3
+   ],
+   "threshold": null,
+   "verdict_as_run": null,
+   "P5_style_paired": {
+    "diff": -13.015,
+    "lo": -15.34,
+    "hi": -10.69
+   }
+  },
+  "d2b_minus_P5d": {
+   "diff": -11.903,
+   "se_known_arms_only": 1.158,
+   "lo2se_at_most": -14.219,
+   "n": [
+    1,
+    3
+   ],
+   "threshold": null,
+   "verdict_as_run": null,
+   "P5_style_paired": {
+    "diff": -11.903,
+    "lo": -14.225,
+    "hi": -9.58
+   }
+  },
+  "d2b_minus_a2bgptq": {
+   "diff": -15.946,
+   "se_known_arms_only": 0.687,
+   "lo2se_at_most": -17.32,
+   "n": [
+    1,
+    3
+   ],
+   "threshold": null,
+   "verdict_as_run": null,
+   "P5_style_paired": {
+    "diff": -15.946,
+    "lo": -18.295,
+    "hi": -13.597
+   }
+  },
+  "c2b_minus_a2brtn": {
+   "diff": -8.087,
+   "se_known_arms_only": 1.012,
+   "lo2se_at_most": -10.111,
+   "n": [
+    1,
+    3
+   ],
+   "threshold": null,
+   "verdict_as_run": null,
+   "P5_style_paired": {
+    "diff": -8.087,
+    "lo": -10.39,
+    "hi": -5.784
+   }
+  },
+  "a2bgptq_minus_ref16": {
+   "diff": -2.072,
+   "se": 0.77,
+   "lo2se": -3.611,
+   "n": [
+    3,
+    6
+   ]
+  }
+ },
+ "per_seed": [
+  {
+   "arm": "a2b",
+   "seed": 1,
+   "end": 73.69,
+   "start": 54.66,
+   "gain": 19.03,
+   "peak_mem_gb": 29.31,
+   "step_s": 15.12,
+   "wall_s": 3348.2,
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "torch": "2.13.0+cu130",
+   "fla": "0.6.0",
+   "changed_mean": null,
+   "carry_violations": null,
+   "fp8_floored_max": 0,
+   "state_bytes_per_weight": 8,
+   "start_values_moved": null,
+   "mean_len_end": 403.1,
+   "trunc_end": 0.0379,
+   "reward_last50": 0.733668
+  },
+  {
+   "arm": "a2b",
+   "seed": 2,
+   "end": 72.63,
+   "start": 54.66,
+   "gain": 17.97,
+   "peak_mem_gb": 29.31,
+   "step_s": 15.21,
+   "wall_s": 3163.3,
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "torch": "2.13.0+cu130",
+   "fla": "0.6.0",
+   "changed_mean": null,
+   "carry_violations": null,
+   "fp8_floored_max": 0,
+   "state_bytes_per_weight": 8,
+   "start_values_moved": null,
+   "mean_len_end": 492.0,
+   "trunc_end": 0.0697,
+   "reward_last50": 0.720316
+  },
+  {
+   "arm": "a2b",
+   "seed": 3,
+   "end": 72.86,
+   "start": 54.66,
+   "gain": 18.2,
+   "peak_mem_gb": 29.31,
+   "step_s": 15.53,
+   "wall_s": 3217.2,
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "torch": "2.13.0+cu130",
+   "fla": "0.6.0",
+   "changed_mean": null,
+   "carry_violations": null,
+   "fp8_floored_max": 0,
+   "state_bytes_per_weight": 8,
+   "start_values_moved": null,
+   "mean_len_end": 338.2,
+   "trunc_end": 0.0174,
+   "reward_last50": 0.725236
+  },
+  {
+   "arm": "a2bgptq",
+   "seed": 1,
+   "end": 71.95,
+   "start": null,
+   "trunc_end": 0.0485,
+   "a2b_float_rescored": 0.73692,
+   "share_codes_changed_by_projection": 7.937866034093902e-07
+  },
+  {
+   "arm": "a2bgptq",
+   "seed": 2,
+   "end": 69.67,
+   "start": null,
+   "trunc_end": 0.0895,
+   "a2b_float_rescored": 0.72631,
+   "share_codes_changed_by_projection": 7.214414952505597e-07
+  },
+  {
+   "arm": "a2bgptq",
+   "seed": 3,
+   "end": 70.2,
+   "start": null,
+   "trunc_end": 0.0311,
+   "a2b_float_rescored": 0.72858,
+   "share_codes_changed_by_projection": 1.3182886375609113e-06
+  },
+  {
+   "arm": "a2brtn",
+   "seed": 1,
+   "end": 63.46,
+   "start": null,
+   "trunc_end": 0.0963,
+   "a2b_float_rescored": 0.73692,
+   "share_codes_changed_by_projection": 7.937866034093902e-07
+  },
+  {
+   "arm": "a2brtn",
+   "seed": 2,
+   "end": 62.02,
+   "start": null,
+   "trunc_end": 0.1789,
+   "a2b_float_rescored": 0.72631,
+   "share_codes_changed_by_projection": 7.214414952505597e-07
+  },
+  {
+   "arm": "a2brtn",
+   "seed": 3,
+   "end": 65.5,
+   "start": null,
+   "trunc_end": 0.0356,
+   "a2b_float_rescored": 0.72858,
+   "share_codes_changed_by_projection": 1.3182886375609113e-06
+  },
+  {
+   "arm": "c2b",
+   "seed": 1,
+   "end": 55.57,
+   "start": 51.71,
+   "gain": 3.86,
+   "peak_mem_gb": 29.89,
+   "step_s": 20.09,
+   "wall_s": 4295.6,
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "torch": "2.13.0+cu130",
+   "fla": "0.6.0",
+   "changed_mean": 5.860456157449707e-07,
+   "carry_violations": 0,
+   "fp8_floored_max": 896,
+   "state_bytes_per_weight": 2.59375,
+   "start_values_moved": 0,
+   "mean_len_end": 324.8,
+   "trunc_end": 0.0205,
+   "reward_last50": 0.487348
+  },
+  {
+   "arm": "d2b",
+   "seed": 1,
+   "end": 54.66,
+   "start": 51.71,
+   "gain": 2.95,
+   "peak_mem_gb": 31.28,
+   "step_s": 18.97,
+   "wall_s": 3900.7,
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "torch": "2.13.0+cu130",
+   "fla": "0.6.0",
+   "changed_mean": 4.972620913433837e-07,
+   "carry_violations": null,
+   "fp8_floored_max": 896,
+   "state_bytes_per_weight": 8.5625,
+   "start_values_moved": 0,
+   "mean_len_end": 336.4,
+   "trunc_end": 0.0303,
+   "reward_last50": 0.484684
+  }
+ ],
+ "start": {
+  "gptq_s": 254.0,
+  "rel_change_mean": 0.12388,
+  "gptq_info": {
+   "values": 497614848,
+   "moved_by_projection": 189211771,
+   "codes_changed_by_projection": 410,
+   "scales_clamped": 981,
+   "matrices": 186,
+   "not_fixed": 0
+  },
+  "share_moved_by_projection": 0.3802373899421908,
+  "share_codes_changed_by_projection": 8.239303984755696e-07,
+  "reproduced": {
+   "float": true,
+   "rtn": true
+  },
+  "gptq_minus_rtn_f8": {
+   "mean": 0.05383,
+   "se": 0.01485
+  },
+  "float_minus_gptq_f8": {
+   "mean": 0.02957,
+   "se": 0.01369
+  },
+  "float_minus_rtn_f8": {
+   "mean": 0.0834,
+   "se": 0.01412
+  },
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "float": {
+   "acc": 0.54663,
+   "se": 0.01371,
+   "n": 1319,
+   "mean_len": 422.9,
+   "truncated": 0.0849,
+   "eval_s": 56.5
+  },
+  "rtn": {
+   "acc": 0.48143,
+   "se": 0.01376,
+   "n": 1319,
+   "mean_len": 496.2,
+   "truncated": 0.1744,
+   "eval_s": 60.5
+  },
+  "rtn_f8": {
+   "acc": 0.46323,
+   "se": 0.01373,
+   "n": 1319,
+   "mean_len": 498.4,
+   "truncated": 0.1645,
+   "eval_s": 60.5
+  },
+  "gptq_f8": {
+   "acc": 0.51706,
+   "se": 0.01376,
+   "n": 1319,
+   "mean_len": 419.4,
+   "truncated": 0.0766,
+   "eval_s": 56.5
+  }
+ },
+ "skipped": null
+}

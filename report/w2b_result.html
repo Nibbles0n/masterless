@@ -1,0 +1,260 @@
+<title>Wave 2b Result</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; status strip, the scores, why the 4-bit arms froze (two charts), verdict table, notes. */
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --ink: #14171c; --ink-2: #4a5160; --ink-3: #737b8a; --rule: #dde1e8;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --band: #e7ebf1;
+  --pass: #1f7a3a; --pass-bg: #e5f3e9; --fail: #c62f2f; --fail-bg: #fbe9e9; --open: #7a5c00; --open-bg: #fbf2d9;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121418; --panel: #1a1d23; --ink: #eef0f3; --ink-2: #b9bfca; --ink-3: #8c93a1; --rule: #2d323b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --band: #252a33;
+  --pass: #6fcf8a; --pass-bg: #1d3325; --fail: #ef7373; --fail-bg: #3a1f22; --open: #e8c25a; --open-bg: #3a3120; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121418; --panel: #1a1d23; --ink: #eef0f3; --ink-2: #b9bfca; --ink-3: #8c93a1; --rule: #2d323b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --band: #252a33;
+  --pass: #6fcf8a; --pass-bg: #1d3325; --fail: #ef7373; --fail-bg: #3a1f22; --open: #e8c25a; --open-bg: #3a3120; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 1.1rem; margin: 0 0 4px; font-weight: 600; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.lede { color: var(--ink-2); }
+.head { display: flex; flex-direction: column; gap: 10px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--mono); letter-spacing: .04em;
+  border-radius: 999px; padding: 3px 10px; width: fit-content; }
+.pill.pass { color: var(--pass); background: var(--pass-bg); }
+.pill.fail { color: var(--fail); background: var(--fail-bg); }
+.pill.open { color: var(--open); background: var(--open-bg); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.stat { background: var(--panel); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat b { font: 500 1.45rem var(--mono); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12.5px; color: var(--ink-3); }
+.stat.bad b { color: var(--fail); }
+.stat.good b { color: var(--pass); }
+section { display: flex; flex-direction: column; gap: 10px; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; position: relative; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--mono); font-size: 11px; fill: var(--ink-3); }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend i.ring { background: transparent !important; border: 2px solid var(--ink-3); width: 8px; height: 8px; }
+.legend i.dash { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--ink-3); vertical-align: 3px; }
+.legend i.solid { width: 18px; height: 0; border-radius: 0; border-top: 2px solid var(--ink-3); vertical-align: 3px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font: 12px/1.4 var(--mono);
+  padding: 6px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); z-index: 2; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 720px; }
+th, td { text-align: right; padding: 7px 12px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 500; color: var(--ink-3); font-size: 12px; }
+tr:last-child td { border-bottom: 0; }
+td.m { font-family: var(--mono); white-space: nowrap; }
+td .pill { white-space: nowrap; }
+td .pill { font-size: 11px; padding: 1px 8px; }
+ul { margin: 0; padding-left: 20px; max-width: 68ch; display: flex; flex-direction: column; gap: 6px; }
+.note { color: var(--ink-2); font-size: 14px; }
+code { font-family: var(--mono); font-size: .9em; }
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } h1 { font-size: 1.45rem; } }
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div class="eyebrow">Stage 2 · Wave 2b · 2026-12-04</div>
+    <h1>16-bit RL reproduced; 4-bit RL from the GPTQ start froze</h1>
+    <div class="pills" role="status">
+      <span class="pill pass">✓ W2b-G PASS</span>
+      <span class="pill fail">✕ W2b-A FAIL as run</span>
+      <span class="pill fail">✕ W2b-C FAIL as run</span>
+      <span class="pill open">○ W2b-B not decided</span>
+    </div>
+    <p class="lede">With every package pinned to P5's versions, 16-bit RL landed on P5's score again. The ticker and the fp32 master copy, both started from a GPTQ-rounded 4-bit model, barely trained: almost no 4-bit value changed in 200 steps. The owner stopped the run after one seed of each, so those two arms have one seed, not three.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat good"><span>16-bit RL (a2b)</span><b>73.06%</b><span>± 0.32, 3 seeds · P5 72.30</span></div>
+    <div class="stat"><span>(a2b) − P5 (a)</span><b>+0.76</b><span>± 0.68: same as P5</span></div>
+    <div class="stat bad"><span>W2b-A: ticker − GPTQ-rounded 16-bit</span><b>−15.04</b><span>needed above −2</span></div>
+    <div class="stat bad"><span>W2b-C: ticker − 16-bit RL</span><b>−17.11</b><span>needed above −4</span></div>
+  </div>
+
+  <section>
+    <h2>Exam score after 200 RL steps</h2>
+    <p class="note">GSM8K test set, 1,319 questions, greedy decoding. Filled dots are seeds; the dark bar is the mean; the hollow ring is where the run started. The dashed line is what W2b-A needed from the ticker: the GPTQ-rounded 16-bit model minus 2 points.</p>
+    <div class="legend"><span><i style="background:var(--s1)"></i>16-bit RL and its roundings</span><span><i style="background:var(--s2)"></i>ticker</span><span><i style="background:var(--s3)"></i>fp32 master copy</span><span><i class="ring"></i>start</span></div>
+    <div class="panel" id="dots"></div>
+  </section>
+
+  <section>
+    <h2>Why: from the GPTQ start, almost no 4-bit value changed</h2>
+    <p class="note">4-bit values that changed per step, per million weights (10-step average, log scale, seed 1). In P5, about 1,000 in a million changed every step. From the GPTQ start it was about 1 in a million or fewer, and none at all for the first 40 or so steps. A 4-bit value only changes when a weight crosses the halfway point to the next grid value. The GPTQ start put every weight exactly on a grid value, half a gap from either boundary, and an RL step moves a weight about a thousandth of a gap.</p>
+    <div class="legend"><span><i style="background:var(--s2)"></i>ticker</span><span><i style="background:var(--s3)"></i>fp32 master copy</span><span><i class="dash"></i>P5, nearest start</span><span><i class="solid"></i>Wave 2b, GPTQ start</span></div>
+    <div class="panel" id="changed"></div>
+  </section>
+
+  <section>
+    <h2>So the training reward hardly rose</h2>
+    <p class="note">Share of training answers that were correct (10-step average). 16-bit RL and P5's 4-bit arms climb to 0.67–0.73. From the GPTQ start, both 4-bit arms only reach about 0.5.</p>
+    <div class="legend"><span><i style="background:var(--s1)"></i>16-bit RL (a2b, 3 seeds)</span><span><i style="background:var(--s2)"></i>ticker</span><span><i style="background:var(--s3)"></i>fp32 master copy</span><span><i class="dash"></i>P5 (3 seeds)</span><span><i class="solid"></i>Wave 2b</span></div>
+    <div class="panel" id="reward"></div>
+  </section>
+
+  <section>
+    <h2>Pass lines</h2>
+    <p class="note">The registered rule: a line passes if (difference − 2 × standard error over seeds) is above the threshold. With one ticker seed the full spread is unknown, so the standard error here counts only the 3-seed arms; the full one could only be larger. "FAIL as run" means even this best case fails.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>line</th><th>difference</th><th>− 2 SE (at most)</th><th>needed</th><th>paired 95%</th><th>verdict</th></tr></thead>
+      <tbody>
+        <tr><td>W2b-G: versions and 16-bit start exam (721 / 1,319)</td><td class="m">exact</td><td class="m">—</td><td class="m">exact</td><td class="m">—</td><td><span class="pill pass">PASS, both runtimes</span></td></tr>
+        <tr><td>W2b-A: ticker − (a2b) GPTQ-rounded</td><td class="m">−15.04</td><td class="m">−16.41</td><td class="m">&gt; −2</td><td class="m">[−17.34, −12.74]</td><td><span class="pill fail">FAIL as run</span></td></tr>
+        <tr><td>W2b-A+ (stretch)</td><td class="m">−15.04</td><td class="m">−16.41</td><td class="m">&gt; 0</td><td class="m">same</td><td><span class="pill fail">FAIL as run</span></td></tr>
+        <tr><td>W2b-B: ticker − fp32 master copy</td><td class="m">+0.91</td><td class="m">—</td><td class="m">&gt; −3</td><td class="m">[−1.35, +3.17]</td><td><span class="pill open">not decided</span></td></tr>
+        <tr><td>W2b-C: ticker − 16-bit RL (6 seeds)</td><td class="m">−17.11</td><td class="m">−17.80</td><td class="m">&gt; −4</td><td class="m">[−19.34, −14.88]</td><td><span class="pill fail">FAIL as run</span></td></tr>
+        <tr><td>Prediction: gap to 16-bit about −2 (P5: −3.72)</td><td class="m">−17.11</td><td class="m">—</td><td class="m">≈ −2</td><td class="m">—</td><td><span class="pill fail">wrong</span></td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Also measured</h2>
+    <ul>
+      <li><b>Wave 2's gap is gone.</b> With flash-linear-attention back at 0.6.0 (P5's version, Wave 2 had 0.6.1), 16-bit RL is +0.76 ± 0.68 points from P5. That fits the package being the cause, but does not prove it.</li>
+      <li><b>Rounding a trained 16-bit model:</b> GPTQ keeps 70.61 ± 0.69% (2.45 points lost); nearest rounding keeps 63.66 ± 1.01%. GPTQ is 6.95 ± 1.22 points better.</li>
+      <li><b>The GPTQ start before RL:</b> 51.71%, against 54.66% unrounded and 46.32% for nearest rounding in the same format. GPTQ moved 22.9% of weights off their nearest grid value, 3.8% by more than one gap.</li>
+      <li><b>Runs do not repeat exactly on this GPU.</b> <code>p5_rl.py</code> run twice for 3 short steps gave different weights in all 320 of 320 tensors. Wave 2's skipped check is now measured.</li>
+      <li><b>Speed and memory:</b> 16-bit RL 15.1–15.5 s per step, 29.3 GB; ticker 20.1 s, 29.9 GB; master copy 19.0 s, 31.3 GB.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Not run, and what it cost</h2>
+    <p class="note">Ticker and master-copy seeds 2–3 were not run after the owner stopped the wave, so W2b-B is open. Spend: 56.4 of the 110-unit cap (runtime A 3.4 h, runtime B 2.8 h). The proposed fix, starting the carry from GPTQ's own rounding leftover so weights sit spread across the gap as in P5, is written up in <code>runs/s2/W2b/POSTMORTEM.md</code>. Numbers: <code>runs/s2/W2b/RESULT.md</code>.</p>
+  </section>
+</div>
+
+<script>
+const D = {"rows":[["16-bit RL","P5 (a)",[72.93,71.11,72.86],"--s1",54.66],["16-bit RL","Wave 2b (a2b)",[73.69,72.63,72.86],"--s1",54.66],["(a2b) rounded to 4 bits","GPTQ",[71.95,69.67,70.2],"--s1",null],["(a2b) rounded to 4 bits","nearest",[63.46,62.02,65.5],"--s1",null],["Ticker","P5 (c), nearest start",[69.67,67.7,68.39],"--s2",48.14],["Ticker","Wave 2b (c2b), GPTQ start",[55.57],"--s2",51.71],["fp32 master copy","P5 (d), nearest start",[68.08,67.32,64.29],"--s3",48.14],["fp32 master copy","Wave 2b (d2b), GPTQ start",[54.66],"--s3",51.71]],"barA":68.61,"reward":{"a2b":[0.40757,0.37632,0.37674,0.37924,0.37891,0.38456,0.39081,0.396,0.40437,0.40808,0.41498,0.42161,0.43125,0.43671,0.44687,0.45911,0.4625,0.46471,0.47083,0.4849,0.48945,0.50248,0.50391,0.51797,0.51823,0.51601,0.52435,0.54479,0.55247,0.55338,0.55768,0.56015,0.57539,0.58203,0.60104,0.61224,0.62435,0.61992,0.62865,0.63464,0.64167,0.64362,0.64674,0.64544,0.64023,0.64388,0.65118,0.65547,0.65586,0.65912,0.66355,0.67227,0.678,0.67827,0.68152,0.68647,0.681,0.68061,0.67097,0.67462,0.67683,0.68152,0.6767,0.67995,0.68138,0.6832,0.68437,0.6927,0.69752,0.68788,0.69296,0.69856,0.70468,0.70911,0.71705,0.71523,0.71887,0.72004,0.72616,0.73385,0.72434,0.71471,0.70728,0.71171,0.70129,0.69505,0.69596,0.69127,0.69543,0.69661,0.70156,0.70716,0.71718,0.71081,0.71862,0.72734,0.72552,0.72591,0.71888,0.71159,0.71732,0.71263,0.71042,0.70937,0.70976,0.70612,0.70416,0.70768,0.71249,0.71666,0.70169,0.70598,0.69908,0.70182,0.69661,0.69609,0.69414,0.69571,0.6935,0.69728,0.70834,0.706,0.71094,0.71575,0.71823,0.72018,0.72096,0.71471,0.71561,0.7121,0.7134,0.70976,0.70625,0.69205,0.69153,0.68672,0.68724,0.69245,0.69609,0.6987,0.6944,0.69739,0.70038,0.71341,0.7194,0.72005,0.71875,0.71041,0.7043,0.70326,0.70052,0.70274,0.69974,0.697,0.69245,0.69089,0.69636,0.69792,0.70377,0.71067,0.71809,0.71654,0.72213,0.72799,0.72929,0.73463,0.73476,0.74245,0.73854,0.73203,0.73021,0.72904,0.72552,0.72266,0.72266,0.72878,0.72878,0.725,0.72122,0.72461,0.72305,0.72539,0.7263,0.72148,0.71875,0.71771,0.72252,0.72317,0.72226,0.72057,0.71875,0.72188,0.72266,0.72683,0.7379,0.7362,0.72774,0.72644,0.74154,0.74415],"c2b":[0.4688,0.3848,0.34767,0.3623,0.35468,0.35612,0.35881,0.36621,0.36892,0.36875,0.35937,0.36562,0.37656,0.36836,0.37149,0.37852,0.37461,0.36133,0.35118,0.3586,0.36524,0.36524,0.36055,0.37696,0.36875,0.35625,0.35391,0.36641,0.36992,0.36523,0.3582,0.3496,0.35624,0.35233,0.36366,0.35897,0.36522,0.3535,0.36288,0.35585,0.35155,0.34335,0.34179,0.33749,0.33866,0.34726,0.34335,0.35077,0.34725,0.34725,0.35311,0.37186,0.36913,0.36601,0.36172,0.35625,0.35664,0.35078,0.34805,0.36016,0.35587,0.34845,0.34649,0.35079,0.35118,0.35235,0.35353,0.359,0.359,0.34064,0.34571,0.35977,0.36954,0.36563,0.36836,0.37109,0.37968,0.38476,0.39257,0.40898,0.39336,0.38047,0.375,0.38164,0.38399,0.38751,0.39064,0.38204,0.37345,0.37071,0.38711,0.39492,0.4,0.39024,0.38945,0.39335,0.38514,0.40467,0.41756,0.41522,0.41718,0.41445,0.41289,0.4121,0.42304,0.41797,0.42578,0.42617,0.42851,0.4246,0.41522,0.42381,0.41639,0.42694,0.41522,0.41483,0.40897,0.40507,0.38945,0.39375,0.4086,0.40626,0.41407,0.41563,0.4172,0.42852,0.42501,0.42032,0.42813,0.43399,0.42695,0.4207,0.42734,0.41875,0.42304,0.41875,0.42148,0.42265,0.42812,0.42499,0.42578,0.42969,0.42461,0.44649,0.4461,0.4543,0.45821,0.44259,0.42618,0.42306,0.42306,0.43165,0.42657,0.41836,0.41641,0.41524,0.41172,0.4207,0.42851,0.44296,0.44569,0.44256,0.45077,0.44882,0.44882,0.44022,0.44804,0.46289,0.47539,0.47696,0.48282,0.48165,0.48165,0.48555,0.48477,0.48165,0.48204,0.48204,0.48634,0.48087,0.47071,0.48087,0.4879,0.4879,0.49259,0.51056,0.5172,0.51915,0.50743,0.51485,0.5211,0.51993,0.51563,0.50978,0.51524,0.52032,0.50938,0.5125,0.52813,0.5211],"d2b":[0.4688,0.3848,0.34117,0.36233,0.35002,0.35288,0.35604,0.36379,0.36547,0.36486,0.35509,0.3586,0.37188,0.36172,0.36328,0.36953,0.36523,0.35312,0.34296,0.35038,0.35311,0.35585,0.34843,0.35937,0.35351,0.34179,0.34062,0.35273,0.35742,0.34961,0.34336,0.33789,0.34414,0.34687,0.36328,0.35898,0.36445,0.34492,0.34727,0.34727,0.34415,0.33556,0.33204,0.32697,0.32462,0.33205,0.32814,0.34103,0.34454,0.33829,0.35079,0.36641,0.36993,0.36641,0.35821,0.35586,0.35782,0.35157,0.34727,0.35977,0.35039,0.34531,0.34258,0.34375,0.34844,0.34922,0.34648,0.35234,0.35586,0.34101,0.33984,0.35273,0.35976,0.35898,0.35898,0.35664,0.37149,0.375,0.38008,0.39219,0.38438,0.36798,0.36485,0.3711,0.37696,0.38399,0.38399,0.38126,0.37345,0.37501,0.38673,0.39454,0.40431,0.39494,0.39494,0.39728,0.38985,0.40391,0.41367,0.40938,0.41758,0.42227,0.41719,0.41015,0.41444,0.41054,0.41367,0.41406,0.41992,0.42031,0.41406,0.41601,0.40624,0.42109,0.41094,0.41211,0.41367,0.41211,0.39649,0.39571,0.4047,0.40236,0.41486,0.41212,0.41876,0.42735,0.41993,0.41602,0.41563,0.42578,0.41874,0.41522,0.41835,0.41562,0.41796,0.41171,0.4164,0.41835,0.43085,0.42343,0.4164,0.41992,0.41289,0.43242,0.43516,0.44883,0.44883,0.43516,0.42305,0.42266,0.43126,0.43985,0.43946,0.43087,0.42813,0.4211,0.4168,0.4254,0.42618,0.43634,0.44063,0.43829,0.44415,0.44258,0.44141,0.44063,0.45157,0.46641,0.4832,0.48632,0.49375,0.48984,0.48827,0.49765,0.49374,0.48827,0.48983,0.48514,0.48475,0.4785,0.47068,0.47576,0.48436,0.47811,0.48476,0.50312,0.50703,0.51133,0.50977,0.51758,0.52149,0.52383,0.52187,0.5164,0.51796,0.51757,0.5035,0.50623,0.51053,0.50468],"P5c":[0.28777,0.27408,0.28559,0.28874,0.29271,0.30013,0.31343,0.32389,0.3355,0.34062,0.35872,0.37136,0.38373,0.39336,0.40612,0.42162,0.42487,0.42695,0.43321,0.44414,0.44506,0.45547,0.4586,0.47331,0.47331,0.46681,0.47488,0.49012,0.49324,0.50001,0.503,0.50886,0.52031,0.52488,0.53985,0.54831,0.55469,0.55521,0.56341,0.5655,0.57748,0.57475,0.57735,0.57709,0.57175,0.58177,0.58933,0.58841,0.59011,0.59127,0.58658,0.59388,0.6013,0.59948,0.60495,0.6112,0.6069,0.61003,0.60377,0.61015,0.61471,0.61965,0.61588,0.62316,0.62733,0.62551,0.62538,0.62981,0.63215,0.622,0.622,0.62473,0.6289,0.62786,0.62955,0.63163,0.63814,0.64231,0.64531,0.65234,0.64804,0.63971,0.63372,0.63958,0.63424,0.62396,0.62448,0.62071,0.6276,0.62891,0.63711,0.64688,0.65443,0.65339,0.66159,0.66901,0.66575,0.66497,0.66172,0.65508,0.66081,0.66081,0.65924,0.65143,0.65117,0.64727,0.65066,0.65573,0.66003,0.66433,0.65105,0.64923,0.64845,0.65561,0.64546,0.65261,0.65392,0.65743,0.65899,0.66328,0.6677,0.66744,0.66692,0.6703,0.68267,0.68242,0.6772,0.66835,0.66849,0.67044,0.67487,0.67279,0.67097,0.66068,0.66003,0.6526,0.6556,0.66015,0.65807,0.6552,0.65455,0.65468,0.65702,0.67265,0.672,0.6789,0.67916,0.67044,0.66354,0.66224,0.66055,0.66211,0.66158,0.65116,0.64518,0.63854,0.63698,0.64297,0.64948,0.65442,0.65507,0.65612,0.65885,0.6664,0.67318,0.67799,0.67643,0.68385,0.68281,0.68138,0.68073,0.67553,0.67631,0.67267,0.66407,0.67045,0.67995,0.6724,0.67096,0.66927,0.67057,0.67513,0.67552,0.67408,0.6802,0.67903,0.68255,0.69179,0.68724,0.69166,0.69179,0.69934,0.6927,0.69336,0.70026,0.69974,0.6875,0.67969,0.68971,0.68828],"P5d":[0.28777,0.26822,0.27342,0.28188,0.29113,0.29903,0.31211,0.32339,0.33477,0.33736,0.35402,0.36822,0.38332,0.39557,0.40807,0.42447,0.42747,0.43529,0.44427,0.46211,0.46445,0.47865,0.48138,0.48971,0.48606,0.48202,0.49191,0.50546,0.50884,0.51001,0.51509,0.51653,0.52616,0.53554,0.55364,0.56197,0.56992,0.56627,0.57513,0.57943,0.58672,0.58216,0.58659,0.58086,0.57552,0.58216,0.58906,0.58984,0.58372,0.58268,0.58034,0.58698,0.5901,0.58984,0.59179,0.59856,0.59036,0.58672,0.5849,0.58881,0.59258,0.59818,0.59519,0.60222,0.60626,0.60262,0.60067,0.60821,0.6086,0.60326,0.60443,0.61133,0.61837,0.61797,0.62136,0.62044,0.62721,0.63516,0.64193,0.64623,0.6418,0.62943,0.62252,0.62396,0.61601,0.61419,0.6194,0.61119,0.61862,0.62109,0.62851,0.63685,0.6431,0.64804,0.65924,0.66523,0.65911,0.66718,0.66093,0.65741,0.66236,0.66197,0.66171,0.65182,0.65208,0.64661,0.64921,0.64778,0.65039,0.65443,0.64622,0.65039,0.65014,0.66199,0.65691,0.66186,0.66121,0.66668,0.66759,0.66889,0.67214,0.66979,0.67318,0.67578,0.67878,0.68021,0.67734,0.66771,0.66524,0.66758,0.67097,0.66667,0.65873,0.64532,0.64701,0.64167,0.64388,0.64818,0.65274,0.64883,0.64831,0.64688,0.65443,0.66954,0.66706,0.66758,0.66888,0.65781,0.65351,0.65273,0.64583,0.65246,0.6453,0.63932,0.63788,0.63671,0.63711,0.64245,0.64128,0.64714,0.65092,0.64662,0.65365,0.65456,0.65574,0.65991,0.65873,0.6681,0.67044,0.66914,0.67344,0.67188,0.67527,0.67357,0.67617,0.68099,0.68919,0.68581,0.68073,0.68099,0.67734,0.68528,0.68528,0.6862,0.68633,0.68802,0.69036,0.69154,0.69571,0.69193,0.69623,0.70104,0.6931,0.69492,0.70364,0.70247,0.69361,0.69244,0.70169,0.70559]},"changed":{"c2b":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0002,0.0002,0.0002,0.0002,0.0006,0.0008,0.001,0.00121,0.00161,0.00221,0.00221,0.00241,0.00281,0.00382,0.00522,0.00643,0.00703,0.00784,0.00985,0.01025,0.01166,0.01387,0.01608,0.01829,0.01748,0.01889,0.0219,0.02452,0.02592,0.02874,0.03095,0.03316,0.03456,0.03657,0.041,0.04481,0.04863,0.05386,0.05908,0.0625,0.06571,0.07034,0.07496,0.07777,0.08079,0.08621,0.08742,0.08782,0.09083,0.09405,0.09787,0.10229,0.10912,0.11455,0.11696,0.12238,0.13103,0.13464,0.13846,0.14369,0.15373,0.16117,0.16559,0.17282,0.18126,0.18408,0.19071,0.20056,0.20679,0.21422,0.21824,0.22648,0.23331,0.24015,0.24758,0.25582,0.25883,0.27089,0.27953,0.28476,0.29219,0.29742,0.30586,0.31289,0.32374,0.33098,0.33841,0.33922,0.34886,0.3571,0.36233,0.37398,0.38423,0.39408,0.39991,0.40895,0.42121,0.43769,0.44874,0.46401,0.47024,0.47848,0.48391,0.49315,0.50441,0.51204,0.53194,0.53395,0.54058,0.54922,0.56791,0.58298,0.59504,0.61996,0.63845,0.65613,0.66738,0.69552,0.71401,0.73249,0.74777,0.75962,0.77329,0.77068,0.78796,0.7976,0.797,0.79278,0.81067,0.81871,0.82614,0.84684,0.86473,0.88321,0.88944,0.9005,0.93406,0.95596,0.96541,0.97807,0.99716,1.00741,1.02589,1.04257,1.05765,1.07955,1.08136,1.10166,1.12899,1.15089,1.16496,1.1746,1.19128,1.20475,1.22524,1.24373,1.26021,1.27388,1.28091,1.2994,1.31829,1.33557,1.34964,1.37034,1.37777,1.40611,1.42741,1.4463,1.45795,1.48267,1.51161,1.54175,1.55562,1.57873,1.60265,1.61691,1.64766,1.66836,1.68825,1.71478,1.72965,1.74553,1.77688,1.79757,1.83013,1.85525,1.86771],"d2b":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0002,0.0004,0.0004,0.0004,0.0004,0.0006,0.0008,0.001,0.00141,0.00181,0.00281,0.00301,0.00422,0.00462,0.00563,0.00764,0.00844,0.00945,0.01085,0.01306,0.01367,0.01628,0.01809,0.0209,0.02331,0.02653,0.02914,0.03276,0.03557,0.03778,0.0412,0.042,0.04401,0.04622,0.04642,0.04481,0.04763,0.04964,0.05185,0.05265,0.05546,0.0631,0.06692,0.06953,0.07596,0.08099,0.08521,0.08762,0.09043,0.09726,0.10068,0.10289,0.1045,0.11314,0.11676,0.12339,0.12902,0.14007,0.14549,0.1477,0.15333,0.15614,0.16639,0.168,0.17383,0.17905,0.18006,0.17503,0.18528,0.19031,0.19714,0.20478,0.20779,0.21342,0.22186,0.22588,0.23593,0.24256,0.2514,0.25944,0.26667,0.27531,0.28255,0.28737,0.29501,0.30023,0.30606,0.31932,0.31651,0.32776,0.33239,0.34042,0.34866,0.36635,0.36956,0.38041,0.38705,0.39046,0.40393,0.40855,0.42603,0.43829,0.44331,0.45135,0.46321,0.47587,0.48672,0.5022,0.51727,0.53455,0.53817,0.55022,0.56972,0.56992,0.57635,0.58378,0.58881,0.60448,0.60589,0.6079,0.61795,0.61976,0.61212,0.62599,0.63664,0.63965,0.65432,0.66055,0.67482,0.68507,0.69914,0.70476,0.7333,0.7546,0.77248,0.796,0.81167,0.81147,0.82433,0.84543,0.8605,0.88482,0.89005,0.89949,0.9214,0.93164,0.95234,0.97565,0.99274,0.99796,1.01042,1.01585,1.03152,1.03936,1.03775,1.04981,1.048,1.06669,1.07754,1.10025,1.1103,1.132,1.14767,1.16978,1.18988,1.20997,1.24052,1.26343,1.27307,1.28352,1.29859,1.30703,1.32412,1.33899,1.3629,1.37255,1.37536,1.38682,1.40711,1.41837,1.44228,1.46619,1.48368,1.48991,1.49835,1.51643],"P5c":[2256.21684,1974.02671,1863.09218,1800.36579,1736.20261,1683.15617,1643.62516,1609.95799,1579.29014,1553.72152,1455.11173,1411.67653,1372.9311,1332.10675,1306.68207,1285.06555,1266.96641,1244.37223,1223.15281,1208.77241,1201.12815,1190.92126,1180.69065,1170.20101,1155.20186,1141.64298,1123.73636,1122.45184,1116.54787,1104.8358,1098.32233,1090.88706,1086.79635,1088.83487,1092.33256,1096.8893,1105.2972,1104.28698,1110.24018,1114.30517,1112.82853,1114.38395,1114.49669,1112.52609,1109.92207,1108.34253,1106.4907,1105.34443,1104.67926,1102.41305,1097.54321,1097.60109,1092.9485,1095.44219,1095.18135,1096.48276,1085.52569,1085.15633,1081.90964,1083.29927,1086.51501,1084.60088,1086.44869,1083.88406,1078.8611,1075.50649,1081.68155,1081.41468,1076.06255,1074.11365,1079.90769,1084.34184,1084.61936,1081.48441,1091.37439,1092.56145,1097.38848,1100.8108,1108.07586,1107.99266,1101.13977,1099.763,1100.52624,1103.4926,1097.06112,1099.54115,1101.17594,1097.73352,1097.56411,1097.36336,1099.07914,1097.51548,1096.16183,1093.83111,1093.2437,1090.76468,1087.74407,1087.36687,1087.26177,1088.18035,1085.49836,1087.10361,1089.59631,1089.74341,1090.31172,1090.25605,1089.54948,1089.47613,1086.28049,1087.19585,1085.26042,1084.91779,1085.2552,1084.68528,1086.86226,1087.78647,1090.53257,1086.19387,1088.2746,1088.94902,1092.63118,1084.95014,1083.54464,1087.03489,1088.17211,1086.76239,1084.04663,1086.92677,1087.66127,1088.43557,1088.00873,1095.38452,1094.81761,1093.57308,1093.67878,1094.98983,1094.37972,1093.84738,1092.76603,1091.041,1092.38159,1091.41398,1093.59377,1091.56871,1090.54764,1091.78977,1092.43826,1093.8084,1092.11512,1093.32027,1084.36575,1082.01052,1081.68617,1085.1714,1084.05708,1079.74933,1072.45273,1072.05623,1075.09915,1077.0798,1085.44792,1088.48259,1088.84392,1088.74243,1091.86332,1091.47205,1098.19613,1096.45201,1091.42704,1089.47995,1090.99076,1085.7791,1083.2217,1083.50947,1083.2856,1088.24586,1084.99697,1087.72317,1093.5158,1094.08874,1093.5574,1100.36508,1099.95391,1097.47569,1086.28069,1075.50991,1069.63589,1070.23756,1066.66733,1063.67324,1053.71876,1051.16618,1050.90393,1054.2724,1063.8308,1070.63566,1075.46108,1073.75614,1072.72563,1069.12646],"P5d":[1595.37241,1118.98892,905.37357,784.16269,703.97297,646.90326,603.91514,571.01416,544.77028,523.53522,396.9132,365.33114,350.08541,340.58188,334.75971,331.08859,328.867,327.12087,325.87934,325.02547,324.22666,323.76466,323.42182,323.14832,322.82196,322.80649,322.71083,322.84989,322.92987,322.84205,323.10953,323.10712,323.14671,323.28617,323.35128,323.22126,323.24136,322.9568,322.8718,322.86898,322.76971,322.79523,322.83683,322.73334,322.87682,322.65536,322.65858,322.87401,322.81372,322.77092,322.73896,322.68511,322.59206,322.50203,322.25505,322.21667,321.96989,321.73779,321.64092,321.57119,321.45524,321.4056,321.30271,321.20464,321.12848,321.35757,321.489,321.60736,321.8041,321.75909,321.77034,321.96748,321.96909,322.03661,322.01973,321.89433,321.99903,322.07138,322.07721,322.07419,322.03219,322.0123,322.06274,322.1391,322.38668,322.2856,322.14413,322.02295,321.95261,322.0137,322.1186,321.993,322.15839,322.08082,322.02576,322.1186,322.05651,322.00607,321.97432,322.13267,322.24822,322.20883,322.09288,322.27214,322.34649,322.32238,322.61256,322.56996,322.52092,322.48033,322.26852,322.33343,322.27354,322.16824,322.03179,322.09509,321.75145,321.85675,321.82179,321.64314,321.64334,321.54406,321.48177,321.50166,321.3626,321.42047,321.61299,321.54426,321.63871,321.8027,321.95141,322.04767,322.14634,322.07118,322.15076,322.21426,322.20522,322.17226,322.20883,322.28922,322.31414,322.35493,322.41843,322.52052,322.63507,322.50927,322.46908,322.55087,322.56554,322.46164,322.39472,322.53318,322.61919,322.6425,322.77232,322.75805,322.83181,322.82477,322.80005,322.84005,322.92827,322.77453,322.62884,322.67888,322.59407,322.77353,322.87501,322.9345,322.957,322.94836,322.94535,323.16138,323.44795,323.417,323.39449,323.29783,323.41961,323.43528,323.58641,323.47005,323.40052,323.34425,323.18931,323.09808,323.18208,323.30386,323.20237,323.1246,322.97991,323.13485,323.13746,323.17303,323.14912,323.3555,323.3117,323.27351,323.2299,323.34465,323.53275,323.63825]}};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+function tip(panel) { const t = document.createElement("div"); t.className = "tip"; t.hidden = true; panel.appendChild(t); return t; }
+function place(panel, svg, t, x, y, html) {
+  const r = svg.getBoundingClientRect(), pr = panel.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+  t.innerHTML = html; t.hidden = false;
+  let left = r.left - pr.left + x * r.width / vb.width;
+  left = Math.max(70, Math.min(pr.width - 70, left));
+  t.style.left = left + "px"; t.style.top = (r.top - pr.top + y * r.height / vb.height) + "px";
+}
+
+function dots() {
+  const panel = document.getElementById("dots"); panel.innerHTML = "";
+  const W = Math.max(300, panel.clientWidth - 32), RH = 46, T = 26, B = 30, L = 4, R = 12, H = T + B + RH * D.rows.length;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Exam score per arm and seed; values in the pass-line table and RESULT.md" }, panel);
+  const x0 = 44, x1 = 76, X = v => L + (v - x0) / (x1 - x0) * (W - L - R);
+  for (let v = x0; v <= x1; v += (W < 500 ? 8 : 4)) {
+    if (v > x0) el("line", { x1: X(v), x2: X(v), y1: T, y2: H - B, stroke: css("--rule"), "stroke-width": 1 }, svg);
+    el("text", { x: X(v), y: H - B + 18, "text-anchor": v > x0 ? "middle" : "start" }, svg).textContent = v + "%";
+  }
+  el("line", { x1: X(D.barA), x2: X(D.barA), y1: T - 6, y2: H - B, stroke: css("--ink-2"), "stroke-width": 1.5, "stroke-dasharray": "4 3" }, svg);
+  el("text", { x: X(D.barA), y: T - 12, "text-anchor": "middle" }, svg).textContent = "W2b-A bar " + D.barA.toFixed(1);
+  const t = tip(panel);
+  D.rows.forEach(([grp, name, vals, col, start], k) => {
+    const y = T + RH * k + 30;
+    if (k) el("line", { x1: L, x2: W - R, y1: y - 30, y2: y - 30, stroke: css("--rule"), "stroke-width": 1, "stroke-dasharray": k % 2 ? "2 3" : "" }, svg);
+    const lab = el("text", { x: L, y: y - 15 }, svg);
+    const g1 = el("tspan", {}, lab); g1.textContent = grp + " · "; g1.style.fill = css("--ink-3");
+    const g2 = el("tspan", {}, lab); g2.textContent = name; g2.style.fill = css("--ink");
+    lab.style.paintOrder = "stroke"; lab.style.stroke = css("--panel"); lab.style.strokeWidth = "4px"; lab.style.strokeLinejoin = "round";
+    lab.style.fontFamily = "var(--sans)"; lab.style.fontSize = W < 500 ? "11.5px" : "12.5px";
+    const m = vals.reduce((a, b) => a + b) / vals.length;
+    if (start !== null) {
+      el("line", { x1: X(start), x2: X(m), y1: y, y2: y, stroke: css("--ink-3"), "stroke-width": 1 }, svg);
+      const ring = el("circle", { cx: X(start), cy: y, r: 5, fill: css("--panel"), stroke: css("--ink-3"), "stroke-width": 2 }, svg);
+      const h = el("circle", { cx: X(start), cy: y, r: 11, fill: "transparent" }, svg);
+      h.addEventListener("pointerenter", () => { ring.setAttribute("r", 7); place(panel, svg, t, X(start), y, `${name}<br>start ${start.toFixed(2)}%`); });
+      h.addEventListener("pointerleave", () => { ring.setAttribute("r", 5); t.hidden = true; });
+    }
+    if (vals.length > 1) el("rect", { x: X(m) - 1.5, y: y - 11, width: 3, height: 22, rx: 1.5, fill: css("--ink") }, svg);
+    vals.forEach((v, i) => {
+      const c = el("circle", { cx: X(v), cy: y, r: 6, fill: css(col), stroke: css("--panel"), "stroke-width": 2 }, svg);
+      const hit = el("circle", { cx: X(v), cy: y, r: 11, fill: "transparent" }, svg);
+      hit.addEventListener("pointerenter", () => { c.setAttribute("r", 8); place(panel, svg, t, X(v), y, `${grp} · ${name}<br>seed ${i + 1}: ${v.toFixed(2)}%${vals.length > 1 ? "<br>mean " + m.toFixed(2) + "%" : ""}`); });
+      hit.addEventListener("pointerleave", () => { c.setAttribute("r", 6); t.hidden = true; });
+    });
+  });
+}
+
+function lines(id, series, opts) {
+  const panel = document.getElementById(id); panel.innerHTML = "";
+  const W = Math.max(300, panel.clientWidth - 32), H = W < 500 ? 230 : 280, L = opts.L, R = W < 500 ? 12 : 96, T = 12, B = 32;
+  const n = series[0].v.length;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opts.aria }, panel);
+  const X = i => L + i / (n - 1) * (W - L - R), Y = v => T + (1 - opts.fy(v)) * (H - T - B);
+  for (const [v, lab] of opts.ticks) {
+    el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: css("--rule"), "stroke-width": 1 }, svg);
+    el("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = lab;
+  }
+  for (let s = 0; s <= 200; s += (W < 500 ? 100 : 50)) el("text", { x: X(Math.min(s, n - 1)), y: H - B + 18, "text-anchor": "middle" }, svg).textContent = s === 0 ? "step 0" : s;
+  const path = a => a.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+  const ends = [];
+  for (const s of series) {
+    el("path", { d: path(s.v), fill: "none", stroke: css(s.col), "stroke-width": 2, "stroke-linejoin": "round", "stroke-dasharray": s.dash ? "5 4" : "" }, svg);
+    ends.push({ s, y: Y(s.v[n - 1]) });
+  }
+  if (W >= 500) {  // direct labels at the right end, nudged apart
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
+    for (const e of ends) { const tx = el("text", { x: W - R + 8, y: e.y + 4 }, svg); tx.textContent = e.s.short; tx.style.fill = css("--ink-2"); }
+  }
+  const cross = el("line", { y1: T, y2: H - B, stroke: css("--ink-3"), "stroke-width": 1, visibility: "hidden" }, svg);
+  const marks = series.map(s => el("circle", { r: 4, fill: css(s.col), stroke: css("--panel"), "stroke-width": 2, visibility: "hidden" }, svg));
+  const t = tip(panel);
+  const hit = el("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent" }, svg);
+  hit.addEventListener("pointermove", ev => {
+    const r = svg.getBoundingClientRect(), vx = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((vx - L) / (W - L - R) * (n - 1))));
+    cross.setAttribute("visibility", "visible"); cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i));
+    series.forEach((s, k) => { marks[k].setAttribute("visibility", "visible"); marks[k].setAttribute("cx", X(i)); marks[k].setAttribute("cy", Y(s.v[i])); });
+    place(panel, svg, t, X(i), T + 10, `step ${i + 1}<br>` + series.map(s => `${s.name} ${opts.fmt(s.v[i])}`).join("<br>"));
+    t.style.transform = "translate(-50%, 0)";
+  });
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); marks.forEach(m => m.setAttribute("visibility", "hidden")); t.hidden = true; });
+}
+
+function changed() {
+  const lo = -2, hi = 4, floor = 10 ** lo;  // per million, log10 axis 0.01 .. 10,000; zero drawn at the floor
+  const c = v => Math.max(v, floor);
+  const S = [{ v: D.changed.P5c.map(c), col: "--s2", dash: 1, name: "P5 ticker", short: "P5 ticker" },
+             { v: D.changed.P5d.map(c), col: "--s3", dash: 1, name: "P5 master", short: "P5 master" },
+             { v: D.changed.c2b.map(c), col: "--s2", name: "ticker (c2b)", short: "c2b" },
+             { v: D.changed.d2b.map(c), col: "--s3", name: "master (d2b)", short: "d2b" }];
+  lines("changed", S, { L: 58, aria: "4-bit values changed per step per million weights: P5 about 300 to 1,100, Wave 2b under 2",
+    fy: v => (Math.log10(v) - lo) / (hi - lo),
+    ticks: [[0.01, "0"], [0.1, "0.1"], [1, "1"], [10, "10"], [100, "100"], [1000, "1,000"], [10000, "10,000"]],
+    fmt: v => v <= floor ? "0" : v >= 10 ? Math.round(v).toLocaleString("en") : v.toPrecision(2) });
+}
+
+function reward() {
+  const S = [{ v: D.reward.a2b, col: "--s1", name: "16-bit (a2b)", short: "16-bit" },
+             { v: D.reward.P5c, col: "--s2", dash: 1, name: "P5 ticker", short: "P5 ticker" },
+             { v: D.reward.P5d, col: "--s3", dash: 1, name: "P5 master", short: "P5 master" },
+             { v: D.reward.c2b, col: "--s2", name: "ticker (c2b)", short: "c2b" },
+             { v: D.reward.d2b, col: "--s3", name: "master (d2b)", short: "d2b" }];
+  const y0 = 0.2, y1 = 0.8;
+  lines("reward", S, { L: 40, aria: "Training reward over 200 steps; 16-bit and P5 climb to about 0.7, Wave 2b 4-bit arms stay below 0.5",
+    fy: v => (v - y0) / (y1 - y0), ticks: [[0.2, "0.2"], [0.3, "0.3"], [0.4, "0.4"], [0.5, "0.5"], [0.6, "0.6"], [0.7, "0.7"], [0.8, "0.8"]], fmt: v => v.toFixed(3) });
+}
+function draw() { dots(); changed(); reward(); }
+draw();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>

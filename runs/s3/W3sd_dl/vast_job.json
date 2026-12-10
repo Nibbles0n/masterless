@@ -1,0 +1,22 @@
+{
+ "job_id": "jobW3sd_20261208-220658",
+ "job_script": "runs/s3/jobs/w3sd/jobW3sd.sh",
+ "status": "failed",
+ "exit_code": null,
+ "finish_reason": "stopped by stop_job",
+ "error": null,
+ "gpu_name": "A100 PCIE",
+ "offer_id": 63177872,
+ "contract_id": 64832711,
+ "image": "pytorch/pytorch:2.13.0-cuda13.0-cudnn9-runtime",
+ "dph": 0.6241481481481482,
+ "created": "2026-12-08T22:07:04+00:00",
+ "launched": "2026-12-08T22:12:06+00:00",
+ "ended": "2026-12-08T22:13:26+00:00",
+ "instance_hours": 0.106,
+ "est_cost_usd": 0.066,
+ "max_usd": 1.0,
+ "max_hours": 0.5,
+ "destroy_confirmed": true,
+ "pulled": []
+}

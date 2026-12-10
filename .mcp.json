@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "vast-gpu": {
+      "type": "stdio",
+      "command": "/home/ubuntu/base/bin/python3",
+      "args": ["/home/ubuntu/masterless/tools/vast_mcp.py"],
+      "env": {
+        "VAST_AI_BIN": "/home/ubuntu/base/bin/vastai"
+      }
+    }
+  }
+}

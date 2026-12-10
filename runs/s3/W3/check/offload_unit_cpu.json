@@ -1,0 +1,17 @@
+{
+ "device": "cpu",
+ "steps": 5,
+ "codes_equal": true,
+ "block_scales_equal": true,
+ "matrix_scales_equal": true,
+ "master_equal": true,
+ "momentum_equal": true,
+ "offload_in_main_memory": true,
+ "pinned": null,
+ "codes_changed_share": 0.1857,
+ "fused_g_equal": true,
+ "gpu_state_bytes_off": 2805772,
+ "gpu_state_bytes_on": 184332,
+ "seconds": 4.63,
+ "all_pass": true
+}

@@ -1,0 +1,11 @@
+env 0 171
+A_r1 17 334
+A_r1_resume 0 147
+C_r1 17 229
+C_r1_resume 0 219
+F_r2 17 270
+F_r2_resume 0 168
+F_r3 17 223
+F_r3_resume 0 198
+F_r4 17 212
+F_r4_resume 0 154

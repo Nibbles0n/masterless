@@ -1,0 +1,145 @@
+{
+ "checks": {
+  "good": true,
+  "bad_start_exit9": true,
+  "bad_changed_exit10": true,
+  "bad_gap_exit10": true,
+  "none_then_ok": true,
+  "crash_resume": true,
+  "reuse_start": true,
+  "build_fails_exit11": true,
+  "all_pass": true
+ },
+ "results": {
+  "good": {
+   "rc": 0,
+   "builds": 1,
+   "trains": 1,
+   "check_fail": null,
+   "check_ok": true,
+   "marker": true,
+   "sha_copied": "abc123",
+   "train_args_ok": true,
+   "events": [
+    "2026-12-10T15:06:31Z +5s train attempt 1 exit 0: done",
+    "2026-12-10T15:06:31Z +5s ALL DONE exit 0, 0 min"
+   ]
+  },
+  "bad_start": {
+   "rc": 9,
+   "builds": 1,
+   "trains": 1,
+   "check_fail": {
+    "check": "start",
+    "why": "start not GPTQ's values exactly, or carry out of range",
+    "start_values_moved": 3,
+    "start": "gptq",
+    "start_file": null
+   },
+   "check_ok": false,
+   "marker": false,
+   "sha_copied": "abc123",
+   "train_args_ok": true,
+   "events": [
+    "2026-12-10T15:06:31Z +0s train attempt 1 stopped by the in-run check (exit 9): {\"check\": \"start\", \"why\": \"start not GPTQ's values exactly, or carry out of range\", \"start_values_moved\": 3, \"start\": \"gptq\", \"start_file\": null}",
+    "2026-12-10T15:06:31Z +0s ALL DONE exit 9, 0 min"
+   ]
+  },
+  "bad_changed": {
+   "rc": 10,
+   "builds": 1,
+   "trains": 1,
+   "check_fail": {
+    "check": "step1",
+    "why": "share of 4-bit values changed below 0.000172",
+    "step": 1,
+    "prob_gap_mean": 0.002,
+    "changed": 0.0001
+   },
+   "check_ok": false,
+   "marker": false,
+   "sha_copied": "abc123",
+   "train_args_ok": true,
+   "events": [
+    "2026-12-10T15:06:37Z +6s train attempt 1 stopped by the in-run check (exit 10): {\"check\": \"step1\", \"why\": \"share of 4-bit values changed below 0.000172\", \"step\": 1, \"prob_gap_mean\": 0.002, \"changed\": 0.0001}",
+    "2026-12-10T15:06:37Z +6s ALL DONE exit 10, 0 min"
+   ]
+  },
+  "bad_gap": {
+   "rc": 10,
+   "builds": 1,
+   "trains": 1,
+   "check_fail": {
+    "check": "step1",
+    "why": "generator vs trainer gap above 0.01",
+    "step": 1,
+    "prob_gap_mean": 0.02,
+    "changed": 0.0021
+   },
+   "check_ok": false,
+   "marker": false,
+   "sha_copied": "abc123",
+   "train_args_ok": true,
+   "events": [
+    "2026-12-10T15:06:42Z +5s train attempt 1 stopped by the in-run check (exit 10): {\"check\": \"step1\", \"why\": \"generator vs trainer gap above 0.01\", \"step\": 1, \"prob_gap_mean\": 0.02, \"changed\": 0.0021}",
+    "2026-12-10T15:06:42Z +5s ALL DONE exit 10, 0 min"
+   ]
+  },
+  "none_then_ok": {
+   "rc": 0,
+   "builds": 1,
+   "trains": 1,
+   "check_fail": null,
+   "check_ok": true,
+   "marker": true,
+   "sha_copied": "abc123",
+   "train_args_ok": true,
+   "events": [
+    "2026-12-10T15:06:47Z +5s train attempt 1 exit 0: done",
+    "2026-12-10T15:06:47Z +5s ALL DONE exit 0, 0 min"
+   ]
+  },
+  "crash_resume": {
+   "rc": 0,
+   "builds": 1,
+   "trains": 2,
+   "check_fail": null,
+   "check_ok": true,
+   "marker": true,
+   "sha_copied": "abc123",
+   "train_args_ok": true,
+   "events": [
+    "2026-12-10T15:06:55Z +8s train attempt 2 exit 0: done",
+    "2026-12-10T15:06:55Z +8s ALL DONE exit 0, 0 min"
+   ]
+  },
+  "reuse_start": {
+   "rc": 0,
+   "builds": 0,
+   "trains": 1,
+   "check_fail": null,
+   "check_ok": true,
+   "marker": true,
+   "sha_copied": "abc123",
+   "train_args_ok": true,
+   "events": [
+    "2026-12-10T15:07:00Z +5s train attempt 1 exit 0: done",
+    "2026-12-10T15:07:00Z +5s ALL DONE exit 0, 0 min"
+   ]
+  },
+  "build_fails": {
+   "rc": 11,
+   "builds": 1,
+   "trains": 0,
+   "check_fail": null,
+   "check_ok": false,
+   "marker": false,
+   "sha_copied": null,
+   "train_args_ok": false,
+   "events": [
+    "2026-12-10T15:07:00Z +1s start build exit 1: boom",
+    "2026-12-10T15:07:01Z +1s ALL DONE exit 11 (start build failed)"
+   ]
+  }
+ }
+}

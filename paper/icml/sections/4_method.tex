@@ -1,0 +1,56 @@
+% 4. METHOD (Algoverse "Methods", part 1 of 2). Budget: 1.25-1.5 pages. Write it FIRST: you know it best and it
+% barely depends on new results (only the carry variant and the scale format come from Wave 1).
+% Old draft: ../main.tex lines 117-188 (format, ticker equations, 8-bit momentum, memory table). The equations can be
+% reused as they are; update them if Wave 1 changes the carry (odd levels or hysteresis) or the scales (FP8).
+\section{Method}\label{sec:method}
+
+\subsection{The 4-bit format}
+
+\plan{One paragraph. Blocks of 16 along the input dimension, E2M1 values, one scale per block. Final scale format (W1c
+PASS): FP8 E4M3 block scales under one fp32 scale per matrix (NVFP4); FP8 scales cost about 0.001 to the ticker and
+the float copy alike. Only the matrices inside the
+blocks are 4-bit and trained by Muon; embeddings, norms, biases stay in float with AdamW. Define $\RTN$ and the gaps
+$g_\pm$.}
+
+\subsection{The ticker}
+\plan{The update equations (old draft eq. target / round / remainder / carry), then three short paragraphs:
+(1) why the carry never overflows; (2) why units of the weight's own gap (small and large weights get the same
+resolution; P4 ablation in Appendix); (3) the link to Kahan summation: exact carry = float copy, so the only
+difference is the carry's random rounding. Wave 1
+kept the plain 8-bit carry (no boundary fix: at 8 bits the plain carry is level with the float copy, W1a); the
+boundary-fix evidence goes in Section~\ref{sec:carry}. Consider an Algorithm box (algorithm.sty is
+included) if the equations take more than 8 lines.}
+
+\subsection{8-bit momentum}
+\plan{Two sentences: int8 with one fp32 scale per 128 weights of a row, stochastic rounding; Newton--Schulz on the
+dequantized Nesterov momentum.}
+
+\subsection{Memory}
+\plan{One paragraph + Table~\ref{tab:bytes}. Counts the training state only (gradients and activations are the same
+for all methods). Mention the measured peak memory on a real model in one sentence (P6: 0.318 of the standard
+setup; runs/paper/P6\_RESULT.md; in the 0.8B RL runs, 2.59 against 8.56 bytes of state per trained weight, peak
+29.89 against 31.28 GB, W2d; \pending{4B peak memory, Wave 3}), details in the Appendix. Be explicit that bf16-SR is close in memory (ratio
+0.87--0.95), and that the ticker's advantage over it is that the weights are 4-bit.}
+
+\begin{table}[t]
+\centering
+\caption{Training state per weight of the Muon-trained matrices. \plan{Ticker = 2.59 in the final format (codes
+0.5, FP8 scales 0.0625, carry 1, momentum 1.03; W1c). The other rows that store 4-bit codes count P1's fp32 scales; in
+the final format subtract 0.19 (Kahan 5.59, ECO-AdamW 8.56, naive 1.59). Consider adding W3a's master copies: bf16 copy
+3.03, FP8 copy 2.09, fp32 copy + 8-bit momentum 5.03. One column of bytes only, matching the accuracy runs.}}
+\label{tab:bytes}
+\small
+\begin{tabular}{lr}
+\toprule
+method & bytes/weight \\
+\midrule
+4-bit + float copy, AdamW & 12 \\
+ECO-AdamW & 8.75 \\
+4-bit + float copy, Muon & 8 \\
+Kahan (exact carry) & 5.78 \\
+bf16-SR (8-bit momentum) & 3.03 \\
+\textbf{ticker} & \textbf{2.59} \\
+naive SR / ECO-Muon & 1.78 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,11 @@
+{"study": "stage2", "script": "s2f_gpt2.py", "arm": "q4_fp8copy_sr_m8", "init": "pretrained", "n_layer": 12, "n_embd": 768, "n_head": 12, "muon_lr": 0.001, "adamw_lr": 0.0001, "seed": 1, "steps": 6, "stop_at": 6, "warmup": 1, "seqs_per_step": 2, "micro": 1, "seq_len": 128, "tokens_per_step": 256, "eval_windows": 4, "weight_decay": 0.1, "train_shards": "fineweb_train_000001.bin", "compile": false, "device": "cpu", "gpu": null, "amp": "fp32", "ns_dtype": "torch.float32", "torch": "2.14.1+cu130", "hidden_weights": 84934656, "params": 124439808, "state_bytes_per_weight": 2.0938, "check": false, "deterministic": true, "val_ce_start": 4.39442, "val_se_start": 0.13503}
+{"step": 0, "val_ce": 4.44051, "val_se": 0.15857, "wall_s": 4.2}
+{"step": 1, "train_loss": 4.5301, "grad_norm": 13.6838, "changed4": 0.0008332523298852238, "lr_frac": 1.0, "tok_per_s": 13, "skipped": 0, "viol": null, "mem_gb": null}
+{"step": 2, "train_loss": 3.8632, "grad_norm": 13.6818, "changed4": 0.0011512850537712192, "lr_frac": 1.0, "tok_per_s": 13, "skipped": 0, "viol": null, "mem_gb": null}
+{"step": 3, "train_loss": 3.3999, "grad_norm": 15.0076, "changed4": 0.0012165587625385802, "lr_frac": 0.9141, "tok_per_s": 13, "skipped": 0, "viol": null, "mem_gb": null}
+{"step": 3, "val_ce": 4.41129, "val_se": 0.16484, "wall_s": 67.2}
+{"step": 4, "train_loss": 3.8843, "grad_norm": 14.728, "changed4": 0.0009624222178518036, "lr_frac": 0.6891, "tok_per_s": 13, "skipped": 0, "viol": null, "mem_gb": null}
+{"step": 5, "train_loss": 4.3144, "grad_norm": 14.9994, "changed4": 0.0005983776516384549, "lr_frac": 0.4109, "tok_per_s": 13, "skipped": 0, "viol": null, "mem_gb": null}
+{"step": 6, "train_loss": 3.7814, "grad_norm": 16.8408, "changed4": 0.0002742343478732639, "lr_frac": 0.1859, "tok_per_s": 13, "skipped": 0, "viol": null, "mem_gb": null}
+{"step": 6, "val_ce": 4.39753, "val_se": 0.16647, "wall_s": 129.4}
+final val CE 4.3975 +- 0.1665 at step 6, 130.0 s; rounded to 4 bits: 4.4185

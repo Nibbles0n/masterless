@@ -1,0 +1,8 @@
+2026-12-10T16:43:44Z +0s env: start
+2026-12-10T16:43:44Z +0s env: gpu 'NVIDIA RTX PRO 6000 Blackwell Workstation Edition' driver 595.99.02
+2026-12-10T16:44:29Z +45s env: packages installed
+2026-12-10T16:45:18Z +94s env: nvcc release 13.0, FlashInfer sampler built in 38 s
+2026-12-10T16:46:49Z +185s env: model downloaded in 91 s
+2026-12-10T16:46:49Z +185s start build: s3f_gptq_start.py (GPTQ of the pretrained model, no exam)
+2026-12-10T16:50:37Z +413s start build exit 0: }
+2026-12-10T16:50:37Z +413s train attempt 1 start (limit 20287s)

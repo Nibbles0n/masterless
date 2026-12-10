@@ -1,0 +1,27 @@
+01:38:04 w3a is gone
+0248bbf........&variant=GPU&accelerator=A100: Service Unavailable
+5677a3e........&variant=GPU&accelerator=A100: Service Unavailable
+66945c5........&variant=GPU&accelerator=A100: Service Unavailable
+042c48b........&variant=GPU&accelerator=A100: Service Unavailable
+70e252b........&variant=GPU&accelerator=A100: Service Unavailable
+7792631........&variant=GPU&accelerator=A100: Service Unavailable
+[colab] Session READY.
+02:28:23 allocated w2c: [w2c] gpu-a100-s-ass1c0-ws3st14nz2qe | Hardware: A100 | Shape: Standard | Variant: GPU
+[colab] Uploaded '/tmp/claude-1000/-home-ubuntu-masterless/7d438534-36c3-490b-a28e-a9498069fa5c/scratchpad/w2ccode.tar.gz' to '/content/w2code.tar.gz'
+UNPACKED ['data', 'runs', 's2_rl.py', 's2g_gptq_qwen.py', 's2g_rl.py']
+
+02:33:36 start failed
+02:34:00 start try 1 failed; job process: NOTALIVE
+STARTED 1823
+02:34:04 STARTED w2c
+02:36:04 check failed (0s since last good check)
+02:41:07 env ok: torch 2.13.0+cu130 vllm 0.32.0 transformers 5.19.0
+02:48:07 check failed (303s since last good check)
+02:53:11 GATE W2c-G start: PASS
+03:03:19 tail: option used in invalid context -- 2
+03:03:19 job ended with exit code 3
+03:03:21 downloaded /content/W2C.log (1947 bytes)
+03:03:23 downloaded /content/W2C.tar.gz (33545 bytes)
+03:03:23 stopping runtime w2c (try 1)
+03:03:26 stopped; Current balance: 199.17 compute units Usage rate: 0.00/hr 
+launcher exit 1

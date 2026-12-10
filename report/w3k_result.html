@@ -1,0 +1,177 @@
+<title>4-bit Kernel Test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; status strip, the scores, the pass lines as a chart, training charts, verdict table, notes. */
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --ink: #14171c; --ink-2: #4a5160; --ink-3: #737b8a; --rule: #dde1e8;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #8a5cd6; --band: #e7ebf1;
+  --pass: #1f7a3a; --pass-bg: #e5f3e9; --fail: #c62f2f; --fail-bg: #fbe9e9; --open: #7a5c00; --open-bg: #fbf2d9;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121418; --panel: #1a1d23; --ink: #eef0f3; --ink-2: #b9bfca; --ink-3: #8c93a1; --rule: #2d323b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #a07ee8; --band: #252a33;
+  --pass: #6fcf8a; --pass-bg: #1d3325; --fail: #ef7373; --fail-bg: #3a1f22; --open: #e8c25a; --open-bg: #3a3120; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121418; --panel: #1a1d23; --ink: #eef0f3; --ink-2: #b9bfca; --ink-3: #8c93a1; --rule: #2d323b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #a07ee8; --band: #252a33;
+  --pass: #6fcf8a; --pass-bg: #1d3325; --fail: #ef7373; --fail-bg: #3a1f22; --open: #e8c25a; --open-bg: #3a3120; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 1.1rem; margin: 0 0 4px; font-weight: 600; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.lede { color: var(--ink-2); }
+.head { display: flex; flex-direction: column; gap: 10px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--mono); letter-spacing: .04em;
+  border-radius: 999px; padding: 3px 10px; width: fit-content; }
+.pill.pass { color: var(--pass); background: var(--pass-bg); }
+.pill.fail { color: var(--fail); background: var(--fail-bg); }
+.pill.open { color: var(--open); background: var(--open-bg); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.stat { background: var(--panel); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat b { font: 500 1.45rem var(--mono); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12.5px; color: var(--ink-3); }
+.stat.bad b { color: var(--fail); }
+.stat.good b { color: var(--pass); }
+section { display: flex; flex-direction: column; gap: 10px; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; position: relative; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--mono); font-size: 11px; fill: var(--ink-3); }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend i.ring { background: transparent !important; border: 2px solid var(--ink-3); width: 8px; height: 8px; }
+.legend i.dash { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--ink-3); vertical-align: 3px; }
+.legend i.solid { width: 18px; height: 0; border-radius: 0; border-top: 2px solid var(--ink-3); vertical-align: 3px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font: 12px/1.4 var(--mono);
+  padding: 6px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); z-index: 2; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 720px; }
+th, td { text-align: right; padding: 7px 12px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 500; color: var(--ink-3); font-size: 12px; }
+tr:last-child td { border-bottom: 0; }
+td.m { font-family: var(--mono); white-space: nowrap; }
+td .pill { white-space: nowrap; }
+td .pill { font-size: 11px; padding: 1px 8px; }
+ul { margin: 0; padding-left: 20px; max-width: 68ch; display: flex; flex-direction: column; gap: 6px; }
+.note { color: var(--ink-2); font-size: 14px; }
+code { font-family: var(--mono); font-size: .9em; }
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } h1 { font-size: 1.45rem; } }
+</style>
+<div class="wrap">
+<div class="head">
+  <div class="eyebrow">Stage 2 · W3k · Colab G4 (RTX PRO 6000, Blackwell) · Qwen3.5-4B · 2026-12-08</div>
+  <h1>Real 4-bit kernels run our model exactly, but do not speed up generation</h1>
+  <p class="lede">We wrote our 4-bit Qwen3.5-4B in NVIDIA's 4-bit file format and ran it in vLLM three ways. With
+  4-bit weights and 16-bit layer inputs (W4A16) it is the same model the trainer computes, and its weights refresh in
+  a fifth of a second after a training step. It made answers no faster than 16-bit at this batch size.</p>
+  <div class="pills"><span class="pill pass">W3k-L PASS</span><span class="pill pass">W3k-M PASS</span>
+  <span class="pill fail">W3k-S FAIL</span><span class="pill pass">W3k-R PASS</span></div>
+</div>
+<div class="stats">
+  <div class="stat good"><b>1.06 ×</b><span>W4A16's distance from the trainer, vs 16-bit's</span></div>
+  <div class="stat bad"><b>1.00 ×</b><span>W4A16 speed vs 16-bit (line 1.3 ×)</span></div>
+  <div class="stat good"><b>0.21 s</b><span>refresh after a step, exact</span></div>
+  <div class="stat"><b>36 s</b><span>one step's 256 MATH answers</span></div>
+</div>
+<section><h2>Speed: 4-bit weights gave nothing, 4-bit inputs gave 1.19 ×</h2>
+<p class="note">256 answers of exactly 1,024 tokens each. The GPU sat at 100% use in all three modes, so reading the
+weights is not what limits speed with 256 answers at once.</p>
+<div class="panel"><svg viewBox="0 0 640 148" role="img">
+<text x="180" y="43" text-anchor="end" style="fill:var(--ink-2)">16-bit (same values)</text>
+<rect x="190" y="29" width="247.7" height="20" rx="3" style="fill:var(--s1)"/>
+<text x="443.7" y="43" style="fill:var(--ink)">8,160</text>
+<text x="180" y="77" text-anchor="end" style="fill:var(--ink-2)">4-bit weights (W4A16)</text>
+<rect x="190" y="63" width="247.4" height="20" rx="3" style="fill:var(--s3)"/>
+<text x="443.4" y="77" style="fill:var(--ink)">8,148</text>
+<text x="180" y="111" text-anchor="end" style="fill:var(--ink-2)">4-bit weights + inputs (W4A4)</text>
+<rect x="190" y="97" width="294.3" height="20" rx="3" style="fill:var(--s2)"/>
+<text x="490.3" y="111" style="fill:var(--ink)">9,694</text>
+<line x1="512.0" x2="512.0" y1="24" y2="126" style="stroke:var(--ink-3)" stroke-dasharray="4 3"/>
+<text x="517.0" y="16">pass line: 1.3 × 16-bit</text>
+<text x="190" y="142">tokens per second (256 answers × 1,024 tokens)</text></svg></div></section>
+<section><h2>Same model: W4A16 matches the trainer as closely as 16-bit does</h2>
+<p class="note">Log-probabilities of 16 MATH problems with their reference solutions (4,357 tokens) against the
+trainer's. The 16-bit mode holds the very same values, so its small difference is only the kernels' arithmetic.
+W4A4 rounds each layer's input to 4 bits too, so it is 9 × further off: more than a whole simulated training
+step's change (grey).</p>
+<div class="panel"><svg viewBox="0 0 640 182" role="img">
+<text x="180" y="43" text-anchor="end" style="fill:var(--ink-2)">16-bit (same values)</text>
+<rect x="190" y="29" width="35.7" height="20" rx="3" style="fill:var(--s1)"/>
+<text x="231.7" y="43" style="fill:var(--ink)">0.0223</text>
+<text x="180" y="77" text-anchor="end" style="fill:var(--ink-2)">4-bit weights (W4A16)</text>
+<rect x="190" y="63" width="37.8" height="20" rx="3" style="fill:var(--s3)"/>
+<text x="233.8" y="77" style="fill:var(--ink)">0.0235</text>
+<text x="180" y="111" text-anchor="end" style="fill:var(--ink-2)">4-bit weights + inputs (W4A4)</text>
+<rect x="190" y="97" width="322.0" height="20" rx="3" style="fill:var(--s2)"/>
+<text x="518.0" y="111" style="fill:var(--ink)">0.2008</text>
+<text x="180" y="145" text-anchor="end" style="fill:var(--ink-2)">one simulated step's change</text>
+<rect x="190" y="131" width="125.8" height="20" rx="3" style="fill:var(--ink-3)"/>
+<text x="321.8" y="145" style="fill:var(--ink)">0.0785</text>
+<line x1="243.6" x2="243.6" y1="24" y2="160" style="stroke:var(--ink-3)" stroke-dasharray="4 3"/>
+<text x="248.6" y="16">pass line: 1.5 × 16-bit</text>
+<text x="190" y="176">mean |log-probability difference| per token from the trainer</text></svg></div></section>
+<section><h2>Memory and refresh</h2>
+<p class="note">The 4-bit kernel keeps its own rearranged copy of the weights. Turning the trainer's packed codes into
+that format takes 15 ms; the whole in-place refresh takes about 0.2 s, and
+refreshing back gives exactly the first numbers.</p>
+<div class="panel"><svg viewBox="0 0 640 132" role="img">
+<text x="180" y="27" text-anchor="end" style="fill:var(--ink-2)">16-bit (same values)</text>
+<rect x="190" y="13" width="322.0" height="20" rx="3" style="fill:var(--s1)"/>
+<text x="518.0" y="27" style="fill:var(--ink)">8.41 GB</text>
+<text x="180" y="61" text-anchor="end" style="fill:var(--ink-2)">4-bit weights (W4A16)</text>
+<rect x="190" y="47" width="125.6" height="20" rx="3" style="fill:var(--s3)"/>
+<text x="321.6" y="61" style="fill:var(--ink)">3.28 GB</text>
+<text x="180" y="95" text-anchor="end" style="fill:var(--ink-2)">4-bit weights + inputs (W4A4)</text>
+<rect x="190" y="81" width="125.6" height="20" rx="3" style="fill:var(--s2)"/>
+<text x="321.6" y="95" style="fill:var(--ink)">3.28 GB</text>
+<text x="190" y="126">GB of weights on the GPU (incl. the 16-bit word table)</text></svg></div><div class="panel"><svg viewBox="0 0 640 132" role="img">
+<text x="180" y="27" text-anchor="end" style="fill:var(--ink-2)">16-bit (same values)</text>
+<rect x="190" y="13" width="193.5" height="20" rx="3" style="fill:var(--s1)"/>
+<text x="389.5" y="27" style="fill:var(--ink)">0.12 s</text>
+<text x="180" y="61" text-anchor="end" style="fill:var(--ink-2)">4-bit weights (W4A16)</text>
+<rect x="190" y="47" width="322.0" height="20" rx="3" style="fill:var(--s3)"/>
+<text x="518.0" y="61" style="fill:var(--ink)">0.21 s</text>
+<text x="180" y="95" text-anchor="end" style="fill:var(--ink-2)">4-bit weights + inputs (W4A4)</text>
+<rect x="190" y="81" width="303.5" height="20" rx="3" style="fill:var(--s2)"/>
+<text x="499.5" y="95" style="fill:var(--ink)">0.20 s</text>
+<text x="190" y="126">seconds to refresh all weights in place</text></svg></div></section>
+<section><h2>Pass lines (written before the run)</h2>
+<div class="tablewrap"><table><thead><tr><th>Line</th><th style="text-align:left">Test</th><th>Measured</th><th></th></tr></thead>
+<tbody><tr><td>W3k-L loads</td><td style="text-align:left">both 4-bit modes load and generate</td><td class="m">both did</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>W3k-M same model</td><td style="text-align:left">W4A16 ≤ 1.5 × 16-bit's difference from the trainer</td><td class="m">1.06 × (A), 1.08 × (B)</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>W3k-S speed</td><td style="text-align:left">W4A16 ≥ 1.3 × 16-bit's tokens per second</td><td class="m">1.00 ×</td><td><span class="pill fail">FAIL</span></td></tr>
+<tr><td>W3k-R refresh</td><td style="text-align:left">≤ 5 s, and back to A gives A's numbers (≤ 1e-3)</td><td class="m">0.21 s, difference 0.0</td><td><span class="pill pass">PASS</span></td></tr></tbody></table></div></section>
+<section><h2>Each mode</h2>
+<div class="tablewrap"><table><thead><tr><th>Mode</th><th>Kernel</th><th>Load</th><th>Step's answers</th><th>Step reward</th>
+<th>Mean length</th><th>MATH-500 (100)</th></tr></thead><tbody><tr><td>16-bit (same values)</td><td class="m">16-bit matmul</td><td class="m">162 s</td><td class="m">36.5 s</td><td class="m">0.621</td><td class="m">1025</td><td class="m">78 ± 4%</td></tr>
+<tr><td>4-bit weights (W4A16)</td><td class="m">MarlinNvFp4LinearKernel</td><td class="m">54 s</td><td class="m">37.4 s</td><td class="m">0.652</td><td class="m">1036</td><td class="m">81 ± 4%</td></tr>
+<tr><td>4-bit weights + inputs (W4A4)</td><td class="m">FlashInferCutlassNvFp4LinearKernel</td><td class="m">131 s</td><td class="m">31.5 s</td><td class="m">0.566</td><td class="m">1071</td><td class="m">78 ± 4%</td></tr></tbody></table></div>
+<p class="note">One run per mode. The exam has 100 problems (± 4 points), so its differences are noise.</p></section>
+<section><h2>What this means for Wave 3</h2>
+<ul>
+<li>The generator can be W4A16: same numbers as the trainer, 2.6 × less weight memory, 0.2 s refresh, no 16-bit copy.
+It needs one change in the trainer: matrices vLLM fuses (q/k/v, gate/up, two pairs in the linear-attention layers)
+must share one overall scale.</li>
+<li>It does not save time. Generation costs about 36 s per step with MATH answers on this GPU either
+way, so the budget has to come from the run's size (answers per step, answer length, arms), not from 4-bit kernels.</li>
+<li>W4A4 is faster but generates from a different model than the one being trained. Not recommended.</li>
+</ul></section>
+<section><h2>Not tested</h2>
+<ul>
+<li>Why decoding is not faster: no profile was taken. Each request here had its own random seed, which slows vLLM's
+sampling in every mode alike; the training script does not set one.</li>
+<li>Other 4-bit-weight kernels vLLM has for this GPU were not forced; other batch sizes were not tried.</li>
+<li>Training with one shared scale per fused group.</li>
+</ul></section>
+<p class="note">Data: <code>runs/s3/W3k/</code>. Script: <code>s3_fp4gen_test.py</code>. Page: <code>report/w3k_report.py</code>.
+GPU time about 17 minutes (about 3 units); getting a G4 took 3 hours of retries.</p>
+</div>

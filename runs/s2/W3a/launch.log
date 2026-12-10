@@ -1,0 +1,22 @@
+e294862........&variant=GPU&accelerator=A100: Service Unavailable
+1012128........&variant=GPU&accelerator=A100: Service Unavailable
+d79d6a2........&variant=GPU&accelerator=A100: Service Unavailable
+70770ba........&variant=GPU&accelerator=A100: Service Unavailable
+d29824a........&variant=GPU&accelerator=A100: Service Unavailable
+62d1512........&variant=GPU&accelerator=A100: Service Unavailable
+116c07e........&variant=GPU&accelerator=A100: Service Unavailable
+[colab] Session READY.
+22:28:52 allocated w3a: [w3a] gpu-a100-s-ass1c0-dbd68w2gvhop | Hardware: A100 | Shape: Standard | Variant: GPU
+[colab] Uploaded '/tmp/claude-1000/-home-ubuntu-masterless/385c9f3f-a99a-45c2-810d-8b3128665214/scratchpad/w3acode.tar.gz' to '/content/w2code.tar.gz'
+UNPACKED ['runs', 's2f_gpt2.py']
+STARTED 404
+22:29:01 STARTED w3a
+22:29:17 data ready
+22:34:21 22:32:51 done q4_float_copy_m8_f8: final val CE 3.4761 +- 0.0675 at step 20, 20.5 s; rounded to 4 bits: 3.4808
+23:30:32 23:28:43 done q4_bf16copy_m8_s1: final val CE 3.3000 +- 0.0223 at step 3050, 3335.9 s; rounded to 4 bits: 3.3265
+00:13:23 check failed (304s since last good check)
+00:28:46 00:24:12 done q4_fp8copy_sr_m8_s2: final val CE 3.3337 +- 0.0222 at step 3050, 3315.4 s; rounded to 4 bits: 3.3523
+00:56:09 check failed (304s since last good check)
+01:22:03 01:19:32 done q4_bf16copy_sr_m8_s3: final val CE 3.2930 +- 0.0220 at step 3050, 3307.1 s; rounded to 4 bits: 3.3111
+01:29:03 check failed (304s since last good check)
+01:34:10 deadline passed, job still running; runtime left up

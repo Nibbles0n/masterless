@@ -1,0 +1,9 @@
+20:56:17 w1e is gone
+[colab] Session READY.
+20:56:24 allocated w2a: [w2a] gpu-a100-s-usc1b0-3p82ijbmxuop6 | Hardware: A100 | Shape: Standard | Variant: GPU
+[colab] Uploaded '/tmp/claude-1000/-home-ubuntu-masterless/7d438534-36c3-490b-a28e-a9498069fa5c/scratchpad/w2code.tar.gz' to '/content/w2code.tar.gz'
+UNPACKED ['data', 'p5_rl.py', 'runs', 's2_gptq_qwen.py', 's2_rl.py']
+20:58:28 start failed
+20:58:28 setup failed: colab-job start
+[colab] Session terminated.
+launcher exit 8

@@ -1,0 +1,6 @@
+{"study": "stage2", "script": "s2f_gpt2.py", "arm": "q4_bf16copy_sr_m8", "init": "pretrained", "n_layer": 12, "n_embd": 768, "n_head": 12, "muon_lr": 0.001, "adamw_lr": 0.0001, "seed": 1, "steps": 3050, "stop_at": 20, "warmup": 152, "seqs_per_step": 32, "micro": 8, "seq_len": 1024, "tokens_per_step": 32768, "eval_windows": 16, "weight_decay": 0.1, "train_shards": "fineweb_train_000001.bin", "compile": true, "device": "cuda", "gpu": "NVIDIA A100-SXM4-40GB", "amp": "torch.float16", "ns_dtype": "torch.float16", "torch": "2.14.1+cu130", "hidden_weights": 84934656, "params": 124439808, "state_bytes_per_weight": 3.0312, "check": false, "deterministic": true, "val_ce_start": 3.43448, "val_se_start": 0.06791}
+{"step": 0, "val_ce": 3.50347, "val_se": 0.06668, "wall_s": 5.6}
+{"step": 10, "train_loss": 3.4642, "grad_norm": 2.9883, "changed4": 0.00010267893473307292, "lr_frac": 0.0658, "tok_per_s": 21042, "skipped": 0, "viol": null, "mem_gb": 5.62}
+{"step": 20, "train_loss": 3.4432, "grad_norm": 2.0604, "changed4": 0.00020526367941020446, "lr_frac": 0.1316, "tok_per_s": 136920, "skipped": 0, "viol": null, "mem_gb": 5.62}
+{"step": 20, "val_ce": 3.47789, "val_se": 0.06763, "wall_s": 23.6}
+final val CE 3.4779 +- 0.0676 at step 20, 23.6 s; rounded to 4 bits: 3.4821

@@ -1,0 +1,13 @@
+GATE x
+W1a fc_0.001 --arm q4_float_copy --muon-lr 0.001 --steps 305
+W1a t4_0.001 --arm q4_t4_m8 --muon-lr 0.001 --steps 305
+W1a t4odd_0.001 --arm q4_t4_m8_odd --muon-lr 0.001 --steps 305
+W1a t4hys_0.001 --arm q4_t4_m8_hys --muon-lr 0.001 --steps 305
+W1a t6_0.001 --arm q4_t6_m8 --muon-lr 0.001 --steps 305
+W1a t6odd_0.001 --arm q4_t6_m8_odd --muon-lr 0.001 --steps 305
+W1a t6hys_0.001 --arm q4_t6_m8_hys --muon-lr 0.001 --steps 305
+W1a t8odd_0.001 --arm q4_t8_m8_odd --muon-lr 0.001 --steps 305
+W1a t8hys_0.001 --arm q4_t8_m8_hys --muon-lr 0.001 --steps 305
+W1b/tune eco_adamw_q4_rtn_3e-05 --arm eco_adamw_q4_rtn --adamw-lr 3e-05 --steps 305
+W1b/tune eco_adamw_q4_rtn_0.0001 --arm eco_adamw_q4_rtn --adamw-lr 0.0001 --steps 305
+W1b/tune eco_adamw_q4_rtn_0.0003 --arm eco_adamw_q4_rtn --adamw-lr 0.0003 --steps 305

@@ -1,0 +1,338 @@
+<title>Wave 1 Readout</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: one reading column. The answer table first, then pass lines, then three findings (claim, chart, what it means). */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --ink: #14171c; --ink-2: #4a515c; --ink-3: #6b7380; --rule: #dde1e7; --soft: #eef0f3;
+  --c8: #2a78d6; --c6: #1baf7a; --c4: #eb6834; --ref: #9aa1ab;
+  --pass: #1d7a3b; --pass-bg: #e3f3e8; --fail: #b3261e; --fail-bg: #fbe6e4;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121419; --surface: #1a1d23; --ink: #eceef2; --ink-2: #b4bac4; --ink-3: #8f96a1; --rule: #2d323b; --soft: #22262d;
+  --c8: #3987e5; --c6: #199e70; --c4: #d95926; --ref: #6b727d;
+  --pass: #6fd08f; --pass-bg: #173323; --fail: #f2877f; --fail-bg: #3a1c1a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121419; --surface: #1a1d23; --ink: #eceef2; --ink-2: #b4bac4; --ink-3: #8f96a1; --rule: #2d323b; --soft: #22262d;
+  --c8: #3987e5; --c6: #199e70; --c4: #d95926; --ref: #6b727d;
+  --pass: #6fd08f; --pass-bg: #173323; --fail: #f2877f; --fail-bg: #3a1c1a; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); }
+.page { max-width: 800px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 48px; }
+h1, h2 { text-wrap: balance; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: 2rem; line-height: 1.15; }
+h2 { font-size: 1.22rem; line-height: 1.3; }
+h3 { margin: 0; font-size: 0.95rem; font-weight: 600; }
+p { margin: 0; max-width: 66ch; }
+.eyebrow, .cap { font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); }
+.lede { font-size: 1.06rem; color: var(--ink-2); }
+section, header { display: flex; flex-direction: column; gap: 14px; }
+.note { font-size: 0.85rem; color: var(--ink-3); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.k { font: 500 0.8rem/1 var(--mono); color: var(--ink-3); margin-right: 10px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.box { background: var(--soft); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.box p { font-size: 0.92rem; }
+
+/* format table */
+.ft { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr) minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 18px; }
+.ft .hd { font: 500 0.7rem/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); padding-bottom: 8px; border-bottom: 1px solid var(--rule); align-self: end; }
+.ft .grp { grid-column: 1 / -1; font: 500 0.7rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); padding: 16px 0 2px; }
+.ft .cell { padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.fmt { display: flex; align-items: center; gap: 8px; font-weight: 500; line-height: 1.3; }
+.sw { width: 10px; height: 10px; border-radius: 3px; flex: none; display: inline-block; }
+.sub { font-size: 0.78rem; color: var(--ink-3); line-height: 1.35; }
+.bar { position: relative; height: 10px; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+.bar .se { position: absolute; top: 1px; bottom: 1px; border-left: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); opacity: .6; }
+.bar .se::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px solid var(--ink); }
+.bar .line { position: absolute; top: -5px; bottom: -5px; border-left: 1.5px dashed var(--ink-3); }
+.bar .track { position: absolute; inset: 0; background: var(--soft); border-radius: 4px; }
+.val { font: 0.8rem/1.2 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.ml { display: none; }
+
+/* tables */
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; font: 500 0.7rem/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); padding: 0 12px 8px 0; border-bottom: 1px solid var(--rule); }
+td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.id { font: 500 0.8rem/1.5 var(--mono); white-space: nowrap; color: var(--ink-2); }
+td.r, th.r { text-align: right; }
+.pill { display: inline-block; font: 600 0.7rem/1 var(--mono); letter-spacing: 0.05em; padding: 5px 8px; border-radius: 999px; white-space: nowrap; margin: 0 4px 4px 0; }
+.pill.ok { color: var(--pass); background: var(--pass-bg); }
+.pill.no { color: var(--fail); background: var(--fail-bg); }
+
+/* charts */
+.split { display: flex; height: 34px; gap: 2px; }
+.split div { display: flex; align-items: center; padding: 0 10px; font: 500 0.8rem/1 var(--mono); white-space: nowrap; min-width: 0; }
+.split .r { background: repeating-linear-gradient(135deg, var(--ref) 0 1.5px, transparent 1.5px 7px), var(--surface); border: 1px solid var(--ref); color: var(--ink); border-radius: 6px 0 0 6px; }
+.split .t { background: var(--c8); color: #fff; border-radius: 0 6px 6px 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.8rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend svg { width: 14px; height: 14px; flex: none; }
+.chart svg { display: block; width: 100%; height: auto; }
+svg text { font-family: var(--mono); fill: var(--ink-3); font-size: 10px; }
+svg .lab { fill: var(--ink); font-family: var(--sans); font-size: 11px; font-weight: 500; }
+svg .ttl { fill: var(--ink); font-family: var(--sans); font-size: 12px; font-weight: 600; }
+ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; max-width: 66ch; }
+.foot { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; font-size: 0.88rem; color: var(--ink-2); }
+.foot > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+code { font: 0.82em var(--mono); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--ink); color: var(--bg); font: 0.78rem/1.4 var(--sans); padding: 7px 9px; border-radius: 6px; max-width: 260px; opacity: 0; transition: opacity .1s; }
+@media (prefers-reduced-motion: reduce) { #tip { transition: none; } }
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.6rem; }
+  .ft { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+  .ft .c-name { grid-column: 1 / -1; border-bottom: 0; padding-bottom: 0; }
+  .ft .hd { display: none; }
+  .ml { display: block; font: 500 0.64rem/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+  .cols, .foot { grid-template-columns: 1fr; }
+  .pl thead { display: none; }
+  .pl tr { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .pl tr:last-child { border-bottom: 0; }
+  .pl td { display: block; border: 0; padding: 2px 0; }
+  .pl td.id { grid-column: 1; grid-row: 1; }
+  .pl td:last-child { grid-column: 2; grid-row: 1; justify-self: end; }
+  .pl td.what { grid-column: 1 / -1; font-weight: 500; }
+  .pl td.num { grid-column: 1 / -1; color: var(--ink-2); }
+}
+</style>
+
+<div class="page">
+  <header>
+    <div class="eyebrow">Masterless · Stage 2 · Wave 1 · 3 Dec 2026</div>
+    <h1>Wave 1 Readout</h1>
+    <p class="lede">The 8-bit carry with 8-bit scales keeps 85% of what full training is worth, at 2.59 bytes per weight. A tuned 6-bit carry keeps 69% at 2.34 bytes. The loss from a narrow carry grows with the square root of training length, and a rule with one constant tracks it at all three widths.</p>
+  </header>
+
+  <section>
+    <h2>What each format costs, and what it gives up</h2>
+    <p class="note"><b>Extra loss</b> is the final validation loss (in nats) minus the float copy's on the same seed: the mean of 3 seeds ± standard error. The dashed line is the tight pass line (0.010). <b>Worth</b> answers "does it matter": it is the share of the float copy's 100M tokens after which the float copy had already reached this format's final loss. It is generous: a float copy trained for that shorter length on its own schedule would get there sooner. For scale, training lowers the loss from 3.462 to 3.287 (0.175 in all). Storing the weights in 4 bits at all costs 0.020 against full-precision training.</p>
+    <div class="panel"><div class="ft" id="ft"></div></div>
+  </section>
+
+  <section>
+    <h2>Pass lines</h2>
+    <p class="note">Each line was written into the plan before its run.</p>
+    <div class="panel tbl">
+      <table class="pl">
+        <thead><tr><th>Line</th><th>What it asked</th><th>Result</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="id">W1-G</td><td class="what">Does the new script reproduce P1?</td><td class="num">Yes, to 5 digits. On today's A100, P1's own script also lands within 0.0001.</td><td><span class="pill ok">PASS</span></td></tr>
+          <tr><td class="id">W1a-P</td><td class="what">At 4 bits, does a band at least halve the plain carry's loss?</td><td class="num">It leaves 15% and 10% of it.</td><td><span class="pill ok">PASS</span></td></tr>
+          <tr><td class="id">W1b</td><td class="what">Does the ticker beat round-to-nearest ECO-AdamW in every seed?</td><td class="num">By 0.0210 ± 0.0003; every seed more than 17 standard errors clear.</td><td><span class="pill ok">PASS</span></td></tr>
+          <tr><td class="id">W1c</td><td class="what">8-bit carry + 8-bit scales within 0.03, every seed?</td><td class="num">+0.0028 ± 0.0006; worst seed +0.0041.</td><td><span class="pill ok">PASS</span></td></tr>
+          <tr><td class="id">W1d-P</td><td class="what">Tuned 4- and 6-bit within 0.03, every seed?</td><td class="num">Worst seeds +0.022 and +0.010.</td><td><span class="pill ok">PASS</span></td></tr>
+          <tr><td class="id">W1d-T</td><td class="what">Tight line: mean extra loss 0.010 or less?</td><td class="num">6-bit +0.0083; 4-bit +0.0207.</td><td><span class="pill ok">6-BIT PASS</span><span class="pill no">4-BIT FAIL</span></td></tr>
+          <tr><td class="id">Flips</td><td class="what">Prediction: the best 4-bit band flips within 3× the float copy's rate.</td><td class="num">Held at lr 1e-3 (0.7×). Failed at lr 1e-4 (80×).</td><td><span class="pill no">FAIL</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="k">1</span>Most of ECO's old 0.080 gap was its random rounding</h2>
+    <p>P1 compared the ticker with ECO-AdamW using random rounding. With round-to-nearest, 0.059 of that gap goes away. The ticker's real lead is 0.021, so the abstract should quote 0.021.</p>
+    <div class="panel">
+      <div class="split" id="split"></div>
+      <div class="legend"><span><i class="sw" style="background:repeating-linear-gradient(135deg,var(--ref) 0 1.5px,transparent 1.5px 4px);border:1px solid var(--ref)"></i>Removed by rounding to nearest: 0.0588 ± 0.0005</span><span><i class="sw" style="background:var(--c8)"></i>Ticker's lead over the fair ECO: 0.0210 ± 0.0003</span></div>
+    </div>
+    <div class="box">
+      <h3>Is ECO's 8.75 bytes fair?</h3>
+      <p>For the loss, yes: it is ECO exactly as its paper runs it. For memory, no: 8 of the 8.75 bytes are AdamW's two 32-bit moment buffers, which have nothing to do with ECO's idea.</p><p>ECO cannot shed that memory by moving to Muon. ECO keeps no float copy; it hides each weight's rounding error in the momentum and counts on the next update to pay it back to that same weight. AdamW updates each weight on its own, so the error comes back where it was taken. Muon turns the whole momentum matrix into an update of fixed overall size, which spreads the error across the matrix and rescales it, so the update no longer carries the direction of the correction. P1's ECO-Muon run fits this: +0.038 behind the float copy (random rounding, one seed). Rounding to nearest changes how the error is made, not how Muon handles it, so we do not expect it to help.</p><p>The fair low-memory version of ECO is ECO-AdamW with 8-bit moments: about 2.75 bytes per weight, against the ticker's 2.59. That figure is an estimate from the byte count; we did not run it.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="k">2</span>The band trades lag against flicker, and the best point moves with the learning rate</h2>
+    <p>Each setting changes how often codes flip. Plotted against that flip rate, the short tuning runs form a V. On the left, too few flips: a code trails its weight by up to the band's width (lag). On the right, too many: codes jump back and forth on random noise (flicker). At lr 1e-3 the bottom of the V sits at the float copy's own flip rate. At lr 1e-4 it sits 30–80× to the right, and the noisiest settings even beat the float copy.</p>
+    <div class="panel">
+      <div class="legend"><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="var(--ink-2)"/></svg>Muon lr 1e-3</span><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="2"/></svg>Muon lr 1e-4</span><span><svg viewBox="0 0 14 14"><line x1="7" y1="0" x2="7" y2="14" stroke="var(--ink-3)" stroke-dasharray="2 2" stroke-width="1.5"/></svg>float copy's flip rate</span><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg>picked setting</span></div>
+      <div class="cols"><div class="chart" id="v4"></div><div class="chart" id="v6"></div></div>
+      <p class="note">10M tokens, seed 1, A100. Labels: ½, 1, 2, 3 = band width in carry steps (0 = plain carry); s¼, s½ = band 1 with that share of plain rounding mixed in. The rule picked the setting with the lowest average over both rates.</p>
+    </div>
+    <div class="box">
+      <h3>Why does the bottom move at lr 1e-4?</h3>
+      <p>We can't tell yet. One reading: at lr 1e-4 the float copy is still under-trained after 10M tokens (3.341, against 3.317 at lr 1e-3), so extra random movement acts like a larger step. The settings that beat the float copy outright fit this reading. The paper trains at lr 1e-3, where the V behaves as predicted.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="k">3</span>The carry's loss grows with the square root of training length</h2>
+    <p>The carry is stored with random rounding, so every step adds a tiny random nudge to every weight. Random nudges pile up like a random walk: after N steps they have moved about √N. The loss gap does the same: 10× more training gives 2.7–3.6× more gap, close to √10 ≈ 3.2. The earlier "4×" also counted the 8-bit scales' cost, which does not grow. A narrower carry has coarser steps, so its nudges are larger.</p>
+    <div class="panel">
+      <div class="legend" id="lg3"></div>
+      <div class="chart" id="grow"></div>
+      <div class="chart" id="lrs"></div>
+      <p class="note">Solid: the carry's own gap during the 100M-token run (seed 1, against the float copy with the same 8-bit scales, so the scales' cost cancels). Hollow dots: the 10M-token tuning runs. Dashed: the rule below. The 8-bit gap appears only near the end, as the learning rate falls and each step's useful movement shrinks next to the random nudge.</p>
+    </div>
+    <div class="box">
+      <h3>A one-number rule: gap ≈ k × √steps ÷ D</h3>
+      <p>D is the number of carry steps per code gap (12.9 for the 4-bit band ½, 60 for the 6-bit, 254 for the 8-bit). The constant k = <span class="num" id="kval"></span> was fitted on one run (4-bit, 100M), and the rule then predicts the other five. It was fitted after seeing the data and holds only at lr 1e-3, so it is a hypothesis for the next wave, not a result. If it holds, the trade is simple: one more carry bit costs 0.125 bytes per weight and halves the gap.</p>
+      <div class="tbl"><table id="rule"><thead><tr><th>Run</th><th class="r">D</th><th class="r">Observed</th><th class="r">Rule</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div>
+      <div class="cap">Not tested</div>
+      <ul>
+        <li>ECO-AdamW with 8-bit moments (about 2.75 bytes), the fair low-memory form of ECO.</li>
+        <li>The √-rule at other learning rates and lengths. A 30M-token run would test it cheaply.</li>
+        <li>Training beyond 100M tokens; by the rule, the 4-bit gap at 1B tokens would be about 0.06.</li>
+        <li>Other GPUs; seeds 2–3 of the tuning sweep; a 6-bit carry stored one per byte (2.59 bytes).</li>
+      </ul>
+    </div>
+    <div>
+      <div class="cap">Setup and files</div>
+      <p>GPT-2 small (124M), starting from the pretrained weights and trained for 100M tokens. Seeds 1–3, one A100 40GB. Wave 1 used 44 of its 50-unit cap; this page used no new runs.</p>
+      <p>Numbers: <code>runs/s2/w1_summary.json</code> and <code>runs/s2/w1_deep.json</code>, made by <code>runs/s2/report/analyze_w1*.py</code>. Write-ups: <code>runs/s2/W1a</code>–<code>W1d/RESULT.md</code>.</p>
+    </div>
+  </div>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const DATA = /*DATA*/null;
+const tip = document.getElementById('tip');
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1;
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8);
+  const y = e.clientY + 14 + tip.offsetHeight > innerHeight ? e.clientY - tip.offsetHeight - 10 : e.clientY + 14;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = y + 'px'; }
+function bindTips(root) { root.querySelectorAll('[data-tip]').forEach(el => {
+  el.addEventListener('pointermove', e => showTip(e, el.dataset.tip)); el.addEventListener('pointerleave', () => tip.style.opacity = 0); }); }
+const f4 = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(4);
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+
+/* ---------- format table ---------- */
+const GROUPS = [
+  ['This work (Muon, no float copy)', [
+    { name: '8-bit carry + 8-bit scales', sub: 'W1c · smallest loss', col: 'var(--c8)', b: 2.59, g: 0.00282, se: 0.00065, w: 0.851, wse: 0.014 },
+    { name: '6-bit carry, tuned', sub: 'W1d · cheapest under the tight line', col: 'var(--c6)', b: 2.34, g: 0.00835, se: 0.00088, w: 0.692, wse: 0.013 },
+    { name: '4-bit carry, tuned', sub: 'W1d · the extreme case', col: 'var(--c4)', b: 2.09, g: 0.02067, se: 0.00070, w: 0.423, wse: 0.015 },
+  ]],
+  ['References', [
+    { name: 'Float copy', sub: '32-bit master weights + momentum', col: 'var(--ref)', b: 8.00, g: 0, se: 0, w: 1 },
+    { name: "P1's format", sub: '8-bit carry, 32-bit scales', col: 'var(--ref)', b: 2.78, g: 0.00133, se: 0.00050, w: 0.912, wse: 0.031 },
+    { name: 'ECO-AdamW, round to nearest', sub: '8 of its bytes are AdamW\'s moments', col: 'var(--ref)', b: 8.75, g: 0.02229, se: 0.00045, w: 0.393, wse: 0.007 },
+    { name: 'ECO-Muon, random rounding', sub: 'P1, one seed · Muon scrambles the error', col: 'var(--ref)', b: 1.78, g: 0.0380, se: null, w: 0.114, over: true },
+  ]],
+];
+(function () {
+  const BMAX = 9, GMAX = 0.025, ft = document.getElementById('ft');
+  let h = '<div class="hd">Format</div><div class="hd">Bytes per weight</div><div class="hd">Extra loss</div><div class="hd">Worth</div>';
+  GROUPS.forEach(([title, rows]) => {
+    h += `<div class="grp">${title}</div>`;
+    rows.forEach(r => {
+      const gtxt = r.g === 0 ? '0' : (r.se ? `${f4(r.g)} ± ${r.se.toFixed(4)}` : `${f4(r.g)} (1 seed)`);
+      const gw = Math.min(r.g, GMAX) / GMAX * 100;
+      const se = r.se ? `<span class="se" style="left:${(r.g - r.se) / GMAX * 100}%;width:${2 * r.se / GMAX * 100}%"></span>` : '';
+      const wtxt = r.w === 1 ? '100%' : `${Math.round(r.w * 100)}%${r.wse ? ' ± ' + Math.round(r.wse * 100) : ''}`;
+      h += `<div class="cell c-name"><div class="fmt"><span class="sw" style="background:${r.col}"></span>${r.name}</div><div class="sub">${r.sub}</div></div>`;
+      h += `<div class="cell" data-tip="<b>${r.name}</b><br>${r.b.toFixed(2)} bytes per weight"><span class="ml">Bytes</span><div class="bar"><span class="track"></span><i style="width:${r.b / BMAX * 100}%;background:${r.col}"></i></div><div class="val">${r.b.toFixed(2)}</div></div>`;
+      h += `<div class="cell" data-tip="<b>${r.name}</b><br>extra loss ${gtxt}${r.over ? '<br>(bar clipped at 0.025)' : ''}"><span class="ml">Extra loss</span><div class="bar"><span class="track"></span>${r.g ? `<i style="width:${gw}%;background:${r.col}${r.over ? ';border-radius:0' : ''}"></i>` : ''}${se}<span class="line" style="left:${0.010 / GMAX * 100}%"></span></div><div class="val">${gtxt}</div></div>`;
+      h += `<div class="cell" data-tip="<b>${r.name}</b><br>The float copy reached this loss after ${wtxt} of its training"><span class="ml">Worth</span><div class="bar"><span class="track"></span><i style="width:${r.w * 100}%;background:${r.col}"></i></div><div class="val">${wtxt}</div></div>`;
+    });
+  });
+  ft.innerHTML = h; bindTips(ft);
+})();
+
+/* ---------- ECO split ---------- */
+(function () {
+  const s = document.getElementById('split'), tot = 0.0588 + 0.0210;
+  s.innerHTML = `<div class="r" style="width:${0.0588 / tot * 100}%" data-tip="Random-rounding ECO minus round-to-nearest ECO: 0.0588 ± 0.0005">0.059 rounding</div><div class="t" style="width:${0.0210 / tot * 100}%" data-tip="Round-to-nearest ECO minus the ticker: 0.0210 ± 0.0003 (3 seeds)">0.021</div>`;
+  bindTips(s);
+})();
+
+/* ---------- V plots: gap vs flip rate ---------- */
+function lbl(x) { if (x.soft) return x.soft === 25 ? 's¼' : 's½'; return x.band === 0.5 ? '½' : String(x.band); }
+function vplot(id, bits, col) {
+  const W = 360, H = 250, L = 44, R = 10, T = 26, B = 34;
+  const lx0 = -6.2, lx1 = -1.7, y0 = -0.004, y1 = 0.020;
+  const X = v => L + (Math.log10(v) - lx0) / (lx1 - lx0) * (W - L - R), Y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${bits}-bit: gap against flip rate` });
+  el('text', { x: 0, y: 13, class: 'ttl' }, svg, `${bits}-bit carry`);
+  [-0.004, 0, 0.004, 0.008, 0.012, 0.016, 0.020].forEach(v => {
+    el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'var(--rule)', 'stroke-width': v === 0 ? 1.4 : 1 }, svg);
+    if ([-0.004, 0, 0.008, 0.016].includes(v)) el('text', { x: L - 6, y: Y(v) + 3, 'text-anchor': 'end' }, svg, v === 0 ? '0' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(3));
+  });
+  [-6, -5, -4, -3, -2].forEach(e => el('text', { x: X(10 ** e), y: H - 18, 'text-anchor': 'middle' }, svg, `1e${e}`));
+  el('text', { x: (L + W - R) / 2, y: H - 3, 'text-anchor': 'middle' }, svg, 'share of codes flipped per step (log)');
+  const fc = DATA.fc_flips;
+  [['0.001', '4 0'], ['0.0001', '2 3']].forEach(([lr, da]) => {
+    const x = X(fc[lr]);
+    el('line', { x1: x, x2: x, y1: T - 4, y2: H - B, stroke: 'var(--ink-3)', 'stroke-dasharray': '3 3', 'stroke-width': 1.2 }, svg);
+    el('text', { x: x + 3, y: T - 6, 'text-anchor': 'start' }, svg, lr === '0.001' ? 'fc 1e-3' : 'fc 1e-4');
+  });
+  const pick = DATA.picks[String(bits)];
+  [0.001, 0.0001].forEach(lr => {
+    const pts = DATA.sweep.filter(s => s.bits === bits && s.lr === lr).sort((a, b) => a.flips - b.flips);
+    el('polyline', { points: pts.map(p => `${X(p.flips)},${Y(p.gap)}`).join(' '), fill: 'none', stroke: col, 'stroke-width': 1.5, opacity: 0.5, 'stroke-dasharray': lr === 0.001 ? '' : '4 3' }, svg);
+    pts.forEach(p => {
+      const cx = X(p.flips), cy = Y(p.gap), isPick = p.band === pick[0] && p.soft === pick[1];
+      if (isPick) el('circle', { cx, cy, r: 9, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.3 }, svg);
+      el('circle', lr === 0.001 ? { cx, cy, r: 5, fill: col, stroke: 'var(--surface)', 'stroke-width': 1.5 } : { cx, cy, r: 4.2, fill: 'var(--surface)', stroke: col, 'stroke-width': 2 }, svg);
+      el('text', { x: cx + 7, y: cy + (lr === 0.001 ? -6 : 13), class: 'lab', style: 'font-size:10px' }, svg, lbl(p));
+      el('circle', { cx, cy, r: 11, fill: 'transparent', 'data-tip': `<b>${bits}-bit, ${p.soft ? 'band 1, soft ' + (p.soft === 25 ? '¼' : '½') : 'band ' + lbl(p)}</b>${isPick ? ' (picked)' : ''}<br>lr ${lr === 0.001 ? '1e-3' : '1e-4'}: gap ${f4(p.gap)}<br>flips ${p.flips.toExponential(1)} per step (${(p.flips / fc[lr === 0.001 ? '0.001' : '0.0001']).toFixed(1)}× float copy)` }, svg);
+    });
+  });
+  const host = document.getElementById(id); host.appendChild(svg); bindTips(host);
+}
+vplot('v4', 4, 'var(--c4)'); vplot('v6', 6, 'var(--c6)');
+
+/* ---------- growth over training ---------- */
+(function () {
+  const narrow = document.getElementById('grow').clientWidth < 520;
+  const W = narrow ? 380 : 680, H = narrow ? 260 : 280, L = 46, R = narrow ? 64 : 120, T = 12, B = 26;
+  const X = t => L + t / 100 * (W - L - R), Y = v => T + (0.022 - v) / 0.024 * (H - T - B);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Carry gap over training' });
+  [-0.002, 0, 0.005, 0.010, 0.015, 0.020].forEach(v => {
+    el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'var(--rule)', 'stroke-width': v === 0 ? 1.4 : 1 }, svg);
+    if (v >= 0) el('text', { x: L - 6, y: Y(v) + 3, 'text-anchor': 'end' }, svg, v === 0 ? '0' : '+' + v.toFixed(3));
+  });
+  (narrow ? [0, 10, 50, 100] : [0, 10, 25, 50, 75, 100]).forEach(t => el('text', { x: X(t), y: H - 8, 'text-anchor': t === 100 ? 'end' : 'middle' }, svg, t === 100 ? '100M tokens' : t + 'M'));
+  const S = [['4-bit', 'var(--c4)', '4-bit band ½', 0.00515], ['6-bit', 'var(--c6)', '6-bit band 1 soft ½', 0.00204], ['8-bit', 'var(--c8)', '8-bit plain', 0.00010]];
+  const lg = document.getElementById('lg3');
+  lg.innerHTML = S.map(s => `<span><i class="sw" style="background:${s[1]}"></i>${s[2]}</span>`).join('') + '<span><svg viewBox="0 0 14 14"><line x1="0" y1="7" x2="14" y2="7" stroke="var(--ink-2)" stroke-dasharray="3 2" stroke-width="1.5"/></svg>rule: k √steps ÷ D</span>';
+  const ends = [];
+  S.forEach(([n, col, name, short]) => {
+    const c = DATA.curves[n];
+    const pr = []; for (let t = 0; t <= 100; t += 1) pr.push(`${X(t)},${Y(DATA.k * Math.sqrt(t * 1e6 / 32768) / c.D)}`);
+    el('polyline', { points: pr.join(' '), fill: 'none', stroke: col, 'stroke-width': 1.5, 'stroke-dasharray': '4 3', opacity: 0.8 }, svg);
+    el('polyline', { points: c.tokens.map((t, i) => `${X(t)},${Y(c.gap[i])}`).join(' '), fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+    c.tokens.forEach((t, i) => { if (i % 2 === 0 || i === c.tokens.length - 1) el('circle', { cx: X(t), cy: Y(c.gap[i]), r: 9, fill: 'transparent', 'data-tip': `<b>${name}</b><br>${t.toFixed(1)}M tokens: ${f4(c.gap[i])}<br>rule: ${f4(DATA.k * Math.sqrt(t * 1e6 / 32768) / c.D)}` }, svg); });
+    el('circle', { cx: X(10), cy: Y(short), r: 4.5, fill: 'var(--surface)', stroke: col, 'stroke-width': 2, 'data-tip': `<b>${name}, 10M-token tuning run</b><br>${f4(short)}${n === '8-bit' ? ' (T4, W1a)' : ''}` }, svg);
+    const last = c.gap[c.gap.length - 1];
+    ends.push([Y(last), col, name.split(' ')[0], last]);
+  });
+  ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) if (ends[i][0] - ends[i - 1][0] < 26) ends[i][0] = ends[i - 1][0] + 26;
+  ends.forEach(([y, col, n, v]) => { el('text', { x: W - R + 10, y: y, class: 'lab' }, svg, n); el('text', { x: W - R + 10, y: y + 12 }, svg, f4(v)); });
+  const host = document.getElementById('grow'); host.appendChild(svg); bindTips(host);
+
+  const H2 = 56, Y2 = f => 8 + (1 - f) * (H2 - 22);
+  const s2 = el('svg', { viewBox: `0 0 ${W} ${H2}`, role: 'img', 'aria-label': 'Learning-rate schedule' });
+  const pts = DATA.lr.map(([t, f]) => `${X(t)},${Y2(f)}`);
+  el('polygon', { points: `${X(0)},${Y2(0)} ${pts.join(' ')} ${X(100)},${Y2(0)}`, fill: 'var(--soft)', stroke: 'none' }, s2);
+  el('polyline', { points: pts.join(' '), fill: 'none', stroke: 'var(--ink-3)', 'stroke-width': 1.5 }, s2);
+  el('line', { x1: L, x2: W - R, y1: Y2(0), y2: Y2(0), stroke: 'var(--rule)' }, s2);
+  el('text', { x: L - 6, y: Y2(1) + 4, 'text-anchor': 'end' }, s2, '1×');
+  el('text', { x: L - 6, y: Y2(0.1) + 2, 'text-anchor': 'end' }, s2, '0.1×');
+  el('text', { x: W - R + 10, y: Y2(0.5) + 4 }, s2, narrow ? 'lr' : 'learning rate');
+  document.getElementById('lrs').appendChild(s2);
+})();
+
+/* ---------- rule table ---------- */
+(function () {
+  document.getElementById('kval').textContent = DATA.k.toFixed(4);
+  document.querySelector('#rule tbody').innerHTML = DATA.rule.map((r, i) => `<tr><td>${r.name}${i === 0 ? ' <span class="note">(fitted)</span>' : ''}</td><td class="r num">${r.D.toFixed(1)}</td><td class="r num">${f4(r.obs)}</td><td class="r num">${f4(r.pred)}</td></tr>`).join('');
+})();
+</script>

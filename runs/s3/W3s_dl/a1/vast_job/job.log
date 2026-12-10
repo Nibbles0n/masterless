@@ -1,0 +1,10 @@
+2026-12-08T22:08:36Z +0s env: start
+2026-12-08T22:08:36Z +0s env: gpu 'NVIDIA RTX PRO 6000 Blackwell Workstation Edition' driver 595.91.07
+2026-12-08T22:09:30Z +54s env: packages installed
+env ok: torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0 transformers 5.19.0 capability (12, 0) NVIDIA RTX PRO 6000 Blackwell Workstation Edition
+2026-12-08T22:10:33Z +117s env: model downloaded in 52 s
+2026-12-08T22:10:33Z +117s A start
+2026-12-08T22:12:17Z +221s A exit 1: [rank0]:[W1208 22:12:15.212294665 ProcessGroupNCCL.cpp:1624] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+2026-12-08T22:12:17Z +221s C_r0 start
+2026-12-08T22:12:54Z +258s C_r0 exit 1: [rank0]:[W1208 22:12:53.016433666 ProcessGroupNCCL.cpp:1624] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+2026-12-08T22:12:54Z +258s F_r0 start

@@ -1,0 +1,168 @@
+{
+ "cases": {
+  "A_pause_20min_resumes": {
+   "status": "succeeded",
+   "rc": 0,
+   "reason": "exit_code",
+   "relaunches": 1,
+   "paused_h": 0.33,
+   "cost": 1.584,
+   "deadline_moved_h": 0.33,
+   "hooks": 1,
+   "starts": 2,
+   "destroys": 1,
+   "job_done_h": 3.0,
+   "wall_h": 3.34,
+   "runner_job_s": [
+    15300
+   ]
+  },
+  "B_never_back": {
+   "status": "failed",
+   "rc": null,
+   "reason": "instance gone for this run: interrupted (outbid) and not running again within 60 min",
+   "relaunches": 0,
+   "paused_h": 0.0,
+   "cost": 0.583,
+   "deadline_moved_h": 0.0,
+   "hooks": 0,
+   "starts": 6,
+   "destroys": 1,
+   "job_done_h": 1.0,
+   "wall_h": 2.02,
+   "runner_job_s": []
+  },
+  "C_runner_vanished": {
+   "status": "succeeded",
+   "rc": 0,
+   "reason": "exit_code",
+   "relaunches": 1,
+   "paused_h": 0.0,
+   "cost": 1.601,
+   "deadline_moved_h": 0.0,
+   "hooks": 1,
+   "starts": 0,
+   "destroys": 1,
+   "job_done_h": 3.0,
+   "wall_h": 3.04,
+   "runner_job_s": [
+    13380
+   ]
+  },
+  "D_ondemand_stopped": {
+   "status": "failed",
+   "rc": null,
+   "reason": "instance gone (Vast lists it dead or absent)",
+   "relaunches": 0,
+   "paused_h": 0.0,
+   "cost": 0.583,
+   "deadline_moved_h": 0.0,
+   "hooks": 0,
+   "starts": 0,
+   "destroys": 1,
+   "job_done_h": 1.0,
+   "wall_h": 1.0,
+   "runner_job_s": []
+  },
+  "D2_ondemand_runner_vanished": {
+   "status": "failed",
+   "rc": null,
+   "reason": "runner vanished (no exit code, no runner process)",
+   "relaunches": 0,
+   "paused_h": 0.0,
+   "cost": 0.85,
+   "deadline_moved_h": 0.0,
+   "hooks": 0,
+   "starts": 0,
+   "destroys": 1,
+   "job_done_h": 1.5,
+   "wall_h": 1.53,
+   "runner_job_s": []
+  },
+  "E_destroyed_while_paused": {
+   "status": "failed",
+   "rc": null,
+   "reason": "instance gone (destroyed while interrupted)",
+   "relaunches": 0,
+   "paused_h": 0.0,
+   "cost": 0.583,
+   "deadline_moved_h": 0.0,
+   "hooks": 0,
+   "starts": 2,
+   "destroys": 1,
+   "job_done_h": 1.0,
+   "wall_h": 1.3,
+   "runner_job_s": []
+  },
+  "F_five_pauses": {
+   "status": "failed",
+   "rc": null,
+   "reason": "instance gone for this run: interrupted 4 times, no more restarts on this machine",
+   "relaunches": 4,
+   "paused_h": 0.83,
+   "cost": 1.004,
+   "deadline_moved_h": 0.83,
+   "hooks": 4,
+   "starts": 5,
+   "destroys": 1,
+   "job_done_h": 1.83,
+   "wall_h": 2.68,
+   "runner_job_s": [
+    17100,
+    15900,
+    14700,
+    13500
+   ]
+  },
+  "G_listing_hiccup": {
+   "status": "succeeded",
+   "rc": 0,
+   "reason": "exit_code",
+   "relaunches": 0,
+   "paused_h": 0.05,
+   "cost": 1.583,
+   "deadline_moved_h": 0.05,
+   "hooks": 0,
+   "starts": 1,
+   "destroys": 1,
+   "job_done_h": 3.0,
+   "wall_h": 3.05,
+   "runner_job_s": []
+  },
+  "H_two_pauses": {
+   "status": "succeeded",
+   "rc": 0,
+   "reason": "exit_code",
+   "relaunches": 2,
+   "paused_h": 0.75,
+   "cost": 1.586,
+   "deadline_moved_h": 0.75,
+   "hooks": 2,
+   "starts": 5,
+   "destroys": 1,
+   "job_done_h": 3.0,
+   "wall_h": 3.75,
+   "runner_job_s": [
+    17100,
+    12600
+   ]
+  }
+ },
+ "checks": {
+  "A_succeeds": true,
+  "A_job_finished_its_hours": true,
+  "A_deadline_moved_by_pause": true,
+  "A_time_left_is_limit_minus_used": true,
+  "A_hook_ran_and_start_asked": true,
+  "A_paused_time_not_billed_as_gpu": true,
+  "B_destroyed_after_an_hour": true,
+  "C_relaunched_and_succeeds": true,
+  "D_ondemand_unchanged": true,
+  "D2_ondemand_vanished_ends": true,
+  "E_gone_while_paused": true,
+  "F_gives_up_after_4_restarts": true,
+  "G_no_restart_on_hiccup": true,
+  "H_two_pauses": true
+ },
+ "all_pass": true
+}

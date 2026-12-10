@@ -1,0 +1,26 @@
+NVIDIA A100-SXM4-40GB, 40960 MiB
+torch 2.14.1+cu130
+data ready
+18:29:37 done q4_t8_m8: final val CE 3.4163 +- 0.0701 at step 50, 55.4 s
+18:30:15 done q4_t8_m8_f8: final val CE 3.4195 +- 0.0697 at step 50, 26.7 s
+18:31:34 done q4_float_copy: final val CE 3.4209 +- 0.0695 at step 50, 67.9 s; rounded to 4 bits: 3.4208
+18:37:17 done eco_muon_q4_rtn_0.001: final val CE 3.3535 +- 0.0225 at step 305, 330.4 s
+18:37:18 done eco_muon_q4_rtn_0.003: final val CE 3.3497 +- 0.0225 at step 305, 330.7 s
+18:37:18 done eco_muon_q4_rtn_0.0003: final val CE 3.3555 +- 0.0225 at step 305, 330.9 s
+18:43:01 done eco_muon_q4_0.001: final val CE 3.3612 +- 0.0226 at step 305, 331.8 s
+18:43:01 done eco_muon_q4_0.003: AssertionError: a matrix left the 4-bit grid
+18:43:02 done eco_muon_q4_0.0003: AssertionError: a matrix left the 4-bit grid
+PICK eco_muon_q4_rtn {'0.0003': 3.35548, '0.001': 3.35346, '0.003': 3.34969} -> 0.003; edge, add 0.01
+PICK eco_muon_q4 {'0.001': 3.36115} -> 0.001; edge, add 0.0003
+18:46:54 done eco_muon_q4_rtn_0.01: final val CE 3.3433 +- 0.0225 at step 305, 220.1 s
+18:46:55 done eco_muon_q4_0.0003: AssertionError: a matrix left the 4-bit grid
+PICK eco_muon_q4_rtn {'0.0003': 3.35548, '0.001': 3.35346, '0.003': 3.34969, '0.01': 3.34332} -> 0.01
+PICK eco_muon_q4 {'0.001': 3.36115} -> 0.001
+TUNED eco_muon_q4_rtn 0.01, eco_muon_q4 0.001
+Terminated
+19:04:00 done sr_s2: {"step": 950, "train_loss": 3.3564, "grad_norm": 0.627, "changed4": 4.709502797067901e-08, "lr_frac": 0.8422, "tok_per_s": 31509, "skipped": 0, "viol": null, "mem_gb": 5.62}
+19:58:42 done rtn_s2: final val CE 3.3215 +- 0.0224 at step 3050, 4293.6 s
+19:58:42 done rtn_s1: final val CE 3.3204 +- 0.0224 at step 3050, 4294.1 s
+20:51:21 done frozen_s1: final val CE 3.3232 +- 0.0225 at step 3050, 3142.7 s; rounded to 4 bits: 3.3232
+20:55:15 done rtn_s3: final val CE 3.3207 +- 0.0224 at step 3050, 3376.5 s
+ALL DONE, 7 long result files

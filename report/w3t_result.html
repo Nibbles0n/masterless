@@ -1,0 +1,212 @@
+<title>4B RL Step Cost</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; status strip, the scores, the pass lines as a chart, training charts, verdict table, notes. */
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --ink: #14171c; --ink-2: #4a5160; --ink-3: #737b8a; --rule: #dde1e8;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #8a5cd6; --band: #e7ebf1;
+  --pass: #1f7a3a; --pass-bg: #e5f3e9; --fail: #c62f2f; --fail-bg: #fbe9e9; --open: #7a5c00; --open-bg: #fbf2d9;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121418; --panel: #1a1d23; --ink: #eef0f3; --ink-2: #b9bfca; --ink-3: #8c93a1; --rule: #2d323b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #a07ee8; --band: #252a33;
+  --pass: #6fcf8a; --pass-bg: #1d3325; --fail: #ef7373; --fail-bg: #3a1f22; --open: #e8c25a; --open-bg: #3a3120; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121418; --panel: #1a1d23; --ink: #eef0f3; --ink-2: #b9bfca; --ink-3: #8c93a1; --rule: #2d323b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #a07ee8; --band: #252a33;
+  --pass: #6fcf8a; --pass-bg: #1d3325; --fail: #ef7373; --fail-bg: #3a1f22; --open: #e8c25a; --open-bg: #3a3120; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 1.1rem; margin: 0 0 4px; font-weight: 600; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.lede { color: var(--ink-2); }
+.head { display: flex; flex-direction: column; gap: 10px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--mono); letter-spacing: .04em;
+  border-radius: 999px; padding: 3px 10px; width: fit-content; }
+.pill.pass { color: var(--pass); background: var(--pass-bg); }
+.pill.fail { color: var(--fail); background: var(--fail-bg); }
+.pill.open { color: var(--open); background: var(--open-bg); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.stat { background: var(--panel); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat b { font: 500 1.45rem var(--mono); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12.5px; color: var(--ink-3); }
+.stat.bad b { color: var(--fail); }
+.stat.good b { color: var(--pass); }
+section { display: flex; flex-direction: column; gap: 10px; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; position: relative; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--mono); font-size: 11px; fill: var(--ink-3); }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend i.ring { background: transparent !important; border: 2px solid var(--ink-3); width: 8px; height: 8px; }
+.legend i.dash { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--ink-3); vertical-align: 3px; }
+.legend i.solid { width: 18px; height: 0; border-radius: 0; border-top: 2px solid var(--ink-3); vertical-align: 3px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font: 12px/1.4 var(--mono);
+  padding: 6px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); z-index: 2; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 720px; }
+th, td { text-align: right; padding: 7px 12px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 500; color: var(--ink-3); font-size: 12px; }
+tr:last-child td { border-bottom: 0; }
+td.m { font-family: var(--mono); white-space: nowrap; }
+td .pill { white-space: nowrap; }
+td .pill { font-size: 11px; padding: 1px 8px; }
+ul { margin: 0; padding-left: 20px; max-width: 68ch; display: flex; flex-direction: column; gap: 6px; }
+.note { color: var(--ink-2); font-size: 14px; }
+code { font-family: var(--mono); font-size: .9em; }
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } h1 { font-size: 1.45rem; } }
+</style>
+<style>@media (max-width: 600px) { .panel svg text { font-size: 21px; } }</style>
+<div class="wrap">
+<div class="head">
+  <div class="eyebrow">Stage 2 · W3t · Colab G4 (RTX PRO 6000, Blackwell) · Qwen3.5-4B · MATH · 2026-12-08</div>
+  <h1>One RL step at 4B takes 81 seconds, with vLLM running the trainer's own 4-bit weights</h1>
+  <p class="lede">Seven ticker steps on MATH: 256 answers per step, generated by vLLM from the very 4-bit weights the
+  trainer holds, refreshed in place after every step. All four pass lines hold. The step is faster than the 105–140 s
+  estimate, but the 9 runs of Wave 3 at these settings would still cost about 464 units, against
+  88 on hand.</p>
+  <div class="pills"><span class="pill pass">W3t-R PASS</span><span class="pill pass">W3t-G PASS</span><span class="pill pass">W3t-C PASS</span><span class="pill pass">W3t-T PASS</span></div>
+</div>
+<div class="stats">
+  <div class="stat good"><b>81.2 s</b><span>per step, steps 2–6 (line 140 s)</span></div>
+  <div class="stat good"><b>0.0023</b><span>largest generator vs trainer gap (line 0.01)</span></div>
+  <div class="stat"><b>0.21 s</b><span>to put new weights into vLLM</span></div>
+  <div class="stat bad"><b>464</b><span>units for 9 runs of 200 steps (on hand 88)</span></div>
+</div>
+<section><h2>Each step: half generating answers, half training</h2>
+<p class="note">Generation 37.8 s, training 38.1 s, optimizer 5.04 s and
+refresh 0.21 s (means of steps 2–6). Training time follows the number of tokens trained: groups whose
+8 answers all score the same teach nothing and are skipped (67% of groups), so it swings from
+step to step. Step 1 warms up; the line uses steps 2–6.</p>
+<div class="panel"><div class="legend"><span><i style="background:var(--s1)"></i>generation (vLLM, 4-bit)</span><span><i style="background:var(--s2)"></i>training</span><span><i style="background:var(--s3)"></i>optimizer + refresh</span></div><svg viewBox="0 0 640 250" role="img">
+<text x="80" y="43" text-anchor="end" style="fill:var(--ink-2)">step 1</text>
+<rect x="90.0" y="29" width="114.8" height="20" style="fill:var(--s1);stroke:var(--bg);stroke-width:1.5"/>
+<rect x="204.8" y="29" width="187.6" height="20" style="fill:var(--s2);stroke:var(--bg);stroke-width:1.5"/>
+<rect x="392.4" y="29" width="16.6" height="20" style="fill:var(--s3);stroke:var(--bg);stroke-width:1.5"/>
+<text x="415.0" y="43" style="fill:var(--ink)">105 s</text>
+<text x="80" y="77" text-anchor="end" style="fill:var(--ink-2)">step 2</text>
+<rect x="90.0" y="63" width="115.1" height="20" style="fill:var(--s1);stroke:var(--bg);stroke-width:1.5"/>
+<rect x="205.1" y="63" width="152.1" height="20" style="fill:var(--s2);stroke:var(--bg);stroke-width:1.5"/>
+<rect x="357.2" y="63" width="16.0" height="20" style="fill:var(--s3);stroke:var(--bg);stroke-width:1.5"/>
+<text x="379.2" y="77" style="fill:var(--ink)">93 s</text>
+<text x="80" y="111" text-anchor="end" style="fill:var(--ink-2)">step 3</text>
+<rect x="90.0" y="97" width="116.5" height="20" style="fill:var(--s1);stroke:var(--bg);stroke-width:1.5"/>
+<rect x="206.5" y="97" width="87.6" height="20" style="fill:var(--s2);stroke:var(--bg);stroke-width:1.5"/>
+<rect x="294.1" y="97" width="16.0" height="20" style="fill:var(--s3);stroke:var(--bg);stroke-width:1.5"/>
+<text x="316.0" y="111" style="fill:var(--ink)">72 s</text>
+<text x="80" y="145" text-anchor="end" style="fill:var(--ink-2)">step 4</text>
+<rect x="90.0" y="131" width="118.1" height="20" style="fill:var(--s1);stroke:var(--bg);stroke-width:1.5"/>
+<rect x="208.1" y="131" width="132.1" height="20" style="fill:var(--s2);stroke:var(--bg);stroke-width:1.5"/>
+<rect x="340.2" y="131" width="16.0" height="20" style="fill:var(--s3);stroke:var(--bg);stroke-width:1.5"/>
+<text x="362.2" y="145" style="fill:var(--ink)">87 s</text>
+<text x="80" y="179" text-anchor="end" style="fill:var(--ink-2)">step 5</text>
+<rect x="90.0" y="165" width="120.6" height="20" style="fill:var(--s1);stroke:var(--bg);stroke-width:1.5"/>
+<rect x="210.6" y="165" width="109.0" height="20" style="fill:var(--s2);stroke:var(--bg);stroke-width:1.5"/>
+<rect x="319.5" y="165" width="16.0" height="20" style="fill:var(--s3);stroke:var(--bg);stroke-width:1.5"/>
+<text x="341.5" y="179" style="fill:var(--ink)">81 s</text>
+<text x="80" y="213" text-anchor="end" style="fill:var(--ink-2)">step 6</text>
+<rect x="90.0" y="199" width="104.6" height="20" style="fill:var(--s1);stroke:var(--bg);stroke-width:1.5"/>
+<rect x="194.6" y="199" width="99.3" height="20" style="fill:var(--s2);stroke:var(--bg);stroke-width:1.5"/>
+<rect x="293.9" y="199" width="16.0" height="20" style="fill:var(--s3);stroke:var(--bg);stroke-width:1.5"/>
+<text x="315.9" y="213" style="fill:var(--ink)">72 s</text>
+<line x1="516.1" x2="516.1" y1="24" y2="228" style="stroke:var(--ink-3)" stroke-dasharray="4 3"/>
+<text x="511.1" y="16" text-anchor="end">pass line: 140 s</text>
+<text x="90" y="244">seconds per step</text></svg></div></section>
+<section><h2>Why generation is slow: the linear-attention layers, not the weights</h2>
+<p class="note">GPU time to write 256 more tokens for each of 256 answers (8,128 tokens per second).
+Three of every four layers in Qwen3.5 are linear attention: each answer carries its own state of about 25 MB that is
+read and rewritten at every token. With 256 answers that is far more than the 2 GB of 4-bit weights, which all
+answers share. So 4-bit weights could not speed this up much.</p>
+<div class="panel"><svg viewBox="0 0 640 200" role="img">
+<text x="220" y="27" text-anchor="end" style="fill:var(--ink-2)">linear attention</text>
+<rect x="230" y="13" width="283.3" height="20" rx="3" style="fill:var(--s2)"/>
+<text x="519.3" y="27" style="fill:var(--ink)">4.43 s</text>
+<text x="220" y="61" text-anchor="end" style="fill:var(--ink-2)">matmul</text>
+<rect x="230" y="47" width="145.1" height="20" rx="3" style="fill:var(--s1)"/>
+<text x="381.1" y="61" style="fill:var(--ink)">2.27 s</text>
+<text x="220" y="95" text-anchor="end" style="fill:var(--ink-2)">attention</text>
+<rect x="230" y="81" width="67.4" height="20" rx="3" style="fill:var(--s4)"/>
+<text x="303.4" y="95" style="fill:var(--ink)">1.05 s</text>
+<text x="220" y="129" text-anchor="end" style="fill:var(--ink-2)">other (small ops)</text>
+<rect x="230" y="115" width="15.4" height="20" rx="3" style="fill:var(--s3)"/>
+<text x="251.4" y="129" style="fill:var(--ink)">0.24 s</text>
+<text x="220" y="163" text-anchor="end" style="fill:var(--ink-2)">sampling and output</text>
+<rect x="230" y="149" width="2.9" height="20" rx="3" style="fill:var(--ink-3)"/>
+<text x="238.9" y="163" style="fill:var(--ink)">0.05 s</text>
+<text x="230" y="194">seconds of GPU kernel time</text></svg></div></section>
+<section><h2>Why training is slow: small element-by-element work, not matrix multiplication</h2>
+<p class="note">GPU kernel time of step 7's training (69,807 tokens; the profiler itself slows the step,
+so read this as shares). Matrix multiplication is only a quarter. Half is small work: rebuilding each weight from its
+4-bit code, casts between number formats, copies and fills. This is where a faster trainer would come from.</p>
+<div class="panel"><svg viewBox="0 0 640 166" role="img">
+<text x="220" y="27" text-anchor="end" style="fill:var(--ink-2)">other (small ops)</text>
+<rect x="230" y="13" width="283.3" height="20" rx="3" style="fill:var(--s3)"/>
+<text x="519.3" y="27" style="fill:var(--ink)">12.12 s</text>
+<text x="220" y="61" text-anchor="end" style="fill:var(--ink-2)">matmul</text>
+<rect x="230" y="47" width="136.9" height="20" rx="3" style="fill:var(--s1)"/>
+<text x="372.9" y="61" style="fill:var(--ink)">5.85 s</text>
+<text x="220" y="95" text-anchor="end" style="fill:var(--ink-2)">linear attention</text>
+<rect x="230" y="81" width="96.7" height="20" rx="3" style="fill:var(--s2)"/>
+<text x="332.7" y="95" style="fill:var(--ink)">4.14 s</text>
+<text x="220" y="129" text-anchor="end" style="fill:var(--ink-2)">attention</text>
+<rect x="230" y="115" width="4.0" height="20" rx="3" style="fill:var(--s4)"/>
+<text x="240.0" y="129" style="fill:var(--ink)">0.17 s</text>
+<text x="230" y="160">seconds of GPU kernel time</text></svg></div></section>
+<section><h2>What Wave 3 would cost at these settings</h2>
+<p class="note">200 steps × 81.2 s, plus 262 s of setup and about 200 s of
+exams: 4.64 hours per run, 41.8 hours for 9 runs (3 arms × 3 seeds), at
+11.1 units per hour (Colab sells about 100 units for $10). This uses the ticker's time for every arm; the other two were not timed.</p>
+<div class="panel"><svg viewBox="0 0 640 132" role="img">
+<text x="190" y="27" text-anchor="end" style="fill:var(--ink-2)">needed: 9 runs</text>
+<rect x="200" y="13" width="308.3" height="20" rx="3" style="fill:var(--s2)"/>
+<text x="514.3" y="27" style="fill:var(--ink)">464</text>
+<text x="190" y="61" text-anchor="end" style="fill:var(--ink-2)">on hand now</text>
+<rect x="200" y="47" width="58.7" height="20" rx="3" style="fill:var(--s3)"/>
+<text x="264.7" y="61" style="fill:var(--ink)">88</text>
+<text x="190" y="95" text-anchor="end" style="fill:var(--ink-2)">this test</text>
+<rect x="200" y="81" width="2.5" height="20" rx="3" style="fill:var(--ink-3)"/>
+<text x="208.5" y="95" style="fill:var(--ink)">3.8</text>
+<text x="200" y="126">Colab compute units</text></svg></div></section>
+<section><h2>Pass lines (written before the run)</h2>
+<div class="tablewrap"><table><thead><tr><th>Line</th><th style="text-align:left">Test</th><th>Measured</th><th></th></tr></thead>
+<tbody><tr><td>W3t-R</td><td style="text-align:left">7 steps, finite loss, no carry violation, one g per fused group</td><td class="m">7 steps, 0 violations, one g: yes</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>W3t-G</td><td style="text-align:left">generator vs trainer: mean |Δ probability| per sampled token ≤ 0.01, every step</td><td class="m">largest 0.00233</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>W3t-C</td><td style="text-align:left">share of 4-bit values changed per step (steps 2–6) between 0.01% and 1%</td><td class="m">0.1568%</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>W3t-T</td><td style="text-align:left">mean step time, steps 2–6, ≤ 140 s</td><td class="m">81.2 s</td><td><span class="pill pass">PASS</span></td></tr></tbody></table></div>
+<p class="note">Before training, vLLM's and the trainer's log-probabilities of 4 MATH texts (1,129 tokens)
+differed by 0.020 on average: the same as W3k's 16-bit mode, so it is two sets of kernels doing the
+arithmetic differently, not two different models.</p></section>
+<section><h2>Every step</h2>
+<div class="tablewrap"><table><thead><tr><th>Step</th><th>Step s</th><th>Gen s</th><th>Train s</th><th>Tokens trained</th>
+<th>Values changed</th><th>Gen vs trainer</th><th>Reward</th><th>Mean length</th></tr></thead><tbody><tr><td>1</td><td class="m">104.9</td><td class="m">37.7</td><td class="m">61.6</td><td class="m">118,611</td><td class="m">0.295%</td><td class="m">0.0020</td><td class="m">0.668</td><td class="m">1022</td></tr>
+<tr><td>2</td><td class="m">93.1</td><td class="m">37.8</td><td class="m">50.0</td><td class="m">128,622</td><td class="m">0.192%</td><td class="m">0.0023</td><td class="m">0.613</td><td class="m">1023</td></tr>
+<tr><td>3</td><td class="m">72.4</td><td class="m">38.3</td><td class="m">28.8</td><td class="m">99,945</td><td class="m">0.156%</td><td class="m">0.0022</td><td class="m">0.586</td><td class="m">1036</td></tr>
+<tr><td>4</td><td class="m">87.5</td><td class="m">38.8</td><td class="m">43.4</td><td class="m">116,068</td><td class="m">0.155%</td><td class="m">0.0021</td><td class="m">0.668</td><td class="m">1041</td></tr>
+<tr><td>5</td><td class="m">80.7</td><td class="m">39.6</td><td class="m">35.8</td><td class="m">143,943</td><td class="m">0.148%</td><td class="m">0.0021</td><td class="m">0.555</td><td class="m">1085</td></tr>
+<tr><td>6</td><td class="m">72.3</td><td class="m">34.4</td><td class="m">32.6</td><td class="m">80,560</td><td class="m">0.133%</td><td class="m">0.0019</td><td class="m">0.746</td><td class="m">918</td></tr>
+<tr><td>7</td><td class="m">252.4</td><td class="m">31.5</td><td class="m">30.3</td><td class="m">69,807</td><td class="m">0.135%</td><td class="m">0.0022</td><td class="m">0.719</td><td class="m">826</td></tr></tbody></table></div>
+<p class="note">Step 7 ran under the profiler and is not counted in the times.</p></section>
+<section><h2>Not tested</h2>
+<ul>
+<li>Only the ticker was run. The standard 4-bit training arm (copy4) keeps a 32-bit copy of every weight and its
+momentum: about 21 GB more by count. The 16-bit arm needs about 51 GB plus vLLM's 16-bit copy. This run peaked at
+75.5 GB of 96, so neither is likely to fit beside vLLM as set here; their memory and speed are
+unmeasured.</li>
+<li>One seed, 7 steps, a round-to-nearest start (not GPTQ), no exam.</li>
+<li>No speed-up was tried: rebuilding weights once per step, bigger training batches, or running the optimizer's
+Newton–Schulz steps in 16 bits (now 32-bit, 3.3 s of its
+4.9 s).</li>
+</ul></section>
+<p class="note">Data: <code>runs/s3/W3t/</code>. Script: <code>s3b_rl.py</code>. Analysis: <code>report/w3t_analysis.py</code>.
+Page: <code>report/w3t_report.py</code>. GPU time about 20.5 minutes (3.81 units).</p>
+</div>

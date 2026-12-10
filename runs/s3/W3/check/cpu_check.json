@@ -1,0 +1,72 @@
+{
+ "ticker": {
+  "same_as_s3c": true,
+  "resume_exact": false,
+  "resume_row": {
+   "kind": "resume",
+   "step": 2,
+   "load_s": 0.2,
+   "time": "2026-12-08T22:03:36Z"
+  },
+  "state_saves": [
+   {
+    "kind": "state_saved",
+    "step": 2,
+    "save_s": 0.5
+   },
+   {
+    "kind": "state_saved",
+    "step": 4,
+    "save_s": 0.6
+   }
+  ],
+  "nan_guard": true
+ },
+ "copy4": {
+  "same_as_s3c": true,
+  "resume_exact": false,
+  "resume_row": {
+   "kind": "resume",
+   "step": 2,
+   "load_s": 0.1,
+   "time": "2026-12-08T23:50:49Z"
+  },
+  "state_saves": [
+   {
+    "kind": "state_saved",
+    "step": 2,
+    "save_s": 0.5
+   },
+   {
+    "kind": "state_saved",
+    "step": 4,
+    "save_s": 0.6
+   }
+  ],
+  "nan_guard": true
+ },
+ "float": {
+  "same_as_s3c": true,
+  "resume_exact": false,
+  "resume_row": {
+   "kind": "resume",
+   "step": 2,
+   "load_s": 0.2,
+   "time": "2026-12-09T01:38:34Z"
+  },
+  "state_saves": [
+   {
+    "kind": "state_saved",
+    "step": 2,
+    "save_s": 0.5
+   },
+   {
+    "kind": "state_saved",
+    "step": 4,
+    "save_s": 0.6
+   }
+  ],
+  "nan_guard": true
+ },
+ "all_pass": false
+}
