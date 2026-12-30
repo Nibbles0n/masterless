@@ -124,7 +124,14 @@ Error Diffusion's cap (0.25 gap per step) & 3.3043 & $-0.0004 \pm 0.0004$ & 0.13
 \end{table}
 
 \section{Measured training memory}\label{app:memory}
-Table~\ref{tab:p6} measures one full-parameter training step of Qwen3.5-0.8B (752M parameters, 498M in decoder matrices) on a Tesla T4 ($2 \times 1024$ batch, packed storage: two 4-bit codes per byte, FP8 block scales, int8 carry and int8 momentum, layer-by-layer updates, activation checkpointing). The Ticker peaks at 0.318$\times$ the standard setup and 0.87$\times$ bf16-SR (0.91$\times$ in steady state). Without a fused kernel, step time is 13.5\,s versus 6.3\,s (standard) and 11.5\,s (bf16-SR). A full-parameter step of Qwen3.5-2B also fits on the T4 at 8.34\,GiB, where the standard setup runs out of memory. At 4B (96\,GB GPU), the fp32 copy ran out of memory at every setting tried and had to offload copy and momentum to main memory ($\sim$29\,GB), while the Ticker ran entirely on the GPU.
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_state_bytes.pdf}
+\caption{Training state per weight of the Muon-trained matrices (the bars of Table~\ref{tab:bytes}). In RL the generator reads the 4-bit weights, so every master-copy method also stores them (hatched, $+0.56$ bytes per weight); the Ticker's weights are already 4-bit, so its 2.59 bytes per weight do not change.}
+\label{fig:statebytes}
+\end{figure*}
+
+Figure~\ref{fig:statebytes} breaks down the training state of each method. Table~\ref{tab:p6} measures one full-parameter training step of Qwen3.5-0.8B (752M parameters, 498M in decoder matrices) on a Tesla T4 ($2 \times 1024$ batch, packed storage: two 4-bit codes per byte, FP8 block scales, int8 carry and int8 momentum, layer-by-layer updates, activation checkpointing). The Ticker peaks at 0.318$\times$ the standard setup and 0.87$\times$ bf16-SR (0.91$\times$ in steady state). Without a fused kernel, step time is 13.5\,s versus 6.3\,s (standard) and 11.5\,s (bf16-SR). Figure~\ref{fig:t4} repeats this with fused kernels. A full-parameter step of Qwen3.5-2B also fits on the T4 at 8.34\,GiB, where the standard setup runs out of memory. At 4B (96\,GB GPU), the fp32 copy ran out of memory at every setting tried and had to offload copy and momentum to main memory ($\sim$29\,GB), while the Ticker ran entirely on the GPU.
 
 \begin{table}[!htbp]
 \centering
@@ -143,6 +150,13 @@ bf16-SR, layer-by-layer update & 3.96 & 2.40 & 0.34 & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_t4_memory_speed.pdf}
+\caption{Peak memory and step time of one full-parameter training step on a 15\,GiB Tesla T4, with fused Triton kernels (bars) and without them (circles). Fused kernels for 8-bit momentum, random rounding and 8-bit AdamW are given to bf16 training and to the Ticker alike; the Ticker also fuses its 4-bit decoding and carry update. The fused Ticker step is 7.65\,s against 12.56\,s unfused, 7.52\,s for float Muon and 7.49\,s for layer-by-layer bf16 training, at unchanged memory. At 2B the Ticker peaks at 8.34\,GiB (18.58\,s fused) and the standard setup runs out of memory. All setups were re-run together on newer software (PyTorch 2.14.1, Triton 3.8.0, transformers 5.24.1), so the unfused times differ from Table~\ref{tab:p6}. The fused kernels match the PyTorch code bit for bit (175 of 175 checks, including 15-step training runs), so no accuracy result needs re-running.}
+\label{fig:t4}
+\end{figure*}
 
 \section{Additional RL results}\label{app:rl}
 \paragraph{0.8B RL (GPTQ start vs.\ RTN start).}
