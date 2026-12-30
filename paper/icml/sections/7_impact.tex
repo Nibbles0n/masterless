@@ -1,6 +1,4 @@
-% IMPACT STATEMENT. ICML 2026 required one after the main text; it does not count towards the 8 pages. Check that
-% ICML 2027 still asks for it. 3-5 sentences.
+% IMPACT STATEMENT. ICML 2026 required one after the main text; it does not count towards the 8 pages.
+% Check that ICML 2027 still asks for it.
 \section*{Impact Statement}
-\plan{Lower memory makes full-parameter training and RL of 4-bit models cheaper and more accessible; this cuts both
-ways (wider access to fine-tuning, including misuse). No new data sets or human subjects. Compute used: see
-Appendix~\ref{app:compute}.}
+This work lowers the memory needed to train and run reinforcement learning directly on 4-bit weights, making full-parameter post-training cheaper and more accessible on smaller hardware. That has the usual double-edged effect: it widens access to open research and custom fine-tuning, while also lowering the cost of adapting models for harmful uses. The paper introduces no new datasets and involves no human subjects. Total compute used is reported in Appendix~\ref{app:compute}.

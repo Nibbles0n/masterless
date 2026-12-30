@@ -3,7 +3,7 @@
 \toprule
 method & 4-bit value + scale & carry or copy & momentum & total & with stored 4-bit weights \\
 \midrule
-\textbf{ticker (8-bit carry)} & 0.5625 & 1.0000 & 1.0312 & 2.59 & 2.59 \\
+\textbf{Ticker (8-bit carry)} & 0.5625 & 1.0000 & 1.0312 & 2.59 & 2.59 \\
 6-bit carry & 0.5625 & 0.7500 & 1.0312 & 2.34 & 2.34 \\
 4-bit carry & 0.5625 & 0.5000 & 1.0312 & 2.09 & 2.09 \\
 FP8 copy & --- & 1.0625 & 1.0312 & 2.09 & 2.66 \\
@@ -11,5 +11,5 @@ bf16 copy & --- & 2.0000 & 1.0312 & 3.03 & 3.59 \\
 fp32 copy, 8-bit momentum & --- & 4.0000 & 1.0312 & 5.03 & 5.59 \\
 fp32 copy & --- & 4.0000 & 4.0000 & 8.00 & 8.56 \\
 \bottomrule
-\multicolumn{6}{@{}p{0.97\linewidth}@{}}{\footnotesize Per weight of a trained matrix; the one fp32 scale per matrix and the gradients are not counted. A master copy makes the 4-bit weights afresh each step, so in pre-training they need not be stored (``total''); in RL the generator reads them, so they are stored (last column). Ratios to the ticker: fp32 copy 3.08$\times$ (3.30$\times$ stored); fp32 copy with 8-bit momentum 1.94$\times$ (the carry's share of the saving); bf16 copy 1.17$\times$.}
+\multicolumn{6}{@{}p{0.97\linewidth}@{}}{\footnotesize Per weight of a trained matrix; the one fp32 scale per matrix and the gradients are not counted. A master copy makes the 4-bit weights afresh each step, so in pre-training they need not be stored (``total''); in RL the generator reads them, so they are stored (last column). Ratios to the Ticker: fp32 copy 3.08$\times$ (3.30$\times$ stored); fp32 copy with 8-bit momentum 1.94$\times$ (the carry's share of the saving); bf16 copy 1.17$\times$.}
 \end{tabular}

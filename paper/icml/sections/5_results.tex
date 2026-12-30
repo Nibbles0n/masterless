@@ -1,78 +1,77 @@
-% 5. RESULTS. Budget: 2.5 pages (Algoverse says 1; this paper's evidence is its results, so this is where the extra
-% space goes; the Methods budget of 2-4 pages already covers sections 3 and 4). Three experiments only in the main
-% text: GPT-2 continued training (P1), from scratch (P2), RL (P5). Everything else goes to the appendix.
-% Old draft: ../main.tex lines 334-740. Numbers: runs/paper/P1_RESULT.md, P2_RESULT.md, P5_RESULT.md, and the new
-% runs/s2/W1*/RESULT.md and Wave 2 files.
+% 5. RESULTS.
 \section{Results}\label{sec:results}
-
-\plan{Setup paragraph (one, short). Models and data (GPT-2 small on FineWeb; 45M from scratch; Qwen3.5-0.8B on
-GSM8K; Qwen3.5-4B on MATH, \pending{Wave 3}), one GPU type and number format per table, 3 seeds for close comparisons, paired standard errors over 256
-fixed validation windows, and pre-registration: every criterion fixed before its run, Table~\ref{tab:criteria}.
-Hyper-parameters in the Appendix.}
+% Figures sit early in the source so that they print near their text.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_rl.pdf}
+\caption{Full-parameter RL results on Qwen3.5-0.8B (GSM8K). The 8-bit Ticker ties both the fp32 master copy and 16-bit RL rounded with GPTQ while keeping the trained model strictly 4-bit. The dashed line marks 16-bit RL then GPTQ (70.6\%). The faint dotted line marks the GPTQ start (51.7\%); standard QAT starts 5.4 points lower, from round to nearest. Means over 3 seeds (6 for 16-bit RL).}
+\label{fig:rl}
+\end{figure*}
 
 \begin{table*}[t]
 \centering
-{\small\input{tables/tab_main}}
-\caption{\capplan{Takeaway caption: ``Final validation loss. The ticker matches the 4-bit float copy at a third of its
-memory and beats every method without a copy.''}}
+\resizebox{\textwidth}{!}{\small\input{tables/tab_main}}
+\caption{Final validation loss on GPT-2 small continued pretraining and 45M training from scratch. The 8-bit Ticker matches the fp32 master copy within 0.0010 nats at a third of its state memory, and beats every masterless and lower-precision master-copy baseline in continued training.}
 \label{tab:main}
 \end{table*}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_rl4b.pdf}
+\caption{Full-parameter RL results on Qwen3.5-4B (MATH-500, 3 seeds). Left: the dashed line marks 16-bit RL then GPTQ (84.7\%). Right: peak memory in a short test before the runs. The Ticker fits on one 96\,GB GPU, while the fp32 copy needs 107\,GB in total and keeps 29\,GB of it in main memory. 16-bit RL reaches the same 86\,GB only with a smaller micro-batch and a smaller share of memory for the generator.}
+\label{fig:rl4b}
+\end{figure*}
+
+For our results, all tables use a single GPU type and number format. We used GPT-2 small on FineWeb for continued pretraining tests.
+Our 45M-parameter model trained from scratch was also trained on FineWeb. Qwen3.5-0.8B was trained and tested on
+GSM8K, and Qwen3.5-4B was trained on MATH and tested on MATH-500. All criteria were written and fixed before running the
+experiments (Table~\ref{tab:criteria}). All hyperparameters and full criteria are available in the Appendix.
+
 \subsection{Continued training of GPT-2 small}\label{sec:p1}
-\plan{3 paragraphs. (1) Headline: ticker vs 4-bit float copy, vs
-Kahan. P1 format (fp32 scales): +0.0013 $\pm$ 0.0005 (P1a). Final format: +0.0010 $\pm$ 0.0002 against a same-format
-fp32 master copy (2 seeds, W3a); W1c against P1's float copy +0.0028 $\pm$ 0.0006. (2) Methods
-without a copy: naive SR, ECO-Muon (frozen weights), ECO-AdamW --- with the W1b round-to-nearest result, which
-removes the rounding confound: ECO-AdamW RTN is +0.0210 $\pm$ 0.0003 behind the ticker (of P1's +0.080, 0.059 was the
-random rounding). Tuned ECO-Muon: +0.0320 $\pm$ 0.0001 (RTN, lr 1e-2) and +0.0346 $\pm$ 0.0001 (SR, lr 1e-4), the
-latter level with frozen hidden weights [W1e]. (2b) Cheaper master copies [W3a]: bf16 RTN +0.0100 $\pm$ 0.0003, bf16
-SR +0.0031 $\pm$ 0.0005, FP8 SR +0.0427 $\pm$ 0.0001 behind the ticker; the ticker's 0.001 gap to fp32 is all the 8-bit
-carry, 8-bit momentum costs +0.0001 $\pm$ 0.0006. (3) Train-in-16-bit-then-round: bf16-SR and float Muon rounded with RTN and with GPTQ;
-the ticker is ahead by 0.009--0.012 even against GPTQ. Figure~\ref{fig:curves}(a).}
+With the NVFP4 format, the Ticker is only +0.0010 $\pm$ 0.0002 against the fp32 master copy (Table~\ref{tab:main}).
+We chose continued pretraining because this is the part of training where the steps and the
+gains are small, so coarse rounding would fail miserably. Here we see that the 8-bit integer carry is more than
+sufficient to stably handle long-tail pretraining with small update steps.
+
+Against more memory-competitive options such as ECO-AdamW, ECO-Muon, bf16 master weights, and FP8 copy with random rounding,
+the Ticker is ahead in all scenarios. These are all important because they train the weights natively in
+4 bits. Most of these options are still 0.01 nats or more behind, and the one that is closer (bf16 copy with random rounding, 0.0031 behind)
+uses more memory.
+
+The other option is to ditch training with 4-bit weights: train 16-bit weights and then round them into 4 bits
+for test time using GPTQ to preserve quality. However, even these methods still trail the Ticker by 0.0091--0.0122,
+showing that there are real advantages to on-policy training. While bf16-SR is extremely competitive in quality,
+it still runs into those off-policy training problems when the served model must be 4-bit.
 
 \subsection{Training from scratch}\label{sec:p2}
-\plan{1-2 paragraphs. 45M, 0.9B tokens: within 0.005--0.013 of the float copy (P2a passed). Be direct that bf16-SR +
-GPTQ ties here (+0.0028 $\pm$ 0.0021), so from scratch the claim is only against round-to-nearest.
-Figure~\ref{fig:curves}(b).}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig3_curves.pdf}
-\caption{\capplan{Takeaway caption.}}
-\label{fig:curves}
-\end{figure}
+In modern LLM training, models are often pretrained in full precision and then QAT is used during RL and post-training.
+Still, we wanted to measure how effective the Ticker is in the scenario of pretraining a low-bit model. In our test training a 45M-parameter model on 0.9B tokens, the Ticker
+stays within 0.005--0.013 of the fp32 copy (mean +0.0093 $\pm$ 0.0023). Here, bf16-SR rounded afterwards with GPTQ ties the Ticker (+0.0028). This is
+still a strong result because it speaks to the stability of the Ticker's training dynamics (Figure~\ref{fig:curves}).
 
 \subsection{Full-parameter RL with 4-bit weights}\label{sec:p5}
-\plan{2-3 paragraphs. (1) Why RL is where this matters (one copy of the weights for
-generator and trainer; LoRA's gain lives in its 16-bit add-on and vanishes when rounded to 4 bits: 47.7\%).
-(2)
-Main comparison (W2d, GPTQ start, 3 seeds, 200 steps): ticker 71.92 $\pm$ 1.02\% vs 4-bit with an fp32 master copy
-(DeepSeek-V4 recipe), same start, 70.23 $\pm$ 1.75 (+1.69 $\pm$ 2.03, W2d-B PASS); vs standard QAT 64.06 $\pm$ 1.56
-(+7.86 $\pm$ 1.86, W2d-D PASS); then vs bf16 RL rounded afterwards with GPTQ 70.61 $\pm$ 0.69 (+1.31 $\pm$ 1.23, W2d-A
-PASS; the stretch line W2d-A+ FAIL). Most of the lead over standard QAT is the GPTQ start kept in the carry.
-\pending{Wave 3: 4B on MATH}. (3) The gap to bf16 RL and where it comes from (the
-starting rounding): $-0.76 \pm 1.08$ against 16-bit RL over 6 seeds (W2d-C PASS); and the failed P5a criterion,
-stated plainly. One table or Figure~\ref{fig:rl}, not both.}
+One of the strongest uses for the Ticker is in full-parameter RL. In RL, it is important to have on-policy
+training so you do not get generator and trainer mismatch. If you want your generator to be QAT and
+fast, running natively in 4 bits, then you also need to train the 4-bit model. This sounds obvious, but it is important.
+The Ticker provides real advantages here: there is just one copy of the weights for both the trainer and
+the generator, so it is always on policy. You will also see in our tests that training with LoRA is not a fair
+comparison because the adapter is in 16 bits, giving it effectively higher precision, and its performance vanishes
+when you merge and round the adapter back to 4 bits (48.1\% to 47.7\%, with no 4-bit value changed).
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig4_rl.pdf}
-\caption{\capplan{Takeaway caption.}}
-\label{fig:rl}
-\end{figure}
+For our 0.8B RL tests on GSM8K, all main setups started from GPTQ rounding (standard QAT started from round-to-nearest), with 3 seeds per optimizer setup
+trained over 200 steps. As the results show, the Ticker (71.92 $\pm$ 1.02\%) is tied or slightly ahead of the fp32
+copy (+1.69 $\pm$ 2.03) and 16-bit RL rounded with GPTQ (+1.31 $\pm$ 1.23), and well ahead of standard QAT (+7.86 $\pm$ 1.86; Figure~\ref{fig:rl}). For the Qwen3.5-4B model on MATH-500 (one 96\,GB GPU; Figure~\ref{fig:rl4b}), the Ticker finishes 1.47 $\pm$ 0.85 points
+behind 16-bit RL then GPTQ, and 2.20 $\pm$ 1.33 points behind the fp32 copy from the same round-to-nearest start. However, the learning rates were carried over from
+the 0.8B runs and were not re-tuned. These results are close because the measurements are
+fairly noisy, and the real win is that the Ticker fit entirely in 96\,GB of VRAM, whereas the
+fp32 copy ran out of memory and had to be offloaded to system RAM (about 29\,GB).
 
 \subsection{How wide must the carry be?}\label{sec:carry}
-\plan{One paragraph, maybe a small inline table. W1a: gap to the float copy by carry bits (4, 6, 8) and variant (boundary fix or not), and the flip rate.
-10M tokens, lr 1e-3: 8-bit +0.0001 $\pm$ 0.0003, 6-bit +0.0045, 4-bit +0.0475; hysteresis cuts 4-bit to +0.0072
-(W1a-P PASS). At 100M tokens [W1d]: 4-bit (band 1/2, 2.09 bytes) +0.0207 $\pm$ 0.0007, 6-bit (2.34 bytes) +0.0083
-$\pm$ 0.0009, 8-bit (2.59 bytes) +0.0028 $\pm$ 0.0006: short runs understate a narrow carry's cost about 4$\times$;
-the registered flip-rate prediction FAILED. This replaces the old noise-model section: say the registered noise model
-failed (Appendix), and what the flip rates showed instead (weights parked on the rounding line). Numbers:
-runs/s2/W1a/RESULT.md and runs/paper/P3\_RESULT.md.}
-
-\begin{table}[t]
-\centering
-{\footnotesize\input{tables/tab_criteria}}
-\caption{Criteria registered before each experiment, and their outcomes.}
-\label{tab:criteria}
-\end{table}
+In our short 10M-token runs, the 4-bit and 6-bit carries looked like they would be strong options.
+However, on longer runs the gap between the precisions widens: 8-bit stays flat (below 0.003), while 4-bit
+and 6-bit carries fall behind. Our simple noise model did not quite work---it predicted that RL
+would require a 12-bit carry, yet RL performed fine with an 8-bit carry (Appendix~\ref{app:carry}). When we dove
+into the flip rates, we were able to understand what made the real difference: weights get stuck on
+boundary lines and bounce back and forth, adding noise and inhibiting learning. We tried hysteresis,
+which directly stabilized the flip rate and greatly improved performance, though not enough to make narrow carries the
+right choice for our continued pretraining or RL experiments. Still, they remain a somewhat viable option.

@@ -1,10 +1,10 @@
 % made by paper/icml/make_figures.py from the run JSONs; do not edit by hand
 \begin{tabular}{@{}lrccc@{}}
 \toprule
-method & bytes/weight & final loss & minus ticker & seeds \\
+method & bytes/weight & final loss & minus Ticker & seeds \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{GPT-2 small, continued training, 100M tokens; P1's format (fp32 block scales)}} \\
-\textbf{ticker (8-bit carry)} & 2.78 & 3.2888 $\pm$ 0.0002 & --- & 3 \\
+\textbf{Ticker (8-bit carry)} & 2.78 & 3.2888 $\pm$ 0.0002 & --- & 3 \\
 4-bit + fp32 copy, Muon & 8.00 & 3.2875 $\pm$ 0.0006 & $-$0.0013 $\pm$ 0.0005 & 3 \\
 4-bit + fp32 copy, AdamW & 12.00 & 3.2848 $\pm$ 0.0006 & $-$0.0040 $\pm$ 0.0003 & 3 \\
 Kahan (exact fp32 carry) & 5.78 & 3.2872 & $-$0.0012$^\dagger$ & 1 \\
@@ -22,7 +22,7 @@ fp32 Muon, rounded with GPTQ & 8.00 & 3.2975 & +0.0091$^\dagger$ & 1 \\
 \quad\textcolor{gray}{control: 4-bit matrices never trained} & \textcolor{gray}{---} & \textcolor{gray}{3.3232} & \textcolor{gray}{control} & \textcolor{gray}{1} \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{GPT-2 small, the same, final format (FP8 block scales): QAT with cheaper master copies}} \\
-\textbf{ticker (8-bit carry)} & 2.59 & 3.2903 $\pm$ 0.0005 & --- & 3 \\
+\textbf{Ticker (8-bit carry)} & 2.59 & 3.2903 $\pm$ 0.0005 & --- & 3 \\
 fp32 copy & 8.00 & 3.2891 $\pm$ 0.0006 & $-$0.0010 $\pm$ 0.0002$^\dagger$ & 2 \\
 fp32 copy, 8-bit momentum & 5.03 & 3.2892 $\pm$ 0.0012 & $-$0.0010 $\pm$ 0.0004$^\dagger$ & 2 \\
 bf16 copy, random rounding & 3.03 & 3.2934 $\pm$ 0.0008 & +0.0031 $\pm$ 0.0005 & 3 \\
@@ -32,11 +32,11 @@ FP8 copy, random rounding & 2.09 & 3.3330 $\pm$ 0.0005 & +0.0427 $\pm$ 0.0001 & 
 4-bit carry, hysteresis & 2.09 & 3.3082 $\pm$ 0.0005 & +0.0178 $\pm$ 0.0001 & 3 \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{45M model from scratch, 0.9B tokens (fp32 block scales)}} \\
-\textbf{ticker (8-bit carry)} & 2.78 & 3.9195 $\pm$ 0.0039 & --- & 3 \\
+\textbf{Ticker (8-bit carry)} & 2.78 & 3.9195 $\pm$ 0.0039 & --- & 3 \\
 4-bit + fp32 copy, Muon & 8.00 & 3.9102 $\pm$ 0.0016 & $-$0.0093 $\pm$ 0.0023 & 3 \\
 bf16-SR, rounded to nearest & 3.03 & 5.0515 & +1.1388$^\dagger$ & 1 \\
 bf16-SR, rounded with GPTQ & 3.03 & 3.9155 & +0.0028$^\dagger$ & 1 \\
 \quad\textcolor{gray}{bf16-SR, scored in bf16} & \textcolor{gray}{3.03} & \textcolor{gray}{3.8894} & \textcolor{gray}{16-bit model} & \textcolor{gray}{1} \\
 \bottomrule
-\multicolumn{5}{@{}l}{\footnotesize $^\dagger$ fewer seeds than the ticker: the difference is paired with the ticker's runs of the same seeds, not taken from the ticker's mean shown above.} \\
+\multicolumn{5}{@{}l}{\footnotesize $^\dagger$ fewer seeds than the Ticker: the difference is paired with the Ticker's runs of the same seeds, not taken from the Ticker's mean shown above.} \\
 \end{tabular}

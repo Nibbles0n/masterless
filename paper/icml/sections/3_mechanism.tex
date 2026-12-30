@@ -3,27 +3,35 @@
 % Old draft: ../main.tex lines 190-303 (Proposition 1 at line 219, proof in the appendix at line 888, Figure and
 % Table M). Numbers: runs/paper/M_RESULT.md.
 \section{Why error feedback fails with Muon}\label{sec:mechanism}
-For SGD and AdamW error feedback works because the optimizers step is linear so the signal that is added comes back. ECO by \citet{nikdan2026eco} adds the rounding error into the momentum so later steps updates can account for it. With MUON \citep{jordan2024muon}, Newton--Schulz isolates the polar factor $Q$ from the matrix $G = PQ^T$. This pushes non-zero singular values towards $1$. As a result, the update's magnitude does not follow the momentum's; orthogonalization flattens the spectrum, raising small singular values and lowering large ones, to about $1$. This warps the rounding error and treats it as if it were a full gradient direction.
-
-
-
-\plan{Paragraph 2 + Proposition~\ref{prop:polar} (first-order response of the polar factor to a small added error). Say
-in words what it means before and after the maths: an injected error is filtered by the singular-value gaps, loses its
-size, and is spread over other directions. Proof in Appendix~\ref{app:proof}.}
-
-\begin{proposition}[First-order response of the polar factor]\label{prop:polar}
-\plan{Copy from the old draft, line 219.}
-\end{proposition}
-
-\plan{Paragraph 3 (measurement, no training). Pretrained GPT-2 small, real gradients, the real 4-bit rounding leftover
-added to the momentum. Cosine 0.65--0.77, and at ECO's injection size 4.6\% of the error arrives. Compare with SGD and
-Adam, where it arrives whole. Figure~\ref{fig:mechanism}. End with the bridge: so the error must not go through
-Newton--Schulz; the ticker keeps it beside the weight.}
-
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig2_mechanism.pdf}
-\caption{\capplan{Takeaway caption, e.g. ``Muon passes on only a few percent of an error injected at ECO's size; SGD and
-Adam pass it on whole.'' Claude will redraw this at one-column size.}}
+\caption{Muon passes on only 4.6\% of an error injected at ECO's size, while SGD-momentum and Adam pass it on whole. Left: size and direction of the error $r$ that arrives in the update; distance from the origin is on a log scale. Right: angle between Muon's step with and without the injected error. Small dots are single weight matrices, large dots are means. The Ticker's markers follow by design and are not measured: $r$ never enters Newton--Schulz.}
 \label{fig:mechanism}
-\end{figure}
+\end{figure*}
+
+For SGD and AdamW, error feedback works because the optimizer's step is linear, so the signal added to the momentum comes back in future updates.
+ECO \citep{nikdan2026eco} adds the rounding error into the momentum so later updates can account for it.
+With Muon \citep{jordan2024muon}, Newton--Schulz approximates the polar factor $\polar(U) = PQ^\top$ from the singular value decomposition $U = P\Sigma Q^\top$, pushing non-zero singular values toward $1$.
+As a result, the update's magnitude does not follow the momentum's; orthogonalization flattens the spectrum,
+raising small singular values and lowering large ones to about $1$. This warps the rounding error and treats it as if it were a full gradient direction.
+
+\begin{proposition}[First-order response of the polar factor]\label{prop:polar}
+Let $U \in \mathbb{R}^{m \times n}$ with $m \le n$ have full rank and thin singular value decomposition $U = P\Sigma Q^\top$, where $P$ is $m \times m$ orthogonal, $Q^\top Q = I_m$, and $\Sigma = \mathrm{diag}(\sigma_1, \dots, \sigma_m)$ with $\sigma_i > 0$. For a perturbation $\delta$, let $\tilde{\delta} = P^\top \delta Q$. Then
+\begin{equation}\label{eq:polar-pert}
+\begin{aligned}
+\polar(U + \delta) &= PQ^\top + PKQ^\top \\
+&\quad + P\Sigma^{-1}P^\top \delta (I - QQ^\top) + O(\norm{\delta}^2),
+\end{aligned}
+\end{equation}
+where $K_{ij} = (\tilde{\delta}_{ij} - \tilde{\delta}_{ji})/(\sigma_i + \sigma_j)$.
+In particular, the symmetric part of $\tilde{\delta}$ has no first-order effect, and the antisymmetric part is divided by $\sigma_i + \sigma_j$.
+\end{proposition}
+
+The proof is in Appendix~\ref{app:proof}; the formula is a form of the standard perturbation result for the polar decomposition \citep[Ch.~8]{higham2008functions}.
+
+We measured these effects on GPT-2 small to see the real impact (Figure~\ref{fig:mechanism}). We took real 4-bit rounding leftovers and
+added them to the momentum, then measured what survived in the next update step. The cosine was 0.65--0.77 and
+only 4.6\% of the error actually arrives in the update (0.046 $\pm$ 0.002 at ECO's injection size). On the other hand, with SGD-momentum and Adam under ECO's rule, the entire update arrives whole.
+This means the error can't go through Newton--Schulz orthogonalization---it needs to live beside the weights.
+

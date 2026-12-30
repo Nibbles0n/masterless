@@ -1,28 +1,15 @@
-% 2. RELATED WORK. Budget: 0.75 page (Algoverse says 1; ICML papers usually spend 0.5-0.75 in the main text and can
-% put a longer version in the appendix). Write it SECOND: it does not depend on new results.
-% Old draft: ../main.tex lines 769-828. The table in ../../PAPER_PLAN.md section 7 lists every paper and how we differ.
+% 2. RELATED WORK. Budget: 0.75 page. Drafted in a plain, direct voice; tweak anything that doesn't sound like you.
 % Before submission: search again for papers from Dec 2026 - Jan 2027 on masterless / FP4 / Muon quantization.
 \section{Related work}\label{sec:related}
 
-\plan{Four paragraphs, each opening with a bold run-in title (\textbackslash paragraph\{...\}). Each paragraph
-ends by saying how this paper differs. Never just list papers.}
+\paragraph{Low-bit training with a master copy.}
+The standard way to train a 4-bit model is still to keep a 16- or 32-bit copy of the weights and re-round them on every step. That includes quantization-aware training with straight-through estimators, NVFP4 and MXFP4 formats \citep{nvidia2025nvfp4,rouhani2023mx}, and Full-Stack FP4, which pretrains with 4-bit projections, optimizers, and attention while keeping bf16 master weights \citep{ding2026fullstackfp4}. DeepSeek-V4 uses the same idea for its MXFP4 expert weights in post-training, including RL \citep{deepseek2026v4}. The difference here is simple: all of those keep a full-precision copy of each weight, and we remove it.
 
-\plan{\textbf{Low-bit training with a master copy.} Quantization-aware training with a straight-through estimator;
-FP4 training (Full-Stack FP4: ding2026fullstackfp4); NVFP4/MX formats; DeepSeek-V4's FP4 post-training with fp32
-master weights. Difference: all keep a 16- or 32-bit copy; we remove it.}
+\paragraph{Training without a master copy.}
+A few lines of work try to avoid a separate fp32 copy. Stochastic rounding goes back to \citet{gupta2015limited} \citep[surveyed by][]{croci2022sr}, and \citet{zamirai2020bf16} show that pure bf16 training can match fp32 with stochastic rounding or Kahan summation \citep{kahan1965}. Collage \citep{yu2024collage} splits weights across low-precision components, and FlashOptim \citep{gonzalezortiz2026flashoptim} trims optimizer memory while still holding a bf16-level master weight. For binary networks, Bop \citep{helwegen2019bop} drops latent weights altogether. Error feedback itself---carrying a compression leftover into later steps---comes from gradient compression \citep{seide2014onebit,karimireddy2019efsgd}. Closer to us, ECO \citep{nikdan2026eco} injects each step's weight rounding error back into the momentum for SGD and Adam, and Error Diffusion \citep{bonin2026errordiffusion} is the closest precursor: it replaces a binary model's latent weight with a 2--8-bit stochastically rounded residual buffer that flips the weight when it crosses a threshold. Our method is the multi-level version of that idea for 4-bit grids with block scales, storing the carry in units of each weight's own gap. We also show why momentum-based error feedback breaks under Muon, and test at 124M continued pretraining and full-parameter RL at 0.8B and 4B.
 
-\plan{\textbf{Training without a master copy.} Stochastic rounding (gupta2015limited, croci2022sr); bf16 with SR or
-Kahan summation (zamirai2020bf16, yu2024collage); FlashOptim (gonzalezortiz2026flashoptim); latent-free binary
-optimizers (helwegen2019bop); ECO (nikdan2026eco); Error Diffusion (bonin2026errordiffusion) --- be precise and
-generous here: it is the closest work. Error feedback in gradient compression (seide2014onebit, karimireddy2019efsgd)
-is the general idea of carrying an error forward. Difference: Muon, multi-level 4-bit grids with block scales, the
-carry in units of each weight's own gap, scale (124M, 0.8B), RL.}
+\paragraph{Muon and compressed optimizer state.}
+Muon \citep{jordan2024muon} orthogonalizes each matrix's momentum with Newton--Schulz, and \citet{liu2025moonlight} scale it to LLMs. MuonQ \citep{su2026muonq} and 4-bit Muon with GRASP \citep{wu2026grasp} both compress Muon's momentum state to 4 bits and note that orthogonalization amplifies quantization error inside the momentum, though they still keep full-precision weights. Our mechanism is the flip side: when you try to inject a weight-rounding error into the momentum, orthogonalization reshapes it so it does not come out intact. Instead of compressing the optimizer state further while keeping float weights, we put the weights themselves in 4 bits with no master copy.
 
-\plan{\textbf{Muon and compressed optimizer state.} Muon (jordan2024muon, liu2025moonlight); MuonQ (su2026muonq) and
-4-bit Muon with GRASP (wu2026grasp) shrink the momentum but keep full-precision weights. Difference: we shrink the
-weights and remove the copy; MuonQ's observation that SR hurts Muon fits our mechanism.}
-
-\plan{\textbf{Quantized RL.} QLoRA/LoRA (dettmers2023qlora, hu2022lora), QeRL (huang2025qerl): frozen 4-bit model +
-16-bit adapter; Scale-QLoRA (li2026scaleqlora): merging an adapter into 4 bits can erase its gain (we measure exactly
-this: rounded LoRA changes no 4-bit value); generator--trainer mismatch (liu2025flashrl, yao2025offpolicy).
-Difference: our trained model is only 4-bit values.}
+\paragraph{Quantized RL.}
+In RL, QLoRA \citep{dettmers2023qlora} and QeRL \citep{huang2025qerl} freeze a 4-bit base model and train a 16-bit LoRA adapter \citep{hu2022lora}. That saves memory during training, but the learned update lives in the 16-bit adapter; merging it back into 4 bits can erase it, as Scale-QLoRA \citep{li2026scaleqlora} highlights (and as we also see: rounded LoRA changes no 4-bit value in our 0.8B runs). Separately, running a quantized rollout generator against a full-precision trainer creates off-policy mismatch that systems like FlashRL correct with truncated importance sampling \citep{liu2025flashrl,yao2025offpolicy}. Here, the trained model itself is only 4-bit values, so there is no adapter to merge and no rounding mismatch between the weights being served and trained.

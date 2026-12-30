@@ -53,6 +53,12 @@
 \DeclareRobustCommand{\capplan}[1]{\ifplans\textcolor{gray!70!black}{\sffamily [PLAN: #1]}\fi}
 \newcommand{\pending}[1]{\textcolor{red!70!black}{\textbf{[#1]}}}   % a number we do not have yet
 
+% Let two full-width figures or tables share the top of a page, so floats print near their text.
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setcounter{dbltopnumber}{3}
+
 \icmltitlerunning{Masterless Muon: 4-bit Weights Without a Full-Precision Copy}
 
 \begin{document}

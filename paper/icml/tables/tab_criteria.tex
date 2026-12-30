@@ -3,46 +3,46 @@
 \toprule
 & criterion & result & outcome \\
 \midrule
-P1a & ticker $\le$ fp32 copy (Muon) $+0.03$, each seed & +0.0011, +0.0006, +0.0023 & met \\
-P1b & ticker at least 0.02 below naive rounding and ECO-Muon & 0.160, 0.037 & met \\
-P1c & ticker below bf16-SR rounded to 4 bits after training, each seed & 0.046, 0.049, 0.043 & met \\
-P1d & ticker within 0.01 of the exact fp32 carry & +0.0012 & met \\
-P1e & ticker below ECO-AdamW by $>$2 s.e., each seed & 0.079, 0.080, 0.080 & met \\
-P2a & ticker $\le$ fp32 copy $+0.03$, each seed & +0.0049, +0.0128, +0.0101 & met \\
-P2c & ticker below bf16-SR rounded to 4 bits by $>$2 s.d. of the ticker's seeds & 1.132 (need 0.013) & met \\
-GPTQ & every 16-bit model rounded with GPTQ above the ticker by $>$2 s.e. & P1 +0.0091, +0.0122; P2 +0.0028 & \textbf{not met} \\
+P1a & Ticker $\le$ fp32 copy (Muon) $+0.03$, each seed & +0.0011, +0.0006, +0.0023 & met \\
+P1b & Ticker at least 0.02 below naive rounding and ECO-Muon & 0.160, 0.037 & met \\
+P1c & Ticker below bf16-SR rounded to 4 bits after training, each seed & 0.046, 0.049, 0.043 & met \\
+P1d & Ticker within 0.01 of the exact fp32 carry & +0.0012 & met \\
+P1e & Ticker below ECO-AdamW by $>$2 s.e., each seed & 0.079, 0.080, 0.080 & met \\
+P2a & Ticker $\le$ fp32 copy $+0.03$, each seed & +0.0049, +0.0128, +0.0101 & met \\
+P2c & Ticker below bf16-SR rounded to 4 bits by $>$2 s.d. of the Ticker's seeds & 1.132 (need 0.013) & met \\
+GPTQ & every 16-bit model rounded with GPTQ above the Ticker by $>$2 s.e. & P1 +0.0091, +0.0122; P2 +0.0028 & \textbf{not met} \\
 P3a & rank correlation of the noise model with the gap $\ge 0.8$ & 0.795 & \textbf{not met} \\
 P3b & noise model predicts the smallest working carry & 12 bits predicted, 6 worked & \textbf{not met} \\
 P3c & prediction, written before any RL run: the carry RL needs & 12 bits; RL ran 8 bits and trained (P5b, P5d) & \textbf{not borne out} \\
 W1a-P & 4-bit hysteresis carry at most half the plain carry's gap & 15\%, 10\% & met \\
 W1d-P & 4- and 6-bit carries $\le$ fp32 copy $+0.03$, each seed & 4-bit +0.0207, 6-bit +0.0083 & met \\
-W1b & ticker below round-to-nearest ECO-AdamW by $>$2 s.e., each seed & 0.022, 0.021, 0.021 & met \\
+W1b & Ticker below round-to-nearest ECO-AdamW by $>$2 s.e., each seed & 0.022, 0.021, 0.021 & met \\
 W1c & final format $\le$ fp32 copy $+0.03$, each seed & +0.0021, +0.0023, +0.0041 & met \\
 W1d-T & a 4- or 6-bit carry within 0.010 of the fp32 copy & 4-bit +0.0207, 6-bit +0.0083 & 6-bit met, \textbf{4-bit not met} \\
-W1e-A/B & ticker below tuned ECO-Muon (both roundings), each seed & 0.032, 0.035 & met \\
-W1e-F & ECO-Muon (nearest) closer to never-trained 4-bit matrices than to the ticker & $-$0.0028 vs +0.0320 & met \\
-W3a-B/F & ticker below bf16 (nearest) and FP8 master copies, each seed & 0.0100, 0.0427 & met \\
-W3a-S & mean (ticker $-$ bf16 copy, random rounding) $\le +0.005$ & $-$0.0031 & met \\
-M1-a/b/c & side test: masking the update helps the ticker (three lines) & the mask helped the fp32 copy only & \textbf{not met} \\
-P5a & RL: ticker $-$ 16-bit RL, 95\% lower end above $-4$ points & $-$3.7 [$-$5.2, $-$2.2] & \textbf{not met} \\
-P5b & RL: the ticker gains $\ge 5$ points over its 4-bit start, 95\% interval above 0 & +20.4 [+18.0, +22.9] & met \\
-P5d & RL: ticker $-$ fp32 master copy, 95\% lower end above $-3$ & +2.0 [+0.5, +3.6] & met \\
+W1e-A/B & Ticker below tuned ECO-Muon (both roundings), each seed & 0.032, 0.035 & met \\
+W1e-F & ECO-Muon (nearest) closer to never-trained 4-bit matrices than to the Ticker & $-$0.0028 vs +0.0320 & met \\
+W3a-B/F & Ticker below bf16 (nearest) and FP8 master copies, each seed & 0.0100, 0.0427 & met \\
+W3a-S & mean (Ticker $-$ bf16 copy, random rounding) $\le +0.005$ & $-$0.0031 & met \\
+M1-a/b/c & side test: masking the update helps the Ticker (three lines) & the mask helped the fp32 copy only & \textbf{not met} \\
+P5a & RL: Ticker $-$ 16-bit RL, 95\% lower end above $-4$ points & $-$3.7 [$-$5.2, $-$2.2] & \textbf{not met} \\
+P5b & RL: the Ticker gains $\ge 5$ points over its 4-bit start, 95\% interval above 0 & +20.4 [+18.0, +22.9] & met \\
+P5d & RL: Ticker $-$ fp32 master copy, 95\% lower end above $-3$ & +2.0 [+0.5, +3.6] & met \\
 W2-G & gate: 16-bit RL repeats P5 within 2 points & wave stopped; W2-A to C not run & \textbf{not met} \\
 W2b-A/A+/C & RL, GPTQ start, first try (1 seed; the 4-bit arms froze) & W2b-B undecided & \textbf{not met} \\
 W2c-G & gate: 4-bit values move in a 3-step test & wave stopped; W2c-A to D not run & \textbf{not met} \\
 W2d-G & gate: start and settings as planned, values move &  & met \\
-W2d-A & RL, GPTQ start: ticker $-$ 16-bit RL + GPTQ, mean $-$ 2 s.e. above $-2$ & +1.31 $\pm$ 1.23 & met \\
+W2d-A & RL, GPTQ start: Ticker $-$ 16-bit RL + GPTQ, mean $-$ 2 s.e. above $-2$ & +1.31 $\pm$ 1.23 & met \\
 W2d-A+ & the same, above 0 (stretch) & +1.31 $\pm$ 1.23 & \textbf{not met} \\
-W2d-B & ticker $-$ fp32 master copy, above $-3$ & +1.69 $\pm$ 2.03 & met \\
-W2d-C & ticker $-$ 16-bit RL (6 seeds), above $-4$ & $-$0.76 $\pm$ 1.08 & met \\
-W2d-D & ticker $-$ standard QAT, above 0 & +7.86 $\pm$ 1.86 & met \\
-W3-A & 4B, MATH, round-to-nearest start: ticker $-$ 16-bit RL + GPTQ, mean $-$ 2 s.e. above $-2$ & $-$3.00 $\pm$ 0.69 & \textbf{not met} \\
-W3-B & 4B: ticker $-$ fp32 master copy (same start), above $-3$ & $-$2.20 $\pm$ 1.33 & \textbf{not met} \\
-W3-C & 4B: ticker $-$ 16-bit RL, above $-4$ & $-$3.07 $\pm$ 0.75 & \textbf{not met} \\
+W2d-B & Ticker $-$ fp32 master copy, above $-3$ & +1.69 $\pm$ 2.03 & met \\
+W2d-C & Ticker $-$ 16-bit RL (6 seeds), above $-4$ & $-$0.76 $\pm$ 1.08 & met \\
+W2d-D & Ticker $-$ standard QAT, above 0 & +7.86 $\pm$ 1.86 & met \\
+W3-A & 4B, MATH, round-to-nearest start: Ticker $-$ 16-bit RL + GPTQ, mean $-$ 2 s.e. above $-2$ & $-$3.00 $\pm$ 0.69 & \textbf{not met} \\
+W3-B & 4B: Ticker $-$ fp32 master copy (same start), above $-3$ & $-$2.20 $\pm$ 1.33 & \textbf{not met} \\
+W3-C & 4B: Ticker $-$ 16-bit RL, above $-4$ & $-$3.07 $\pm$ 0.75 & \textbf{not met} \\
 W3k, W3t, W3u, W3s & 4B setup checks: generator loads and matches the trainer, runs, fits, time & W3k speed (1.3$\times$) not met; W3s memory and fit not met, then met in W3s2; W3u partly not run & mixed \\
-W3g-A & 4B, GPTQ start: ticker $-$ 16-bit RL + GPTQ, above $-2$ & $-$1.47 $\pm$ 0.85 & \textbf{not met} \\
-W3g-C & 4B, GPTQ start: ticker $-$ 16-bit RL, above $-4$ & $-$1.53 $\pm$ 0.79 & met \\
-W3g-S & 4B: ticker from GPTQ $-$ ticker from round to nearest, above 0 & +1.53 $\pm$ 1.52 & \textbf{not met} \\
-P6a & ticker's peak memory $\le 0.35\times$ the standard setup's & 0.318 & met \\
+W3g-A & 4B, GPTQ start: Ticker $-$ 16-bit RL + GPTQ, above $-2$ & $-$1.47 $\pm$ 0.85 & \textbf{not met} \\
+W3g-C & 4B, GPTQ start: Ticker $-$ 16-bit RL, above $-4$ & $-$1.53 $\pm$ 0.79 & met \\
+W3g-S & 4B: Ticker from GPTQ $-$ Ticker from round to nearest, above 0 & +1.53 $\pm$ 1.52 & \textbf{not met} \\
+P6a & Ticker's peak memory $\le 0.35\times$ the standard setup's & 0.318 & met \\
 \bottomrule
 \end{tabular}

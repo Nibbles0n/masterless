@@ -1,56 +1,67 @@
-% 4. METHOD (Algoverse "Methods", part 1 of 2). Budget: 1.25-1.5 pages. Write it FIRST: you know it best and it
-% barely depends on new results (only the carry variant and the scale format come from Wave 1).
-% Old draft: ../main.tex lines 117-188 (format, ticker equations, 8-bit momentum, memory table). The equations can be
-% reused as they are; update them if Wave 1 changes the carry (odd levels or hysteresis) or the scales (FP8).
+% 4. METHOD.
 \section{Method}\label{sec:method}
 
 \subsection{The 4-bit format}
+The 4-bit format we use for this paper is NVFP4. Each weight has 15 possible values stored using the E2M1 format (Equation~\eqref{eq:e2m1}).
+Weights are split into blocks of 16 across the input axis, and each block has an FP8 (E4M3) scale. Each matrix
+also has one fp32 scale. In some earlier tests we used fp32 block scales; switching to FP8 costs about 0.001 nats for all
+methods, and matches the true NVFP4 format. Only 2D matrices inside the transformer blocks are in this format
+and trained by Muon. All other parts of the model (embeddings, norms, biases) stay in fp32 with AdamW as their optimizer.
+For these experiments we use $\RTN$, which rounds a value to the nearest value on the NVFP4 grid.
+The grid has spacings $g_+$ and $g_-$, where the gap to the next value is always $0.5$, $1$, or $2$ times the block scale.
 
-\plan{One paragraph. Blocks of 16 along the input dimension, E2M1 values, one scale per block. Final scale format (W1c
-PASS): FP8 E4M3 block scales under one fp32 scale per matrix (NVFP4); FP8 scales cost about 0.001 to the ticker and
-the float copy alike. Only the matrices inside the
-blocks are 4-bit and trained by Muon; embeddings, norms, biases stay in float with AdamW. Define $\RTN$ and the gaps
-$g_\pm$.}
+\begin{equation}\label{eq:e2m1}
+x \in \{0, \pm 0.5, \pm 1, \pm 1.5, \pm 2, \pm 3, \pm 4, \pm 6\}.
+\end{equation}
 
-\subsection{The ticker}
-\plan{The update equations (old draft eq. target / round / remainder / carry), then three short paragraphs:
-(1) why the carry never overflows; (2) why units of the weight's own gap (small and large weights get the same
-resolution; P4 ablation in Appendix); (3) the link to Kahan summation: exact carry = float copy, so the only
-difference is the carry's random rounding. Wave 1
-kept the plain 8-bit carry (no boundary fix: at 8 bits the plain carry is level with the float copy, W1a); the
-boundary-fix evidence goes in Section~\ref{sec:carry}. Consider an Algorithm box (algorithm.sty is
-included) if the equations take more than 8 lines.}
+% The memory table and the curves figure (Section 5) sit early in the source so that they print near their text.
+\begin{table*}[t]
+\centering
+\caption{Training state per weight of the Muon-trained matrices in the final FP8 block-scale format (bytes per weight).}
+\label{tab:bytes}
+{\small\input{tables/tab_bytes}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_curves.pdf}
+\caption{Validation loss over training for GPT-2 small continued pretraining and the 45M model trained from scratch. The 8-bit Ticker tracks the fp32 copy closely throughout training. Left: FP8 block scales (Ticker at 2.59 bytes per weight); the fp32 copy has 2 seeds and every other curve has 3. The paired 8-bit gap is $+0.0010 \pm 0.0002$. Right: fp32 block scales (Ticker at 2.78 bytes per weight), 3 seeds.}
+\label{fig:curves}
+\end{figure*}
+
+\subsection{The Ticker}
+Let $\hat{w}$ be a weight's stored 4-bit value, $c$ its carry, $\eta$ the learning rate, and $\Delta$ the optimizer's update for this step. One step is
+\begin{align}
+\tilde{w} &= \hat{w} + c - \eta \Delta, \label{eq:target} \\
+\hat{w}' &= \RTN_{s'}(\tilde{w}), \quad s' = \max_{i \in \mathrm{block}} |\tilde{w}_i| / 6, \label{eq:round} \\
+r &= \tilde{w} - \hat{w}', \label{eq:remainder} \\
+k' &= \SR\!\left(2L \frac{r}{g_\pm(\hat{w}')}\right) \in \{-L, \dots, L\}, \label{eq:carry-int} \\
+c' &= \frac{k'}{2L}\, g_\pm(\hat{w}'), \label{eq:carry-val}
+\end{align}
+which respectively compute the target position, round to the nearest value on the new grid, record the remainder, stochastically round it to an integer carry, and decode the value that carry stands for. Here $g_\pm$ is the gap on the side of $r$'s sign, $L = 2^{b-1} - 1$ for a $b$-bit carry, and $\SR$ rounds to one of the two neighbouring integers at random, with probabilities that make it unbiased.
+
+The carry can't overflow because $\hat{w}'$ is always the nearest grid value, so the leftover $|r|$ is always at most
+half a grid gap ($g_\pm/2$). On top of this, the block scales
+adjust to the largest target in the block before rounding, so scale changes are absorbed directly into the 16 new carries.
+
+The carry is measured in units of each weight's own NVFP4 gap because small weights have tiny gaps
+and larger weights have larger gaps. By measuring the carry relative to the local grid gap,
+all values get the same resolution of $2L$ levels (for $b=8$, that's $1/254$ of a gap). This was ablated early on (Appendix~\ref{app:ablations}) comparing
+relative and absolute units, and the relative integer carry performed better.
+
+If we kept an exact carry in fp32, then $\hat{w} + c$ is the float copy---Kahan summation with a 4-bit main term.
+So our only departure from the float copy is the random rounding on the carry (and on the 8-bit momentum below). We kept the plain 8-bit version
+with no hysteresis because our experiments found it was already level with the float copy (Section~\ref{sec:carry}).
 
 \subsection{8-bit momentum}
-\plan{Two sentences: int8 with one fp32 scale per 128 weights of a row, stochastic rounding; Newton--Schulz on the
-dequantized Nesterov momentum.}
+To keep everything memory efficient, we shrink the momentum to int8 with one fp32 scale per 128 weights of a row,
+using stochastic rounding after each update. Newton--Schulz runs on the dequantized Nesterov momentum.
 
 \subsection{Memory}
-\plan{One paragraph + Table~\ref{tab:bytes}. Counts the training state only (gradients and activations are the same
-for all methods). Mention the measured peak memory on a real model in one sentence (P6: 0.318 of the standard
-setup; runs/paper/P6\_RESULT.md; in the 0.8B RL runs, 2.59 against 8.56 bytes of state per trained weight, peak
-29.89 against 31.28 GB, W2d; \pending{4B peak memory, Wave 3}), details in the Appendix. Be explicit that bf16-SR is close in memory (ratio
-0.87--0.95), and that the ticker's advantage over it is that the weights are 4-bit.}
+The benefit of quantized Kahan summation is a smaller memory footprint.
+Table~\ref{tab:bytes} counts only the training state, because gradients and activations are the same for all methods.
+In the 0.8B RL runs, the Ticker used 2.59 bytes per weight and the fp32 copy used 8.56 bytes per weight,
+with actual measured peak memory of 29.89\,GB against 31.28\,GB (details in Appendix~\ref{app:memory}). Note that
+bf16-SR is close in both performance and memory at 3.03 bytes per weight; the main advantage of
+the Ticker is that the weights natively live in 4 bits so training is not off-policy.
 
-\begin{table}[t]
-\centering
-\caption{Training state per weight of the Muon-trained matrices. \plan{Ticker = 2.59 in the final format (codes
-0.5, FP8 scales 0.0625, carry 1, momentum 1.03; W1c). The other rows that store 4-bit codes count P1's fp32 scales; in
-the final format subtract 0.19 (Kahan 5.59, ECO-AdamW 8.56, naive 1.59). Consider adding W3a's master copies: bf16 copy
-3.03, FP8 copy 2.09, fp32 copy + 8-bit momentum 5.03. One column of bytes only, matching the accuracy runs.}}
-\label{tab:bytes}
-\small
-\begin{tabular}{lr}
-\toprule
-method & bytes/weight \\
-\midrule
-4-bit + float copy, AdamW & 12 \\
-ECO-AdamW & 8.75 \\
-4-bit + float copy, Muon & 8 \\
-Kahan (exact carry) & 5.78 \\
-bf16-SR (8-bit momentum) & 3.03 \\
-\textbf{ticker} & \textbf{2.59} \\
-naive SR / ECO-Muon & 1.78 \\
-\bottomrule
-\end{tabular}
-\end{table}

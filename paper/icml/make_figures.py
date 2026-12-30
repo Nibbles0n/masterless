@@ -136,6 +136,11 @@ def gap(seeds, ref):
     return mse(d), len(d)
 
 
+def cap(t):
+    """the method's name is capitalised in the paper: Ticker"""
+    return re.sub(r"\bticker\b", "Ticker", t)
+
+
 def minus(t):
     """a typeset minus sign for negative numbers in table text (not for hyphens such as 4-bit or W1a-P)"""
     return re.sub(r"(?<![\w$])-(?=\d)", "$-$", t)
@@ -181,7 +186,7 @@ def table_main():
     L.append(r"\multicolumn{5}{@{}l}{\footnotesize $^\dagger$ fewer seeds than the ticker: the difference is paired with "
              r"the ticker's runs of the same seeds, not taken from the ticker's mean shown above.} \\")
     L.append(r"\end{tabular}")
-    open(os.path.join(TAB, "tab_main.tex"), "w").write(minus("\n".join(L)) + "\n")
+    open(os.path.join(TAB, "tab_main.tex"), "w").write(cap(minus("\n".join(L))) + "\n")
     print("table tab_main.tex")
 
 
@@ -286,7 +291,7 @@ def table_criteria():
          r"\begin{tabular}{@{}lp{0.43\linewidth}p{0.27\linewidth}l@{}}", r"\toprule", r"& criterion & result & outcome \\", r"\midrule"]
     L += [f"{i} & {c} & {r} & {o} \\\\" for i, c, r, o in rows]
     L += [r"\bottomrule", r"\end{tabular}"]
-    open(os.path.join(TAB, "tab_criteria.tex"), "w").write(minus("\n".join(L)) + "\n")
+    open(os.path.join(TAB, "tab_criteria.tex"), "w").write(cap(minus("\n".join(L))) + "\n")
     print("table tab_criteria.tex")
 
 
@@ -371,7 +376,7 @@ def table_bytes():
           f"{t['float_copy_m8']['bytes_a'] / t['ticker']['bytes_a']:.2f}$\\times$ (the carry's share of the saving); "
           f"bf16 copy {t['bf16copy_sr']['bytes_a'] / t['ticker']['bytes_a']:.2f}$\\times$." + "}",
           r"\end{tabular}"]
-    open(os.path.join(TAB, "tab_bytes.tex"), "w").write("\n".join(L) + "\n")
+    open(os.path.join(TAB, "tab_bytes.tex"), "w").write(cap("\n".join(L)) + "\n")
     print("table tab_bytes.tex")
 
 

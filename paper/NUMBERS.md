@@ -103,7 +103,7 @@ nearest), ticker minus fp32 copy **−2.20 ± 1.33**. The fp32 copy was not reru
 Exam curve, steps 0/50/100/150/200: ticker (GPTQ) 70.3 / 81.7 / 81.9 / 83.5 / 83.2; fp32 copy 68.8 / 81.4 / 82.1 /
 82.1 / 83.9. Learning rate carried over from 0.8B, not re-tuned.
 Memory at 4B: the fp32 copy ran out of memory at every setting tried and ran with its copy and momentum in main memory
-(about **58 GB**); the ticker ran entirely on the GPU; 16-bit RL fit only at the smallest setting. Seconds per step:
+(about **29 GB** of state; 58 GB was the whole run's main-memory peak); the ticker ran entirely on the GPU; 16-bit RL fit only at the smallest setting. Seconds per step:
 ticker 51–60, fp32 copy 53–69, 16-bit 51–53.
 
 ### 5.6 Memory and speed, Qwen3.5-0.8B, one T4, 2 × 1,024 tokens
