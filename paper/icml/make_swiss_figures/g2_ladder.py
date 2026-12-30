@@ -180,7 +180,7 @@ ax.yaxis.set_minor_locator(NullLocator())
 
 ax.tick_params(axis="both", which="major", labelsize=FS_LABEL, colors=TICK_COL,
                length=2.6, width=0.6, pad=3.0)
-ax.set_xlabel("Training state (bytes / weight)",
+ax.set_xlabel("Training state (bytes/weight, log scale)",
               fontsize=FS_AXIS, color=AXIS_INK, labelpad=4.0)
 ax.set_ylabel("Val loss above fp32 copy",
               fontsize=FS_AXIS, color=AXIS_INK, labelpad=4.0)

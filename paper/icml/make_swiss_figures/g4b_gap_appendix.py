@@ -82,7 +82,7 @@ se_b = pair_p.std(axis=0, ddof=1) / math.sqrt(3.0)
 WD, HT = 6.75, 2.38
 fig = plt.figure(figsize=(WD, HT), dpi=300)
 
-left_in = 0.56
+left_in = 0.60
 right_in = 0.14
 mid_gap = 0.34
 bot_in = 0.38
@@ -122,7 +122,7 @@ ax1.plot([lx_name, lx_num], [0.0258, 0.0258], color=GRID_COL, linewidth=0.65, zo
 for (ys, ses, name, bw, line_col, txt_col, lw, fw, y_off) in [
     (g4_m, g4_se, "Ticker, 4-bit", "2.09", BLUE_LT, SLATE, 1.35, "regular",  0.0000),
     (g6_m, g6_se, "Ticker, 6-bit", "2.34", BLUE_MD, SLATE, 1.45, "regular",  0.0004),
-    (g8_m, g8_se, "Ticker, 8-bit", "2.59", BLUE,    BLUE,  1.75, "bold",    -0.0002),
+    (g8_m, g8_se, "Ticker, 8-bit", "2.59", BLUE,    BLUE,  1.75, "regular", -0.0002),
 ]:
     ax1.fill_between(toks_g, ys - ses, ys + ses, color=line_col, alpha=0.15, lw=0, zorder=2)
     ax1.plot(toks_g, ys, color=line_col, linewidth=lw, zorder=3)
@@ -145,7 +145,7 @@ ax1.tick_params(axis="both", which="major", labelsize=FS_LBL, colors=TICK_COL,
 ax1.set_xlabel("Tokens (M)", fontsize=FS_HDR, color=AXIS_INK)
 ax1.xaxis.set_label_coords(50.0 / 172.0, -0.15)
 ax1.set_ylabel("Gap to fp32 (all runs still improving)", fontsize=FS_HDR, color=AXIS_INK, labelpad=5.0)
-ax1.set_title("(a) GPT-2, 100M tokens", loc="left", fontsize=FS_HDR,
+ax1.set_title("GPT-2, 100M tokens (FP8 scales)", loc="left", fontsize=FS_HDR,
               fontweight="regular", color=INK, pad=6.0)
 
 # ---- RIGHT: (b) 45M from scratch, 0.9B tokens ----
@@ -159,13 +159,15 @@ ax2.fill_between(toks_p, mean_b - se_b, mean_b + se_b, color=BLUE, alpha=0.14, l
 ax2.plot(toks_p, mean_b, color=BLUE, linewidth=1.75, zorder=3)
 ax2.errorbar([toks_p[-1]], [end_m], yerr=[end_se], fmt="o", color=BLUE, ms=3.6,
              mec=C["white"], mew=0.5, ecolor=BLUE, elinewidth=1.0, capsize=2.2, zorder=5)
-ax2.text(toks_p[-1] + 0.036, end_m + 0.0012, "Ticker, 8-bit",
-         ha="left", va="bottom", fontsize=FS_LBL, fontweight="bold", color=BLUE)
-ax2.text(toks_p[-1] + 0.036, end_m - 0.0006, f"+{end_m:.3f} ± {end_se:.3f}",
+ax2.text(toks_p[-1] + 0.036, end_m + 0.0024, "Ticker, 8-bit",
+         ha="left", va="bottom", fontsize=FS_LBL, fontweight="regular", color=BLUE)
+ax2.text(toks_p[-1] + 0.036, end_m + 0.0000, "2.78 B/wt",
+         ha="left", va="center", fontsize=FS_LBL, color=SLATE)
+ax2.text(toks_p[-1] + 0.036, end_m - 0.0024, f"+{end_m:.3f} ± {end_se:.3f}",
          ha="left", va="top", fontsize=FS_LBL, color=BLUE)
 ax2.text(0.025, -0.0012, "fp32 copy", ha="left", va="top", fontsize=FS_LBL, color=SLATE)
 
-ax2.set_xlim(0.0, 1.24)
+ax2.set_xlim(0.0, 1.32)
 ax2.xaxis.set_major_locator(FixedLocator([0.0, 0.3, 0.6, 0.9]))
 ax2.xaxis.set_major_formatter(FuncFormatter(lambda v, _: "0" if v == 0 else f"{v:g}"))
 ax2.xaxis.set_minor_locator(NullLocator())
@@ -174,8 +176,8 @@ ax2.tick_params(axis="x", which="major", labelsize=FS_LBL, colors=TICK_COL,
 ax2.tick_params(axis="y", which="major", labelleft=False, colors=SPINE_COL,
                 length=2.4, width=0.6)
 ax2.set_xlabel("Tokens (B)", fontsize=FS_HDR, color=AXIS_INK)
-ax2.xaxis.set_label_coords(0.45 / 1.24, -0.15)
-ax2.set_title("(b) 45M from scratch, 0.9B tokens", loc="left", fontsize=FS_HDR,
+ax2.xaxis.set_label_coords(0.45 / 1.32, -0.15)
+ax2.set_title("45M from scratch, 0.9B tokens (fp32 scales)", loc="left", fontsize=FS_HDR,
               fontweight="regular", color=INK, pad=6.0)
 
 out_dir = os.path.join(ROOT, "paper", "figures_v2", "round23")

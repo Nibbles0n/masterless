@@ -1,0 +1,123 @@
+{
+  "gpu": "Tesla T4",
+  "cc": [
+    7,
+    5
+  ],
+  "torch": "2.14.1+cu130",
+  "triton": "3.8.0",
+  "rng_hash": {
+    "total": 3,
+    "mismatches": 0,
+    "details": [],
+    "rows": null
+  },
+  "dequant_4bit": {
+    "total": 30,
+    "mismatches": 0,
+    "details": [],
+    "rows": null
+  },
+  "momentum_int8": {
+    "total": 72,
+    "mismatches": 0,
+    "details": [],
+    "rows": null
+  },
+  "ticker_round": {
+    "total": 48,
+    "mismatches": 0,
+    "details": []
+  },
+  "adamw8bit": {
+    "total": 15,
+    "mismatches": 0,
+    "details": []
+  },
+  "sr_sub_bf16": {
+    "total": 1,
+    "mismatches": 0,
+    "details": [],
+    "rows": null
+  },
+  "multistep_model": {
+    "total": 6,
+    "mismatches": 0,
+    "details": [],
+    "rows": [
+      {
+        "name": "traj_fp8_c4_15steps",
+        "exact": true,
+        "code_diffs": 0,
+        "carry_diffs": 0,
+        "scale_diffs": 0,
+        "scaleg_diffs": 0,
+        "momq_diffs": 0,
+        "max_loss_diff": 0.0,
+        "losses_ref_end": 0.0029455102048814297,
+        "losses_tri_end": 0.0029455102048814297
+      },
+      {
+        "name": "traj_fp8_c6_15steps",
+        "exact": true,
+        "code_diffs": 0,
+        "carry_diffs": 0,
+        "scale_diffs": 0,
+        "scaleg_diffs": 0,
+        "momq_diffs": 0,
+        "max_loss_diff": 0.0,
+        "losses_ref_end": 0.002924781758338213,
+        "losses_tri_end": 0.002924781758338213
+      },
+      {
+        "name": "traj_fp8_c8_15steps",
+        "exact": true,
+        "code_diffs": 0,
+        "carry_diffs": 0,
+        "scale_diffs": 0,
+        "scaleg_diffs": 0,
+        "momq_diffs": 0,
+        "max_loss_diff": 0.0,
+        "losses_ref_end": 0.002902430482208729,
+        "losses_tri_end": 0.002902430482208729
+      },
+      {
+        "name": "traj_fp32_c4_15steps",
+        "exact": true,
+        "code_diffs": 0,
+        "carry_diffs": 0,
+        "scale_diffs": 0,
+        "scaleg_diffs": 0,
+        "momq_diffs": 0,
+        "max_loss_diff": 0.0,
+        "losses_ref_end": 0.002837883774191141,
+        "losses_tri_end": 0.002837883774191141
+      },
+      {
+        "name": "traj_fp32_c6_15steps",
+        "exact": true,
+        "code_diffs": 0,
+        "carry_diffs": 0,
+        "scale_diffs": 0,
+        "scaleg_diffs": 0,
+        "momq_diffs": 0,
+        "max_loss_diff": 0.0,
+        "losses_ref_end": 0.002876749262213707,
+        "losses_tri_end": 0.002876749262213707
+      },
+      {
+        "name": "traj_fp32_c8_15steps",
+        "exact": true,
+        "code_diffs": 0,
+        "carry_diffs": 0,
+        "scale_diffs": 0,
+        "scaleg_diffs": 0,
+        "momq_diffs": 0,
+        "max_loss_diff": 0.0,
+        "losses_ref_end": 0.002892307471483946,
+        "losses_tri_end": 0.002892307471483946
+      }
+    ]
+  },
+  "all_exact": true
+}

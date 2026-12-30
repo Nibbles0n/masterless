@@ -48,6 +48,40 @@ import torch.nn.functional as F
 __all__ = ["TickerMuon", "TickerLinear", "AdamW8bit", "convert_linears", "build_optimizers", "newton_schulz",
            "uniform", "ticker_bytes_per_weight"]
 
+_TRITON_MOD = None
+
+
+def _triton_mod():
+    global _TRITON_MOD
+    if _TRITON_MOD is None:
+        if __package__:
+            from . import ticker_triton as _tt
+        else:
+            import ticker_triton as _tt
+        _TRITON_MOD = _tt
+    return _TRITON_MOD
+
+
+def _use_triton(backend, device):
+    if backend == "torch":
+        return False
+    if backend not in ("triton", "auto"):
+        raise ValueError(f"unknown backend {backend!r}; expected 'torch', 'triton', or 'auto'")
+    if device.type != "cuda":
+        if backend == "triton":
+            raise RuntimeError("backend='triton' requires a CUDA device")
+        return False
+    try:
+        tt = _triton_mod()
+        ok = tt.is_available(device)
+    except Exception as e:
+        if backend == "triton":
+            raise RuntimeError(f"backend='triton' unavailable: {e}") from e
+        return False
+    if not ok and backend == "triton":
+        raise RuntimeError("backend='triton' unavailable: Triton or CUDA not found")
+    return ok
+
 BLOCK = 16  # weights per 4-bit block scale, along the input dimension
 MBLOCK = 128  # momentum values per int8 scale (over the flattened matrix)
 FP8_MAX = 448.0  # largest E4M3 value
@@ -291,12 +325,14 @@ class TickerLinear(nn.Module):
     layer in place. Call each TickerLinear at most once per forward pass while training."""
 
     def __init__(self, in_features, out_features, bias=False, scales="fp8", carry_bits=8, layer_id=0, seed=0,
-                 device=None):
+                 device=None, backend="torch"):
         super().__init__()
         assert in_features % BLOCK == 0, "in_features must be a multiple of 16"
         assert scales in ("fp8", "fp32") and 2 <= carry_bits <= 16
+        assert backend in ("torch", "triton", "auto")
         self.in_features, self.out_features = in_features, out_features
         self.scales, self.carry_bits, self.layer_id, self.seed, self.step = scales, carry_bits, layer_id, seed, 0
+        self.backend = backend
         self.trainable, self.optimizer = True, None
         n, nb, npad = out_features * in_features, in_features // BLOCK, _pad128(out_features * in_features)
         self.register_buffer("codes", torch.zeros(out_features, in_features // 2, dtype=torch.uint8, device=device))
@@ -329,6 +365,8 @@ class TickerLinear(nn.Module):
         return decode(unpack(self.codes)).view(self.out_features, -1, BLOCK)
 
     def dense_weight(self, dtype=torch.float32):
+        if _use_triton(self.backend, self.codes.device):
+            return _triton_mod().dequant_4bit(self.codes, self.scale, self.scale_g, dtype=dtype)
         return (self.grid_values() * self.full_scales()).view(self.out_features, self.in_features).to(dtype)
 
     @torch.no_grad()
@@ -349,9 +387,9 @@ class TickerLinear(nn.Module):
         self.step = 0
 
     @classmethod
-    def from_linear(cls, lin, scales="fp8", carry_bits=8, layer_id=0, seed=0):
+    def from_linear(cls, lin, scales="fp8", carry_bits=8, layer_id=0, seed=0, backend="torch"):
         m = cls(lin.in_features, lin.out_features, bias=lin.bias is not None, scales=scales, carry_bits=carry_bits,
-                layer_id=layer_id, seed=seed, device=lin.weight.device)
+                layer_id=layer_id, seed=seed, device=lin.weight.device, backend=backend)
         m.set_from_dense(lin.weight.detach())
         if lin.bias is not None:
             with torch.no_grad():
@@ -386,8 +424,9 @@ class TickerMuon(torch.optim.Optimizer):
     """
 
     def __init__(self, params, lr=1e-3, momentum=0.95, nesterov=True, ns_steps=5, weight_decay=0.0, carry_bits=8,
-                 scales="fp32", seed=0, ns_dtype=None):
+                 scales="fp32", seed=0, ns_dtype=None, backend="torch"):
         assert scales in ("fp8", "fp32") and 2 <= carry_bits <= 16
+        assert backend in ("torch", "triton", "auto")
         groups = list(params)
         if groups and not isinstance(groups[0], dict):
             groups = [{"params": groups}]
@@ -404,6 +443,7 @@ class TickerMuon(torch.optim.Optimizer):
         defaults = dict(lr=lr, momentum=momentum, nesterov=nesterov, ns_steps=ns_steps, weight_decay=weight_decay)
         super().__init__(groups, defaults)
         self.carry_bits, self.scales, self.seed, self.ns_dtype = carry_bits, scales, seed, ns_dtype
+        self.backend = backend
         self.update_hook = None  # optional callable(module_or_param, seconds_event_pair) for profiling
         self._group_of = {}
         lid = 0
@@ -450,23 +490,39 @@ class TickerMuon(torch.optim.Optimizer):
         if self.update_hook is not None:
             self.update_hook("start", mod)
         mod.step += 1
-        u, q, s = _momentum(grad, mod.mom_q, mod.mom_s, gr["momentum"], gr["nesterov"],
-                            rng_key(mod.seed, mod.layer_id, mod.step, STREAM_MOMENTUM))
-        del grad
-        mod.mom_q.copy_(q)
-        mod.mom_s.copy_(s)
-        del q, s
-        upd = _orthogonal_update(u, gr["ns_steps"], self._ns_dtype(u.device))
-        del u
-        x_old = mod.grid_values()
-        uc = uniform(rng_key(mod.seed, mod.layer_id, mod.step, STREAM_CARRY), upd.numel(), upd.device)
-        x_new, _, s_store, g, k = _ticker_round(x_old, mod.full_scales(), mod.carry, upd, gr["lr"],
-                                                gr["weight_decay"], mod.L, mod.scales == "fp8", uc)
-        del upd, uc, x_old
-        mod.codes.copy_(pack(encode(x_new).view(mod.out_features, -1)))
-        mod.scale.copy_(s_store)
-        mod.scale_g.copy_(g)
-        mod.carry.copy_(k.view_as(mod.carry))
+        if _use_triton(self.backend, grad.device):
+            tt = _triton_mod()
+            u = tt.momentum_int8_update(
+                grad, mod.mom_q, mod.mom_s, gr["momentum"], gr["nesterov"],
+                rng_key(mod.seed, mod.layer_id, mod.step, STREAM_MOMENTUM),
+            )
+            del grad
+            upd = _orthogonal_update(u, gr["ns_steps"], self._ns_dtype(u.device))
+            del u
+            tt.ticker_round_packed(
+                mod.codes, mod.scale, mod.scale_g, mod.carry, upd,
+                gr["lr"], gr["weight_decay"], mod.L, mod.scales == "fp8",
+                rng_key(mod.seed, mod.layer_id, mod.step, STREAM_CARRY),
+            )
+            del upd
+        else:
+            u, q, s = _momentum(grad, mod.mom_q, mod.mom_s, gr["momentum"], gr["nesterov"],
+                                rng_key(mod.seed, mod.layer_id, mod.step, STREAM_MOMENTUM))
+            del grad
+            mod.mom_q.copy_(q)
+            mod.mom_s.copy_(s)
+            del q, s
+            upd = _orthogonal_update(u, gr["ns_steps"], self._ns_dtype(u.device))
+            del u
+            x_old = mod.grid_values()
+            uc = uniform(rng_key(mod.seed, mod.layer_id, mod.step, STREAM_CARRY), upd.numel(), upd.device)
+            x_new, _, s_store, g, k = _ticker_round(x_old, mod.full_scales(), mod.carry, upd, gr["lr"],
+                                                    gr["weight_decay"], mod.L, mod.scales == "fp8", uc)
+            del upd, uc, x_old
+            mod.codes.copy_(pack(encode(x_new).view(mod.out_features, -1)))
+            mod.scale.copy_(s_store)
+            mod.scale_g.copy_(g)
+            mod.carry.copy_(k.view_as(mod.carry))
         if self.update_hook is not None:
             self.update_hook("end", mod)
 
@@ -518,9 +574,11 @@ class AdamW8bit(torch.optim.Optimizer):
     parameters normally. Work is done in chunks of 2^24 values so no full-size fp32 temporaries are made.
     A simple reference implementation; bitsandbytes' AdamW8bit is a faster alternative."""
 
-    def __init__(self, params, lr=1e-4, betas=(0.9, 0.95), eps=1e-8, weight_decay=0.0, seed=0):
+    def __init__(self, params, lr=1e-4, betas=(0.9, 0.95), eps=1e-8, weight_decay=0.0, seed=0, backend="torch"):
+        assert backend in ("torch", "triton", "auto")
         super().__init__(params, dict(lr=lr, betas=betas, eps=eps, weight_decay=weight_decay))
         self.seed = seed
+        self.backend = backend
         lid = 0
         for gr in self.param_groups:
             for p in gr["params"]:
@@ -548,10 +606,16 @@ class AdamW8bit(torch.optim.Optimizer):
                 st["step"] += 1
                 t = st["step"]
                 bc1, bc2 = 1 - b1 ** t, 1 - b2 ** t
-                pf, gf = p.view(-1), p.grad.view(-1)
-                n = pf.numel()
                 km = rng_key(self.seed, st["pid"], t, STREAM_ADAM_M)
                 kw = rng_key(self.seed, st["pid"], t, STREAM_ADAM_W)
+                if _use_triton(self.backend, p.device) and p.dtype in (torch.bfloat16, torch.float32):
+                    _triton_mod().adamw8bit_step(
+                        p, p.grad, st["m_q"], st["m_s"], st["v_q"], st["v_s"],
+                        gr["lr"], b1, b2, bc1, math.sqrt(bc2), gr["eps"], gr["weight_decay"], km, kw,
+                    )
+                    continue
+                pf, gf = p.view(-1), p.grad.view(-1)
+                n = pf.numel()
                 for a in range(0, n, CH):
                     b = min(n, a + CH)
                     bp = _pad128(b - a)
@@ -593,7 +657,7 @@ def _default_include(name, mod):
 
 
 @torch.no_grad()
-def convert_linears(model, include=_default_include, scales="fp8", carry_bits=8, seed=0):
+def convert_linears(model, include=_default_include, scales="fp8", carry_bits=8, seed=0, backend="torch"):
     """Replace the nn.Linear layers that `include(name, module)` accepts (default: decoder-layer linears of a
     Hugging Face model, not embeddings, head, vision tower or multi-token-prediction layers) by TickerLinear, one at a
     time, freeing each dense weight. Returns the new modules in order."""
@@ -602,7 +666,7 @@ def convert_linears(model, include=_default_include, scales="fp8", carry_bits=8,
     for i, (name, lin) in enumerate(targets):
         parent_name, _, attr = name.rpartition(".")
         parent = model.get_submodule(parent_name) if parent_name else model
-        tl = TickerLinear.from_linear(lin, scales=scales, carry_bits=carry_bits, layer_id=i, seed=seed)
+        tl = TickerLinear.from_linear(lin, scales=scales, carry_bits=carry_bits, layer_id=i, seed=seed, backend=backend)
         setattr(parent, attr, tl)
         del lin
         out.append(tl)
@@ -611,13 +675,14 @@ def convert_linears(model, include=_default_include, scales="fp8", carry_bits=8,
     return out
 
 
-def build_optimizers(model, ticker_layers, lr=1e-3, rest_lr=1e-5, rest="adamw8bit", weight_decay=0.0, **kw):
+def build_optimizers(model, ticker_layers, lr=1e-3, rest_lr=1e-5, rest="adamw8bit", weight_decay=0.0,
+                     backend="torch", **kw):
     """TickerMuon for the TickerLinear layers and AdamW (rest="adamw", torch's) or AdamW8bit (rest="adamw8bit") for
     every other trainable parameter. Returns (ticker_optimizer, rest_optimizer)."""
-    tick = TickerMuon(ticker_layers, lr=lr, weight_decay=weight_decay, **kw)
+    tick = TickerMuon(ticker_layers, lr=lr, weight_decay=weight_decay, backend=backend, **kw)
     others = [p for p in model.parameters() if p.requires_grad]
     if rest == "adamw":
         ro = torch.optim.AdamW(others, lr=rest_lr, betas=(0.9, 0.95), weight_decay=weight_decay)
     else:
-        ro = AdamW8bit(others, lr=rest_lr, weight_decay=weight_decay)
+        ro = AdamW8bit(others, lr=rest_lr, weight_decay=weight_decay, backend=backend)
     return tick, ro

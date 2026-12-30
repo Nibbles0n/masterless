@@ -177,7 +177,7 @@ ax1.tick_params(axis="both", which="major", labelsize=FS_LBL, colors=SLATE_MD,
                 length=2.6, width=0.6, pad=2.8)
 ax1.set_xlabel("Flips / step relative to fp32 (same lr)", fontsize=FS_HDR, color=AXIS_INK, labelpad=11.5)
 ax1.set_ylabel("Val loss gap vs. fp32 copy", fontsize=FS_HDR, color=AXIS_INK, labelpad=4.5)
-ax1.set_title("4-bit dead zone (% of gap)", loc="left", fontsize=FS_HDR,
+ax1.set_title("4-bit dead zone (% of 4-bit gap)", loc="left", fontsize=FS_HDR,
               fontweight="regular", color=INK, pad=6.0)
 
 # ===========================================================================
@@ -225,7 +225,7 @@ ax2.set_ylim(-0.0018, 0.0268)
 ax2.xaxis.set_major_locator(FixedLocator([b4, b6, b8]))
 ax2.xaxis.set_major_formatter(FixedFormatter([
     "4-bit (dead zone)\n2.09",
-    "6-bit (soft hys)\n2.34",
+    "6-bit (hysteresis)\n2.34",
     "8-bit plain\n2.59",
 ]))
 ax2.xaxis.set_minor_locator(NullLocator())

@@ -1,0 +1,19 @@
+% made by paper/icml/make_figures.py from runs/paper/P6_fused/t4_summary.json; do not edit by hand
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+setup & peak (GiB) & state (GiB) & peak / std & unfused (s) & fused (s) & fused / std \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Qwen3.5-0.8B (752M params, 498M in 186 decoder matrices), batch $2\times 1024$, Tesla T4}} \\
+standard (bf16 + fp32 copy + AdamW) & 11.74 & 9.83 & 1.000 & 6.35 & --- & 1.00 \\
+float Muon (fp32 weights, bf16 autocast) & 10.33 & 6.55 & 0.880 & 7.52 & --- & 1.18 \\
+bf16 training, 8-bit momentum & 4.31 & 2.40 & 0.367 & 11.63 & 7.44 & 1.17 \\
+bf16 training, updated layer by layer & 3.95 & 2.40 & 0.337 & 11.47 & 7.49 & 1.18 \\
+\textbf{ticker (4-bit + int8 carry, layer by layer)} & \textbf{3.74} & \textbf{2.18} & \textbf{0.318} & 12.56 & \textbf{7.65} & \textbf{1.20} \\
+\quad\textcolor{gray}{ticker, 4-bit matrices frozen} & \textcolor{gray}{3.74} & \textcolor{gray}{2.18} & \textcolor{gray}{0.318} & \textcolor{gray}{8.04} & \textcolor{gray}{6.03} & \textcolor{gray}{0.95} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Qwen3.5-2B (1.88B params, 1.37B in decoder matrices), batch $2\times 1024$, Tesla T4}} \\
+standard (bf16 + fp32 copy + AdamW)$^\dagger$ & OOM & --- & --- & --- & --- & --- \\
+\textbf{ticker (4-bit + int8 carry, layer by layer)} & \textbf{8.34} & \textbf{5.25} & --- & 30.02 & \textbf{18.58} & --- \\
+\bottomrule
+\multicolumn{7}{@{}p{0.97\linewidth}@{}}{\footnotesize Mean seconds per step over steps 2--4 (step 1 excluded for warmup/JIT) on one Tesla T4 (\texttt{torch 2.14.1+cu130}, \texttt{triton 3.8.0}, \texttt{transformers 5.24.1}); Newton--Schulz in fp16. Peak is \texttt{max\_memory\_allocated}; state is steady-state weights plus optimizer state before a step (no gradients). Fused Triton kernels (8-bit momentum, stochastic rounding, 8-bit AdamW) are applied equally to bf16 training and ticker; ticker additionally fuses 4-bit dequantization and the packed carry update. On 0.8B, fused ticker is $1.64\times$ faster than unfused ($7.65$ vs.\ $12.56$\,s), $1.02\times$ float Muon ($7.52$\,s), and $1.02\times$ fused layerwise bf16 training ($7.49$\,s); non-Newton--Schulz custom ops drop from $5.34$\,s to $0.10$\,s (Newton--Schulz takes $0.72$\,s of the $0.78$\,s layer update). Bit-exact equivalence against pure PyTorch passes 175/175 checks (0 mismatches). $^\dagger$Ran out of memory at $14.41$\,GiB on the same T4.}
+\end{tabular}

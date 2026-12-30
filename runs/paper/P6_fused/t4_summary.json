@@ -1,0 +1,564 @@
+{
+ "settings": {
+  "gpu": "Tesla T4",
+  "data": "random token ids, fixed seed",
+  "activation_checkpointing": "every decoder layer",
+  "loss": "chunked cross-entropy, 256 tokens per chunk under checkpointing, tied head",
+  "compute_dtype": "bf16 (setup b: fp32 weights under bf16 autocast)",
+  "newton_schulz_dtype": "float16",
+  "peak": "torch.cuda.max_memory_allocated over a training step, max over steps 2..n",
+  "steady_state": "torch.cuda.memory_allocated before a step: weights + optimizer state, no gradients",
+  "timing": "mean over steps 2..n (step 1 excluded for warmup/JIT)",
+  "muon_lr": 0.0001,
+  "rest_lr": 1e-05
+ },
+ "rows": {
+  "Qwen/Qwen3.5-0.8B|a": {
+   "model": "Qwen/Qwen3.5-0.8B",
+   "setup": "a",
+   "status": "ok",
+   "batch": 2,
+   "seq": 1024,
+   "backend": "torch",
+   "ns_dtype": "float16",
+   "params": 752393024,
+   "hidden_matrix_params": 497614848,
+   "peak_GiB": 11.741616249084473,
+   "peak_first_step_GiB": 11.741616249084473,
+   "steady_state_GiB": 9.83360767364502,
+   "steady_state_counted_GiB": 9.810088753700256,
+   "step_seconds": 6.353983666666655,
+   "step_seconds_list": [
+    6.289919881000003,
+    6.356177732999981,
+    6.415853385999981
+   ],
+   "fwd_bwd_seconds": 6.05789929499997,
+   "after_backward_seconds": 0.29608437166668483,
+   "losses": [
+    14.672188758850098,
+    13.485703468322754,
+    13.080377578735352,
+    13.001904487609863
+   ],
+   "gpu": "Tesla T4",
+   "cc": [
+    7,
+    5
+   ],
+   "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "triton": "3.8.0",
+    "fla": false
+   }
+  },
+  "Qwen/Qwen3.5-0.8B|b": {
+   "model": "Qwen/Qwen3.5-0.8B",
+   "setup": "b",
+   "status": "ok",
+   "batch": 2,
+   "seq": 1024,
+   "backend": "torch",
+   "ns_dtype": "float16",
+   "params": 752393024,
+   "hidden_matrix_params": 497614848,
+   "peak_GiB": 10.32990837097168,
+   "peak_first_step_GiB": 10.329771041870117,
+   "steady_state_GiB": 6.554948806762695,
+   "steady_state_counted_GiB": 6.554887771606445,
+   "step_seconds": 7.517947255999995,
+   "step_seconds_list": [
+    7.463554987999942,
+    7.510546685000008,
+    7.579740095000034
+   ],
+   "fwd_bwd_seconds": 6.611140338333333,
+   "after_backward_seconds": 0.9068069176666617,
+   "losses": [
+    14.670398712158203,
+    14.529582977294922,
+    14.269471168518066,
+    14.019068717956543
+   ],
+   "gpu": "Tesla T4",
+   "cc": [
+    7,
+    5
+   ],
+   "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "triton": "3.8.0",
+    "fla": false
+   },
+   "newton_schulz_seconds": 0.7450625926554203
+  },
+  "Qwen/Qwen3.5-0.8B|c": {
+   "model": "Qwen/Qwen3.5-0.8B",
+   "setup": "c",
+   "status": "ok",
+   "batch": 2,
+   "seq": 1024,
+   "backend": "torch",
+   "ns_dtype": "float16",
+   "params": 752393024,
+   "hidden_matrix_params": 497614848,
+   "peak_GiB": 4.311223030090332,
+   "peak_first_step_GiB": 4.314854621887207,
+   "steady_state_GiB": 2.3967905044555664,
+   "steady_state_counted_GiB": 2.3687630146741867,
+   "step_seconds": 11.625117970333312,
+   "step_seconds_list": [
+    11.570520948999956,
+    11.677699500000017,
+    11.62713346199996
+   ],
+   "fwd_bwd_seconds": 6.703144778999975,
+   "after_backward_seconds": 4.921973191333336,
+   "losses": [
+    14.672188758850098,
+    14.239306449890137,
+    13.895883560180664,
+    13.618700981140137
+   ],
+   "gpu": "Tesla T4",
+   "cc": [
+    7,
+    5
+   ],
+   "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "triton": "3.8.0",
+    "fla": false
+   },
+   "layer_update_seconds": 3.2502465397417546,
+   "newton_schulz_seconds": 0.6398577393492063,
+   "momentum_seconds": 1.2794419165700675,
+   "sr_round_seconds": 1.3250208326478798
+  },
+  "Qwen/Qwen3.5-0.8B|c_fused": {
+   "model": "Qwen/Qwen3.5-0.8B",
+   "setup": "c_fused",
+   "status": "ok",
+   "batch": 2,
+   "seq": 1024,
+   "backend": "triton",
+   "ns_dtype": "float16",
+   "params": 752393024,
+   "hidden_matrix_params": 497614848,
+   "peak_GiB": 4.311223030090332,
+   "peak_first_step_GiB": 4.314854621887207,
+   "steady_state_GiB": 2.3967905044555664,
+   "steady_state_counted_GiB": 2.3687630146741867,
+   "step_seconds": 7.443486587666674,
+   "step_seconds_list": [
+    7.375144367999951,
+    7.455278501000066,
+    7.500036894000004
+   ],
+   "fwd_bwd_seconds": 6.610986209333343,
+   "after_backward_seconds": 0.832500378333331,
+   "losses": [
+    14.672188758850098,
+    14.239799499511719,
+    13.896291732788086,
+    13.619454383850098
+   ],
+   "gpu": "Tesla T4",
+   "cc": [
+    7,
+    5
+   ],
+   "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "triton": "3.8.0",
+    "fla": false
+   },
+   "layer_update_seconds": 0.8142861241747935,
+   "newton_schulz_seconds": 0.7728519363452991,
+   "momentum_seconds": 0.019182944035312784,
+   "sr_round_seconds": 0.020231221363103638
+  },
+  "Qwen/Qwen3.5-0.8B|c_lw": {
+   "model": "Qwen/Qwen3.5-0.8B",
+   "setup": "c_lw",
+   "status": "ok",
+   "batch": 2,
+   "seq": 1024,
+   "backend": "torch",
+   "ns_dtype": "float16",
+   "params": 752393024,
+   "hidden_matrix_params": 497614848,
+   "peak_GiB": 3.954977512359619,
+   "peak_first_step_GiB": 3.954977512359619,
+   "steady_state_GiB": 2.3967905044555664,
+   "steady_state_counted_GiB": 2.3687630146741867,
+   "step_seconds": 11.470745141000029,
+   "step_seconds_list": [
+    11.528785124000024,
+    11.482196595999994,
+    11.401253703000066
+   ],
+   "fwd_bwd_seconds": 9.803651235666734,
+   "after_backward_seconds": 1.6670939053332934,
+   "losses": [
+    14.672188758850098,
+    14.239306449890137,
+    13.895883560180664,
+    13.618700981140137
+   ],
+   "gpu": "Tesla T4",
+   "cc": [
+    7,
+    5
+   ],
+   "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "triton": "3.8.0",
+    "fla": false
+   },
+   "layer_update_seconds": 3.288887212942044,
+   "newton_schulz_seconds": 0.6853693871895472,
+   "momentum_seconds": 1.277634261796872,
+   "sr_round_seconds": 1.31999045227468
+  },
+  "Qwen/Qwen3.5-0.8B|c_lw_fused": {
+   "model": "Qwen/Qwen3.5-0.8B",
+   "setup": "c_lw_fused",
+   "status": "ok",
+   "batch": 2,
+   "seq": 1024,
+   "backend": "triton",
+   "ns_dtype": "float16",
+   "params": 752393024,
+   "hidden_matrix_params": 497614848,
+   "peak_GiB": 3.954977512359619,
+   "peak_first_step_GiB": 3.954977512359619,
+   "steady_state_GiB": 2.3967905044555664,
+   "steady_state_counted_GiB": 2.3687630146741867,
+   "step_seconds": 7.487392702666663,
+   "step_seconds_list": [
+    7.378023898000038,
+    7.489106020000008,
+    7.595048189999943
+   ],
+   "fwd_bwd_seconds": 7.471092896999987,
+   "after_backward_seconds": 0.016299805666676548,
+   "losses": [
+    14.672188758850098,
+    14.239799499511719,
+    13.896291732788086,
+    13.619454383850098
+   ],
+   "gpu": "Tesla T4",
+   "cc": [
+    7,
+    5
+   ],
+   "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "triton": "3.8.0",
+    "fla": false
+   },
+   "layer_update_seconds": 0.7609604577273131,
+   "newton_schulz_seconds": 0.7211190077364446,
+   "momentum_seconds": 0.01865626668588569,
+   "sr_round_seconds": 0.019354517384897917
+  },
+  "Qwen/Qwen3.5-0.8B|d": {
+   "model": "Qwen/Qwen3.5-0.8B",
+   "setup": "d",
+   "status": "ok",
+   "batch": 2,
+   "seq": 1024,
+   "backend": "torch",
+   "ns_dtype": "float16",
+   "params": 752393024,
+   "hidden_matrix_params": 497614848,
+   "peak_GiB": 3.737947940826416,
+   "peak_first_step_GiB": 3.7379517555236816,
+   "steady_state_GiB": 2.179234504699707,
+   "steady_state_counted_GiB": 2.166008733212948,
+   "step_seconds": 12.563643164333294,
+   "step_seconds_list": [
+    12.750496902999998,
+    12.508453262999979,
+    12.431979326999908
+   ],
+   "fwd_bwd_seconds": 10.888625933333325,
+   "after_backward_seconds": 1.6750172309999698,
+   "losses": [
+    14.798818588256836,
+    14.034988403320312,
+    13.708602905273438,
+    13.446395874023438
+   ],
+   "gpu": "Tesla T4",
+   "cc": [
+    7,
+    5
+   ],
+   "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "triton": "3.8.0",
+    "fla": false
+   },
+   "layer_update_seconds": 3.994481351296107,
+   "newton_schulz_seconds": 0.667441195393602,
+   "momentum_seconds": 1.2780479555924733,
+   "ticker_round_seconds": 0.7620481175829967,
+   "dequant_seconds": 0.33927515781919165,
+   "ticker_layer_steps": [
+    4
+   ]
+  },
+  "Qwen/Qwen3.5-0.8B|d_fused": {
+   "model": "Qwen/Qwen3.5-0.8B",
+   "setup": "d_fused",
+   "status": "ok",
+   "batch": 2,
+   "seq": 1024,
+   "backend": "triton",
+   "ns_dtype": "float16",
+   "params": 752393024,
+   "hidden_matrix_params": 497614848,
+   "peak_GiB": 3.7394137382507324,
+   "peak_first_step_GiB": 3.7379517555236816,
+   "steady_state_GiB": 2.179234504699707,
+   "steady_state_counted_GiB": 2.166008733212948,
+   "step_seconds": 7.646187161333349,
+   "step_seconds_list": [
+    7.524808484999994,
+    7.661230481000075,
+    7.752522517999978
+   ],
+   "fwd_bwd_seconds": 7.630365713333352,
+   "after_backward_seconds": 0.015821447999996963,
+   "losses": [
+    14.798818588256836,
+    14.033600807189941,
+    13.70950698852539,
+    13.44446086883545
+   ],
+   "gpu": "Tesla T4",
+   "cc": [
+    7,
+    5
+   ],
+   "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "triton": "3.8.0",
+    "fla": false
+   },
+   "layer_update_seconds": 0.7839929716140032,
+   "newton_schulz_seconds": 0.7221696539570889,
+   "momentum_seconds": 0.018321706717057778,
+   "ticker_round_seconds": 0.04171416539140046,
+   "dequant_seconds": 0.020892768013756724,
+   "ticker_layer_steps": [
+    4
+   ]
+  },
+  "Qwen/Qwen3.5-0.8B|d_frozen": {
+   "model": "Qwen/Qwen3.5-0.8B",
+   "setup": "d_frozen",
+   "status": "ok",
+   "batch": 2,
+   "seq": 1024,
+   "backend": "torch",
+   "ns_dtype": "float16",
+   "params": 752393024,
+   "hidden_matrix_params": 497614848,
+   "peak_GiB": 3.737947940826416,
+   "peak_first_step_GiB": 3.7379517555236816,
+   "steady_state_GiB": 2.179234504699707,
+   "steady_state_counted_GiB": 2.166008733212948,
+   "step_seconds": 8.03759529399997,
+   "step_seconds_list": [
+    8.115556082000012,
+    8.024461687999974,
+    7.972768111999926
+   ],
+   "fwd_bwd_seconds": 6.3595659823333035,
+   "after_backward_seconds": 1.6780293116666674,
+   "losses": [
+    14.798818588256836,
+    14.705215454101562,
+    14.615137100219727,
+    14.524855613708496
+   ],
+   "gpu": "Tesla T4",
+   "cc": [
+    7,
+    5
+   ],
+   "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "triton": "3.8.0",
+    "fla": false
+   },
+   "dequant_seconds": 0.3402864643000066,
+   "ticker_layer_steps": [
+    0
+   ]
+  },
+  "Qwen/Qwen3.5-0.8B|d_frozen_fused": {
+   "model": "Qwen/Qwen3.5-0.8B",
+   "setup": "d_frozen_fused",
+   "status": "ok",
+   "batch": 2,
+   "seq": 1024,
+   "backend": "triton",
+   "ns_dtype": "float16",
+   "params": 752393024,
+   "hidden_matrix_params": 497614848,
+   "peak_GiB": 3.737947940826416,
+   "peak_first_step_GiB": 3.7379517555236816,
+   "steady_state_GiB": 2.179234504699707,
+   "steady_state_counted_GiB": 2.166008733212948,
+   "step_seconds": 6.031486885333304,
+   "step_seconds_list": [
+    5.950402424999993,
+    6.033252321999953,
+    6.110805908999964
+   ],
+   "fwd_bwd_seconds": 6.017297603000013,
+   "after_backward_seconds": 0.014189282333290976,
+   "losses": [
+    14.798818588256836,
+    14.705891609191895,
+    14.615209579467773,
+    14.524447441101074
+   ],
+   "gpu": "Tesla T4",
+   "cc": [
+    7,
+    5
+   ],
+   "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "triton": "3.8.0",
+    "fla": false
+   },
+   "dequant_seconds": 0.020659200022617976,
+   "ticker_layer_steps": [
+    0
+   ]
+  },
+  "Qwen/Qwen3.5-2B|d": {
+   "model": "Qwen/Qwen3.5-2B",
+   "setup": "d",
+   "status": "ok",
+   "batch": 2,
+   "seq": 1024,
+   "backend": "torch",
+   "ns_dtype": "float16",
+   "params": 1881825088,
+   "hidden_matrix_params": 1372717056,
+   "peak_GiB": 8.33960771560669,
+   "peak_first_step_GiB": 8.33960771560669,
+   "steady_state_GiB": 5.246062278747559,
+   "steady_state_counted_GiB": 5.242177806794643,
+   "step_seconds": 30.021192088999896,
+   "step_seconds_list": [
+    30.5284058499999,
+    29.731511012999817,
+    29.803659403999973
+   ],
+   "fwd_bwd_seconds": 26.85158759433322,
+   "after_backward_seconds": 3.1696044946666766,
+   "losses": [
+    14.727505683898926,
+    13.809858322143555,
+    13.464089393615723,
+    13.194886207580566
+   ],
+   "gpu": "Tesla T4",
+   "cc": [
+    7,
+    5
+   ],
+   "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "triton": "3.8.0",
+    "fla": false
+   },
+   "layer_update_seconds": 11.987957303245864,
+   "newton_schulz_seconds": 2.887967832744122,
+   "momentum_seconds": 3.5005562027245762,
+   "ticker_round_seconds": 2.078050496429205,
+   "dequant_seconds": 0.9141632232281068,
+   "ticker_layer_steps": [
+    4
+   ]
+  },
+  "Qwen/Qwen3.5-2B|d_fused": {
+   "model": "Qwen/Qwen3.5-2B",
+   "setup": "d_fused",
+   "status": "ok",
+   "batch": 2,
+   "seq": 1024,
+   "backend": "triton",
+   "ns_dtype": "float16",
+   "params": 1881825088,
+   "hidden_matrix_params": 1372717056,
+   "peak_GiB": 8.343392848968506,
+   "peak_first_step_GiB": 8.33960771560669,
+   "steady_state_GiB": 5.246062278747559,
+   "steady_state_counted_GiB": 5.242177806794643,
+   "step_seconds": 18.58233847266668,
+   "step_seconds_list": [
+    19.062095627999952,
+    18.451605814999994,
+    18.2333139750001
+   ],
+   "fwd_bwd_seconds": 18.54990459833334,
+   "after_backward_seconds": 0.032433874333340405,
+   "losses": [
+    14.727505683898926,
+    13.809954643249512,
+    13.465397834777832,
+    13.196879386901855
+   ],
+   "gpu": "Tesla T4",
+   "cc": [
+    7,
+    5
+   ],
+   "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "triton": "3.8.0",
+    "fla": false
+   },
+   "layer_update_seconds": 3.4820225414733095,
+   "newton_schulz_seconds": 3.3107689928362767,
+   "momentum_seconds": 0.05084775463398546,
+   "ticker_round_seconds": 0.11855654395930469,
+   "dequant_seconds": 0.05319549872353673,
+   "ticker_layer_steps": [
+    4
+   ]
+  }
+ },
+ "ratio_d_fused_to_a_peak": 0.31847521320093436,
+ "ratio_d_fused_to_a_step": 1.203369029959215,
+ "speedup_d_fused_vs_d": 1.6431252465107635,
+ "ratio_d_fused_to_b_step": 1.0170578351997623,
+ "ratio_d_fused_to_c_fused_peak": 0.8673672672815494,
+ "ratio_d_fused_to_c_fused_step": 1.0272319391295117,
+ "ratio_d_fused_to_c_lw_fused_peak": 0.9454955752756539,
+ "ratio_d_fused_to_c_lw_fused_step": 1.0212082449756015,
+ "max_loss_diff_d_vs_d_fused": 0.0019350051879882812,
+ "max_loss_diff_c_vs_c_fused": 0.0007534027099609375
+}

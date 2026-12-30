@@ -166,7 +166,7 @@ ax1.tick_params(axis="both", which="major", labelsize=FS_LBL, colors=TICK_COL,
                 length=2.6, width=0.6, pad=2.8)
 ax1.set_xlabel("Tokens (M)", fontsize=FS_HDR, color=AXIS_INK, labelpad=3.5)
 ax1.set_ylabel("Validation loss (cross-entropy)", fontsize=FS_HDR, color=AXIS_INK, labelpad=5.0)
-ax1.set_title("GPT-2, 100M tokens", loc="left", fontsize=FS_HDR,
+ax1.set_title("GPT-2, 100M tokens (FP8 scales)", loc="left", fontsize=FS_HDR,
               fontweight="regular", color=INK, pad=6.0)
 
 # ===========================================================================
@@ -177,7 +177,7 @@ ax2.plot(toks_p, m_t8_p, color=BLUE, linewidth=1.85, zorder=5)
 ax2.plot(toks_p, m_fc_p, color=SLATE, linewidth=0.95, linestyle=(0, (2.4, 1.8)), zorder=6)
 
 # Calm, crisp readout tucked cleanly in the wide-open upper-right whitespace
-ax2.text(0.89, 4.62, "8-bit Ticker tracks fp32 copy",
+ax2.text(0.89, 4.62, "8-bit Ticker (2.78 B/wt) tracks fp32 copy",
          ha="right", va="top", fontsize=FS_LBL, color=BLUE)
 ax2.text(0.89, 4.53, f"final: {m_t8_p[-1]:.3f} vs. {m_fc_p[-1]:.3f} (+{gap_p_m:.3f} ± {gap_p_se:.3f})",
          ha="right", va="top", fontsize=FS_LBL, color=SLATE)
@@ -193,7 +193,7 @@ ax2.yaxis.set_minor_locator(NullLocator())
 ax2.tick_params(axis="both", which="major", labelsize=FS_LBL, colors=TICK_COL,
                 length=2.6, width=0.6, pad=2.8)
 ax2.set_xlabel("Tokens (B)", fontsize=FS_HDR, color=AXIS_INK, labelpad=3.5)
-ax2.set_title("45M from scratch, 0.9B tokens", loc="left", fontsize=FS_HDR,
+ax2.set_title("45M from scratch, 0.9B tokens (fp32 scales)", loc="left", fontsize=FS_HDR,
               fontweight="regular", color=INK, pad=6.0)
 
 # ===========================================================================
